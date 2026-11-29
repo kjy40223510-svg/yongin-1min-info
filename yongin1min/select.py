@@ -12,6 +12,10 @@ BENEFIT = re.compile(r"지원|무료|모집|신청|접종|축제|공연|행사|�
 WEIGHTS = [(r"무료|지원금|할인|환급|바우처|감면", 5), (r"지원|접종", 3), (r"신청|모집|접수", 2),
            (r"버스|노선|도로 개통|교통|주차", 4), (r"분양|청약|GTX|플랫폼시티", 4), (r"축제|공연|행사|체험|문화", 2),
            (r"변경|인상|중단|통제|폐쇄|단수|수수료|요금|세금|납부|마감", 4), (r"안내", 1), (r"어린이|청소년|학부모|아동|소상공인", 2)]
+SENIOR = re.compile(r"노인|어르신|65세|60세|기초연금|경로당|요양|치매|장기요양")
+YOUNG = [(r"청약|분양|행복주택|입주자|임대주택|GTX|플랫폼시티", 14), (r"청년|신혼|육아|출산|돌봄|어린이집|유치원|아이|가족", 5),
+         (r"축제|공연|전시|콘서트|뮤지컬|마켓|플리마켓|야간|크리스마스|빛축제|체험|카페|맛집|시장|먹거리|핫플", 5),
+         (r"스키|눈썰매|캠핑|반려|러닝|클래스|원데이", 4), (r"버스|지하철|경전철|도로 개통|광역", 5)]
 MIN_SCORE = 5   # 제목에서 실익 신호가 약한 소식은 제외
 OUTSIDE = re.compile(r"성남|시흥|수원|고덕|평택|화성|안양")
 
@@ -26,6 +30,8 @@ def theme_for(n) -> str:
 
 def rank(notices, history, theme=None, max_age=12):
     picked = []
+    recent = [r["uid"] for r in history.rows if r["status"] == "posted"][-2:]
+    last = next((r.get("theme") for r in reversed(history.rows) if r["status"] == "uploading"), None)
     for n in notices:
         age = (date.today() - n.posted).days
         if not 0 <= age <= max_age or DROP.search(n.title) or OUTSIDE.search(n.title) or history.seen(n):
@@ -34,6 +40,13 @@ def rank(notices, history, theme=None, max_age=12):
         if theme and n.theme != theme:
             continue
         n.score = sum(w for p, w in WEIGHTS if re.search(p, n.title)) * 2 + max(0, 6 - age)
+        n.score += sum(w for p, w in YOUNG if re.search(p, n.title))
+        n.score -= 14 if SENIOR.search(n.title) else 0
+        if n.adapter == "culture":   # 공연은 많으니 최근에 올렸으면 뒤로, 인기 장르는 앞으로
+            n.score += (4 if re.search(r"뮤지컬|연극|콘서트|발레|호두까기|만원|크리스마스", n.title) else -4)
+            n.score -= 12 if any(u.startswith("culture:") for u in recent) else 0
+        if last and n.theme == last:   # 같은 분야가 연달아 나오지 않게
+            n.score -= 5
         if n.score >= MIN_SCORE:
             picked.append(n)
     picked.sort(key=lambda x: (-x.score, -x.posted.toordinal()))

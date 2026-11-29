@@ -106,7 +106,7 @@ def run(a):
         if done > 1:
             uploader.check_pace(hist)
         # 응답이 끊겨도 다음 실행에서 중복 업로드되지 않도록 먼저 기록
-        hist.add(n, "uploading", output=out.name, forced=a.force)
+        hist.add(n, "uploading", output=out.name, theme=n.theme, forced=a.force)
         res = uploader.upload(conn, to_jpeg(pngs), cap)
         hist.add(n, "posted", **res)
         log.info("업로드 완료 %s %s", res["media_id"], res["post_url"])

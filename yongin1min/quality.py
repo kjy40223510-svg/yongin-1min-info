@@ -44,7 +44,7 @@ def grounding(p, source_text):
     for e in p.evidence:
         ev.setdefault(re.sub(r"^(headline|sub|hook)\.\d+$", r"\1", e.field), []).extend(e.quotes)
     for name, text in fields(p).items():
-        qs = [q for q in ev.get(name, []) if len(_flat(q)) >= 4]
+        qs = [q for q in ev.get(name, []) if len(_flat(q)) >= 2]   # '처인홀' 같은 짧은 장소명 허용
         if not qs:
             err.append(f"{name}: 원문 근거 없음")
             continue
@@ -53,7 +53,7 @@ def grounding(p, source_text):
             err.append(f"{name}: 원문에 없는 인용 {fake[0][:40]!r}")
         miss = nums(text) - nums("\n".join(qs))
         if miss:
-            err.append(f"{name}: 인용에 없는 숫자 {sorted(miss)}")
+            err.append(f"{name}: 인용에 없는 숫자 {sorted(miss)} (그 숫자가 든 원문 줄을 quotes에 추가하거나 숫자를 빼세요)")
     for t in (p.badge, p.point_heading, p.closing):
         if nums(t):
             err.append("badge/point_heading/closing에는 숫자를 쓰지 않음")
