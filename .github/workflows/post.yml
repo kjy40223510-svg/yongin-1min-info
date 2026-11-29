@@ -1,10 +1,9 @@
 name: post
 on:
-  schedule:            # UTC. KST 08:07 / 12:37 / 19:07
+  schedule:            # KST 08:07~22:07 매시간 + 22:37. 밀린 몫이 있을 때만 게시(gate.py)
     - cron: "7 23 * * *"
-    - cron: "37 3 * * *"
-    - cron: "7 10 * * *"
-    - cron: "37 13 * * *"   # 22:37 예비: 앞에서 빠진 게 있을 때만 게시
+    - cron: "7 0-13 * * *"
+    - cron: "37 3,13 * * *"
   workflow_dispatch:
     inputs:
       dry_run: {description: "업로드 없이 시험", type: boolean, default: true}
@@ -26,14 +25,20 @@ jobs:
       CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
     steps:
       - uses: actions/checkout@v4
+      - id: gate
+        run: python3 gate.py
       - uses: actions/setup-python@v5
+        if: github.event_name == 'workflow_dispatch' || steps.gate.outputs.due == 'true'
         with: {python-version: "3.11", cache: pip}
-      - run: pip install -r requirements.txt && playwright install --with-deps --only-shell chromium
-      - run: npm install -g @anthropic-ai/claude-code
+      - if: github.event_name == 'workflow_dispatch' || steps.gate.outputs.due == 'true'
+        run: pip install -r requirements.txt && playwright install --with-deps --only-shell chromium
+      - if: github.event_name == 'workflow_dispatch' || steps.gate.outputs.due == 'true'
+        run: npm install -g @anthropic-ai/claude-code
       - name: source check
         if: github.event_name == 'workflow_dispatch'
         run: python -X utf8 main.py run --list
       - name: run
+        if: github.event_name == 'workflow_dispatch' || steps.gate.outputs.due == 'true'
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}   # 구독 사용 (API 과금 없음)
           UID_ARG: ${{ inputs.uid }}
@@ -48,3 +53,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: output, path: "output/", retention-days: 7, if-no-files-found: ignore}
+      - name: daily check
+        if: always() && github.event_name == 'schedule'
+        run: python3 gate.py final

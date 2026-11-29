@@ -98,6 +98,8 @@ def run(a):
         except Exception as e:
             failed += 1
             log.error("생성 실패 %s: %s", n.title, e)
+            if not a.dry_run and "검수 통과 실패" in str(e):   # 오늘은 같은 글을 다시 시도하지 않음
+                hist.add(n, "failed")
             continue
         if not made:
             continue

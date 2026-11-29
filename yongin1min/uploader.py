@@ -6,6 +6,8 @@ from datetime import datetime, timedelta
 
 import requests
 
+import gate
+
 from .config import DATA, IG_USERNAME, env
 
 API = "https://graph.facebook.com/v27.0"   # Instagram API with Unified Login
@@ -57,7 +59,8 @@ def check_pace(history, force=False):
         return
     now = datetime.now()
     times = [datetime.fromisoformat(r["at"]) for r in history.rows if r["status"] == "uploading" and not r.get("forced")]
-    if sum(t.date() == now.date() for t in times) >= MAX_PER_DAY:
+    posted, tries = gate.today(history.rows, now)
+    if posted >= MAX_PER_DAY or tries >= gate.MAX_TRIES:
         raise Pace(f"오늘 게시 한도({MAX_PER_DAY}건)에 도달했습니다")
     if times and now - max(times) < timedelta(hours=MIN_GAP_HOURS):
         raise Pace(f"이전 게시 후 {MIN_GAP_HOURS}시간이 지나지 않았습니다")

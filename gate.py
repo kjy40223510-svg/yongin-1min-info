@@ -1,0 +1,43 @@
+"""지금 올려야 할 몫이 밀려 있는지 확인 (표준 라이브러리만 사용, 설치 전에 실행).
+사용: python gate.py        -> GITHUB_OUTPUT에 due=true/false
+      python gate.py final  -> 하루 몫을 못 채웠으면 실패(GitHub 알림)"""
+import json
+import os
+import sys
+from datetime import datetime
+from pathlib import Path
+
+SLOTS = ((8, 0), (12, 30), (19, 0))
+DAY_START = 6      # 새벽 수동 게시는 하루 몫에서 제외
+MAX_TRIES = 5      # 결과가 불확실한 업로드가 반복될 때의 상한
+HISTORY = Path(__file__).parent / "data/posted_history.json"
+
+
+def today(rows, now):
+    """(오늘 게시 완료 수, 오늘 업로드 시도 수). 강제(수동 시험) 게시는 제외"""
+    day = [r for r in rows if datetime.fromisoformat(r["at"]).date() == now.date()
+           and datetime.fromisoformat(r["at"]).hour >= DAY_START]
+    forced = {r["uid"] for r in rows if r.get("forced")}
+    count = lambda s: sum(r["status"] == s and r["uid"] not in forced for r in day)
+    return count("posted"), count("uploading")
+
+
+def due(rows, now):
+    posted, tries = today(rows, now)
+    slots = sum((now.hour, now.minute) >= s for s in SLOTS)
+    return posted < slots and tries < MAX_TRIES
+
+
+if __name__ == "__main__":
+    rows = json.loads(HISTORY.read_text("utf8")) if HISTORY.exists() else []
+    now = datetime.now()
+    posted, tries = today(rows, now)
+    print(f"{now:%m-%d %H:%M} 오늘 게시 {posted}/{len(SLOTS)} (시도 {tries})")
+    if sys.argv[1:] == ["final"]:
+        if now.hour >= 22 and posted < len(SLOTS):
+            sys.exit(f"오늘 {posted}건만 게시됨: 확인 필요")
+    elif os.getenv("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+            f.write(f"due={'true' if due(rows, now) else 'false'}\n")
+    else:
+        print("due", due(rows, now))

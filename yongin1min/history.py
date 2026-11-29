@@ -22,7 +22,9 @@ class History:
         self.rows = json.loads(path.read_text("utf8")) if path.exists() else []
 
     def seen(self, n) -> bool:
-        return any(r["uid"] == n.uid or (r["status"] != "skipped" and similar(r["title"], n.title)) for r in self.rows[-300:])
+        today = datetime.now().date().isoformat()
+        return any((r["uid"] == n.uid and (r["status"] != "failed" or r["at"].startswith(today)))
+                   or (r["status"] not in ("skipped", "failed") and similar(r["title"], n.title)) for r in self.rows[-300:])
 
     def add(self, n, status: str, **extra):
         self.rows.append({"uid": n.uid, "title": n.title, "url": n.url, "status": status,
