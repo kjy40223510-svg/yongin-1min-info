@@ -81,14 +81,17 @@ def run(a):
     if not a.dry_run:   # 설정·간격 문제는 카피 생성 전에 확인
         uploader.check_pace(hist)
         conn = uploader.connect()
-    done = failed = 0
+    done = failed = skipped = 0
     for n in ranked:
-        if done >= a.limit or failed >= 5:
+        if done >= a.limit or failed >= 2 or skipped >= 4:
             break
         try:
             made = prepare(n, src, a.content)
         except copywriter.Skip as e:
             log.info("건너뜀 %s: %s", n.title, e)
+            skipped += 1
+            if not a.dry_run:   # 같은 글을 다시 판단하느라 사용량을 쓰지 않도록 기록
+                hist.add(n, "skipped")
             continue
         except Exception as e:
             failed += 1
@@ -107,7 +110,7 @@ def run(a):
         res = uploader.upload(conn, to_jpeg(pngs), cap)
         hist.add(n, "posted", **res)
         log.info("업로드 완료 %s %s", res["media_id"], res["post_url"])
-    return 0 if done else 1
+    return 0 if done or not failed else 1
 
 
 def main():

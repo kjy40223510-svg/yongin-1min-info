@@ -73,7 +73,7 @@ def verify(post, n):
     return [f"사실 확인: {i}" for i in v.issues]
 
 
-def write(n, tries=4):
+def write(n, tries=3):
     feedback = ""
     for _ in range(tries):
         fb = f"\n\n이전 초안의 문제를 고쳐 주세요: {feedback}" if feedback else ""
