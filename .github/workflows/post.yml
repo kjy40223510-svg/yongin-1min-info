@@ -1,0 +1,44 @@
+name: post
+on:
+  schedule:            # UTC. KST 08:07 / 12:37 / 19:07
+    - cron: "7 23 * * *"
+    - cron: "37 3 * * *"
+    - cron: "7 10 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run: {description: "업로드 없이 시험", type: boolean, default: true}
+permissions: {contents: write}
+concurrency: {group: post, cancel-in-progress: false}
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TZ: Asia/Seoul
+      IG_USERNAME: yongin_1min_info
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
+      CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
+      CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11", cache: pip}
+      - run: pip install -r requirements.txt && playwright install --with-deps --only-shell chromium
+      - name: source check
+        if: github.event_name == 'workflow_dispatch'
+        run: python -X utf8 main.py run --list
+      - name: run
+        env:
+          DRY: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '--dry-run' || '' }}
+        run: python -X utf8 main.py run --limit 1 $DRY
+      - name: save history
+        if: always()
+        run: |
+          git config user.name bot && git config user.email bot@users.noreply.github.com
+          git add data && git diff --cached --quiet || (git commit -m "history" && (git push || (git pull --rebase && git push)))
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: output, path: "output/", retention-days: 7, if-no-files-found: ignore}

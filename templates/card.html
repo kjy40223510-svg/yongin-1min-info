@@ -1,0 +1,35 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>
+@font-face{font-family:Pretendard;src:url("{{ font }}") format("woff2");font-weight:45 920}
+{{ css|safe }}
+</style></head><body>
+{% macro hl(line) %}{% if post.highlight and post.highlight in line %}{% set parts = line.split(post.highlight, 1) %}{{ parts[0] }}<mark>{{ post.highlight }}</mark>{{ parts[1] }}{% else %}{{ line }}{% endif %}{% endmacro %}
+{% macro foot() %}<footer><span>출처: {{ source }}</span><span>{{ handle }}</span></footer>{% endmacro %}
+
+<section class="card cover {{ theme }}" data-name="1">
+  <header><span class="badge">{{ post.badge }}</span><span class="issue">{{ issue }}</span></header>
+  <div class="hero">
+    <h1>{% for l in post.headline %}<span>{{ hl(l) }}</span>{% endfor %}</h1>
+    <p class="sub">{{ post.sub }}</p>
+  </div>
+  {% if theme == 'estate' and post.stats %}
+  <div class="stats n{{ post.stats|length }}">{% for s in post.stats %}<div><em>{{ s.label }}</em><b>{{ s.value }}<i>{{ s.unit }}</i></b></div>{% endfor %}</div>
+  {% else %}
+  <dl class="peek">{% for f in post.facts[:3] %}<div><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div>{% endfor %}</dl>
+  {% endif %}
+  {{ foot() }}
+</section>
+
+<section class="card detail {{ theme }}" data-name="2">
+  <header><span class="badge">{{ post.badge }}</span></header>
+  <h2>한눈에 보기</h2>
+  <dl class="table">{% for f in post.facts %}<div><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div>{% endfor %}</dl>
+  {{ foot() }}
+</section>
+
+<section class="card points {{ theme }}" data-name="3">
+  <header><span class="badge">{{ post.badge }}</span></header>
+  <h2>{{ post.point_heading }}</h2>
+  <ol>{% for p in post.points %}<li><h3>{{ p.title }}</h3><p>{{ p.body }}</p></li>{% endfor %}</ol>
+  {{ foot() }}
+</section>
+</body></html>

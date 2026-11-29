@@ -1,0 +1,141 @@
+import argparse
+import json
+import logging
+import sys
+from datetime import datetime
+from pathlib import Path
+
+from yongin1min import copywriter, quality, uploader
+from yongin1min.config import LOGS, OUTPUT
+from yongin1min.history import History
+from yongin1min.models import Post
+from yongin1min.render import render, to_jpeg
+from yongin1min.select import rank, theme_for
+from yongin1min.sources import all_sources
+
+log = logging.getLogger("yongin")
+
+
+def collect(only=None):
+    out, by_name = [], {}
+    for s in all_sources():
+        if only and s.name not in only:
+            continue
+        by_name[s.name] = s
+        try:
+            rows = s.list()
+            (log.info if rows else log.warning)("수집 %-10s %d건", s.name, len(rows))
+            out += rows
+        except Exception as e:   # 한 사이트가 막혀도 나머지는 계속
+            log.error("수집 실패 %s: %s", s.name, e)
+    return list({n.uid: n for n in out}.values()), by_name
+
+
+def prepare(n, src, content):
+    """본문 수집 → 카피 → 검수 → 렌더링. 본문이 부족하면 None"""
+    n.body = src[n.adapter].detail(n)
+    if len(n.body) < 120:
+        log.info("본문이 짧아 건너뜀: %s", n.title)
+        return None
+    if len(n.body) > 40000:   # 일부만 읽고 쓰면 조건을 빠뜨릴 수 있어 게시하지 않음
+        log.info("본문이 너무 길어 건너뜀: %s", n.title)
+        return None
+    if content:
+        post = Post.model_validate_json(Path(content).read_text("utf8"))
+        err = copywriter.verify(post, n)
+        if err:
+            raise RuntimeError("; ".join(err))
+    else:
+        post = copywriter.write(n)
+    out = OUTPUT / f"{datetime.now():%Y%m%d_%H%M%S}_{n.uid.replace(':', '-')[:40]}"
+    pngs = render(post, n, out)
+    cap = quality.caption(post)
+    (out / "caption.txt").write_text(cap, "utf8")
+    (out / "post.json").write_text(post.model_dump_json(indent=1), "utf8")
+    (out / "source.json").write_text(json.dumps(
+        {"title": n.title, "url": n.url, "theme": n.theme, "body": n.body}, ensure_ascii=False, indent=1), "utf8")
+    log.info("생성 완료 [%s] %s -> %s", n.theme, n.title, out)
+    return out, pngs, cap
+
+
+def run(a):
+    hist = History()
+    notices, src = collect(a.source)
+    if a.uid:
+        ranked = [n for n in notices if n.uid == a.uid]
+        for n in ranked:
+            n.theme = a.theme or theme_for(n)
+            if not a.dry_run and hist.seen(n):
+                log.error("이미 올린(또는 업로드 시도한) 소식입니다: %s", n.title)
+                return 1
+    else:
+        ranked = rank(notices, hist, a.theme)
+    if a.list:
+        for n in ranked[:25]:
+            print(f"{n.score:3d} {n.theme:8s} {n.posted} {n.uid:28s} {n.title[:60]}")
+        return 0
+    if not ranked:
+        log.warning("새로 올릴 소식이 없습니다")
+        return 0
+    conn = None
+    if not a.dry_run:   # 설정·간격 문제는 카피 생성 전에 확인
+        uploader.check_pace(hist)
+        conn = uploader.connect()
+    done = failed = 0
+    for n in ranked:
+        if done >= a.limit or failed >= 5:
+            break
+        try:
+            made = prepare(n, src, a.content)
+        except copywriter.Skip as e:
+            log.info("건너뜀 %s: %s", n.title, e)
+            continue
+        except Exception as e:
+            failed += 1
+            log.error("생성 실패 %s: %s", n.title, e)
+            continue
+        if not made:
+            continue
+        out, pngs, cap = made
+        done += 1
+        if a.dry_run:
+            continue
+        if done > 1:
+            uploader.check_pace(hist)
+        # 응답이 끊겨도 다음 실행에서 중복 업로드되지 않도록 먼저 기록
+        hist.add(n, "uploading", output=str(out))
+        res = uploader.upload(conn, to_jpeg(pngs), cap)
+        hist.add(n, "posted", **res)
+        log.info("업로드 완료 %s %s", res["media_id"], res["post_url"])
+    return 0 if done else 1
+
+
+def main():
+    sys.stdout.reconfigure(encoding="utf8")
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s", handlers=[
+        logging.StreamHandler(sys.stdout),
+        logging.FileHandler(LOGS / f"{datetime.now():%Y%m%d}.log", encoding="utf8")])
+    for q in ("httpx",):
+        logging.getLogger(q).setLevel(logging.WARNING)
+    p = argparse.ArgumentParser(description="용인시1분정보 인스타그램 파이프라인")
+    sub = p.add_subparsers(dest="cmd", required=True)
+    r = sub.add_parser("run", help="수집 -> 카드 생성 -> 업로드")
+    r.add_argument("--dry-run", action="store_true", help="업로드 없이 생성까지만")
+    r.add_argument("--list", action="store_true", help="후보 목록만 출력")
+    r.add_argument("--theme", choices=["magazine", "benefit", "estate"])
+    r.add_argument("--limit", type=int, default=1)
+    r.add_argument("--source", nargs="*", help="특정 소스만")
+    r.add_argument("--uid", help="특정 소식 지정")
+    r.add_argument("--content", help="카피 JSON 직접 지정 (--uid와 함께)")
+    a = p.parse_args()
+    if a.content and not a.uid:
+        p.error("--content는 --uid와 함께 사용하세요")
+    try:
+        return run(a)
+    except (uploader.NotReady, uploader.ApiError) as e:
+        log.error("%s", e)
+        return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

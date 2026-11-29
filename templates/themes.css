@@ -1,0 +1,58 @@
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Pretendard,"Noto Sans KR",sans-serif;letter-spacing:-.03em;line-height:1.5;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;width:1080px}
+.card{width:1080px;height:1350px;padding:88px 80px 72px;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);overflow:hidden}
+header{display:flex;justify-content:space-between;align-items:center;flex:none}
+.badge{font-size:30px;font-weight:700;line-height:1;padding:17px 28px;border-radius:99px;background:var(--badge-bg);color:var(--badge-ink)}
+.issue{font-size:28px;font-weight:500;color:var(--mute);font-variant-numeric:tabular-nums}
+h1{font-weight:800;font-size:108px;line-height:1.24;letter-spacing:-.045em}
+h1 span{display:block;white-space:nowrap}
+mark{color:inherit;background:linear-gradient(transparent 62%,var(--hl) 62%,var(--hl) 93%,transparent 93%);padding:0 6px;margin:0 -6px}
+.hero{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;padding:24px 0}
+.sub{font-size:43px;font-weight:500;line-height:1.5;color:var(--soft);margin-top:40px}
+h2{font-size:72px;font-weight:800;line-height:1.28;letter-spacing:-.04em;margin:56px 0 44px;flex:none}
+dl,ol,.stats{flex:none}
+dt{color:var(--key);font-weight:700}
+footer{display:flex;justify-content:space-between;font-size:25px;font-weight:500;color:var(--mute);padding-top:40px;flex:none;margin-top:auto}
+li h3{font-size:44px;font-weight:700;line-height:1.35}
+li p{font-size:37px;font-weight:500;line-height:1.48;color:var(--soft);margin-top:8px}
+
+/* 매거진 뉴스 */
+.magazine{--bg:#F8F9FA;--ink:#111827;--soft:#374151;--mute:#6B7280;--key:#1E3A8A;--hl:#FFE26A;--badge-bg:#111827;--badge-ink:#fff;--line:#111827}
+.magazine.cover{--bg:#111827;--ink:#fff;--soft:#D5DAE3;--mute:#9CA3AF;--key:#FFE26A;--hl:#3B5BDB;--badge-bg:#fff;--badge-ink:#111827;--line:#4B5563}
+.magazine .peek{border-top:3px solid var(--line)}
+.magazine .peek div{display:flex;gap:36px;padding:25px 0;border-bottom:1px solid #374151;font-size:37px;line-height:1.42}
+.magazine .peek dt{flex:0 0 170px}.magazine .peek dd{font-weight:600}
+.magazine .table{border-top:4px solid var(--line)}
+.magazine .table div{padding:30px 0;border-bottom:1px solid #D1D5DB}
+.magazine .table dt{font-size:32px;margin-bottom:4px}.magazine .table dd{font-size:45px;font-weight:700;line-height:1.38}
+.magazine ol{list-style:none;display:grid;gap:22px}
+.magazine li{background:#fff;border:1px solid #E5E7EB;border-radius:20px;padding:32px 40px}
+
+/* 생활 혜택 */
+.benefit{--bg:#FAF7F2;--ink:#22302A;--soft:#46534C;--mute:#7C7A72;--key:#0B7A53;--hl:#A9E5C8;--badge-bg:#0B7A53;--badge-ink:#fff}
+.benefit .peek{background:#fff;border-radius:36px;padding:22px 48px}
+.benefit .peek div{display:flex;gap:32px;padding:27px 0;font-size:39px;line-height:1.4}
+.benefit .peek div+div{border-top:2px solid #F0EBE1}
+.benefit .peek dt{flex:0 0 130px}.benefit .peek dd{font-weight:700}
+.benefit .table{display:grid;gap:22px}
+.benefit .table div{background:#fff;border-radius:28px;padding:32px 44px}
+.benefit .table dt{font-size:32px;margin-bottom:4px}.benefit .table dd{font-size:45px;font-weight:700;line-height:1.38}
+.benefit .table div:first-child{background:#0B7A53;color:#fff}.benefit .table div:first-child dt{color:#BFEBD6}
+.benefit ol{list-style:none;display:grid}
+.benefit li{padding:34px 0;border-top:2px solid #E4DCCD}
+
+/* 부동산 브리핑 */
+.estate{--bg:#fff;--ink:#0F172A;--soft:#334155;--mute:#64748B;--key:#2563EB;--hl:#BFD4FF;--badge-bg:#2563EB;--badge-ink:#fff}
+.estate.cover{--bg:#0F172A;--ink:#fff;--soft:#CBD5E1;--mute:#94A3B8;--key:#8DB4FF;--hl:#2563EB}
+.estate .peek div{display:flex;gap:32px;padding:26px 0;border-top:1px solid #334155;font-size:38px;line-height:1.4}
+.estate .peek dt{flex:0 0 170px}.estate .peek dd{font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.stats.n1{grid-template-columns:1fr}.stats.n3 div:first-child{grid-column:1/-1}
+.stats div{background:#1E293B;border-radius:24px;padding:32px 40px}
+.stats em{display:block;font-style:normal;font-size:31px;font-weight:600;color:#A9BBD6}
+.stats b{font-size:84px;line-height:1.18;font-weight:800;white-space:nowrap}.stats i{font-style:normal;font-size:40px;font-weight:700;margin-left:8px}
+.estate .table div{display:flex;gap:32px;padding:34px 0;border-top:2px solid #E2E8F0;line-height:1.4}
+.estate .table dt{flex:0 0 190px;font-size:36px}.estate .table dd{font-size:43px;font-weight:700}
+.estate ol{list-style:none;display:grid;gap:22px}
+.estate li{background:#EFF4FF;border-radius:20px;padding:32px 40px}
+.sub,dd,li p,li h3{text-wrap:balance}
