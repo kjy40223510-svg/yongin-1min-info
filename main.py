@@ -34,7 +34,7 @@ def collect(only=None):
 def prepare(n, src, content):
     """본문 수집 → 카피 → 검수 → 렌더링. 본문이 부족하면 None"""
     n.body = src[n.adapter].detail(n)
-    if len(n.body) < 120:
+    if len(n.body) < (60 if n.adapter == "culture" else 120):
         log.info("본문이 짧아 건너뜀: %s", n.title)
         return None
     if len(n.body) > 40000:   # 일부만 읽고 쓰면 조건을 빠뜨릴 수 있어 게시하지 않음
