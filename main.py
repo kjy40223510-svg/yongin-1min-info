@@ -79,7 +79,7 @@ def run(a):
         return 0
     conn = None
     if not a.dry_run:   # 설정·간격 문제는 카피 생성 전에 확인
-        uploader.check_pace(hist)
+        uploader.check_pace(hist, a.force)
         conn = uploader.connect()
     done = failed = skipped = 0
     for n in ranked:
@@ -106,7 +106,7 @@ def run(a):
         if done > 1:
             uploader.check_pace(hist)
         # 응답이 끊겨도 다음 실행에서 중복 업로드되지 않도록 먼저 기록
-        hist.add(n, "uploading", output=str(out))
+        hist.add(n, "uploading", output=out.name, forced=a.force)
         res = uploader.upload(conn, to_jpeg(pngs), cap)
         hist.add(n, "posted", **res)
         log.info("업로드 완료 %s %s", res["media_id"], res["post_url"])
@@ -128,6 +128,7 @@ def main():
     r.add_argument("--theme", choices=["magazine", "benefit", "estate"])
     r.add_argument("--limit", type=int, default=1)
     r.add_argument("--source", nargs="*", help="특정 소스만")
+    r.add_argument("--force", action="store_true", help="간격·횟수 제한 1회 무시 (수동 시험용)")
     r.add_argument("--uid", help="특정 소식 지정")
     r.add_argument("--content", help="카피 JSON 직접 지정 (--uid와 함께)")
     a = p.parse_args()

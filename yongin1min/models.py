@@ -45,7 +45,7 @@ class Verdict(BaseModel):
 
 
 class Post(BaseModel):
-    skip_reason: str = Field(default="", description="이미 끝난 일정이거나, 시정 홍보라 주민에게 실익이 없거나, 본문만으로 정보가 부족하면 그 이유. 올릴 만하면 빈 문자열")
+    skip_reason: str = Field(default="", description="이미 끝난 일정이거나, 시정 홍보라 주민에게 실익이 없거나, 선착순·인원 제한 모집이 이미 시작되어 마감 여부를 알 수 없거나, 본문만으로 정보가 부족하면 그 이유. 올릴 만하면 빈 문자열")
     usefulness: int = Field(default=5, description="주민 실익 1~5. 5: 돈·시간을 아끼거나 손해를 막음(지원금, 무료 혜택, 요금·교통·행정 변경, 청약 일정). 4: 곧 신청·참여할 수 있는 무료·저가 프로그램. 3: 알아두면 좋은 정도. 2: 일부만 해당하는 소식. 1: 시정 홍보·캠페인. 후하게 주지 않기")
     badge: str = Field(description="예: 용인특례시 · 건강복지")
     headline: List[str] = Field(description="정확히 2줄, 줄당 12자 이내")

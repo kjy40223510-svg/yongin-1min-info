@@ -46,13 +46,15 @@ def _token():
     return t
 
 
-def check_pace(history):
+def check_pace(history, force=False):
     if PAUSE_FILE.exists():
         raise NotReady(f"일시 정지 상태: {PAUSE_FILE.read_text('utf8')}")
+    if force:
+        return
     now = datetime.now()
-    times = [datetime.fromisoformat(r["at"]) for r in history.rows if r["status"] == "uploading"]
-    if sum(now - t < timedelta(hours=24) for t in times) >= MAX_PER_DAY:
-        raise NotReady(f"최근 24시간 게시 한도({MAX_PER_DAY}건)에 도달했습니다")
+    times = [datetime.fromisoformat(r["at"]) for r in history.rows if r["status"] == "uploading" and not r.get("forced")]
+    if sum(t.date() == now.date() for t in times) >= MAX_PER_DAY:
+        raise NotReady(f"오늘 게시 한도({MAX_PER_DAY}건)에 도달했습니다")
     if times and now - max(times) < timedelta(hours=MIN_GAP_HOURS):
         raise NotReady(f"이전 게시 후 {MIN_GAP_HOURS}시간이 지나지 않았습니다")
 
