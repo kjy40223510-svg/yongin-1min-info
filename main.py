@@ -5,7 +5,7 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-from yongin1min import copywriter, quality, uploader
+from yongin1min import copywriter, editor, quality, uploader
 from yongin1min.config import LOGS, OUTPUT
 from yongin1min.history import History
 from yongin1min.models import Post
@@ -81,9 +81,11 @@ def run(a):
     if not a.dry_run:   # 설정·간격 문제는 카피 생성 전에 확인
         uploader.check_pace(hist, a.force)
         conn = uploader.connect()
+    if not a.uid:
+        ranked = editor.choose(ranked, hist)
     done = failed = skipped = 0
     for n in ranked:
-        if done >= a.limit or failed >= 2 or skipped >= 4:
+        if done >= a.limit or failed >= 3 or skipped >= 4:
             break
         try:
             made = prepare(n, src, a.content)
@@ -136,6 +138,9 @@ def main():
         p.error("--content는 --uid와 함께 사용하세요")
     try:
         return run(a)
+    except uploader.Pace as e:   # 오늘 몫을 다 올렸거나 간격 대기: 정상
+        log.info("%s", e)
+        return 0
     except (uploader.NotReady, uploader.ApiError) as e:
         log.error("%s", e)
         return 2

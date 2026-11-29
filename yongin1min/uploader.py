@@ -17,6 +17,10 @@ class NotReady(RuntimeError):
     """설정 부족 또는 게시 간격 제한"""
 
 
+class Pace(NotReady):
+    """하루 한도·간격 대기 (정상 상황)"""
+
+
 class ApiError(RuntimeError):
     pass
 
@@ -54,9 +58,9 @@ def check_pace(history, force=False):
     now = datetime.now()
     times = [datetime.fromisoformat(r["at"]) for r in history.rows if r["status"] == "uploading" and not r.get("forced")]
     if sum(t.date() == now.date() for t in times) >= MAX_PER_DAY:
-        raise NotReady(f"오늘 게시 한도({MAX_PER_DAY}건)에 도달했습니다")
+        raise Pace(f"오늘 게시 한도({MAX_PER_DAY}건)에 도달했습니다")
     if times and now - max(times) < timedelta(hours=MIN_GAP_HOURS):
-        raise NotReady(f"이전 게시 후 {MIN_GAP_HOURS}시간이 지나지 않았습니다")
+        raise Pace(f"이전 게시 후 {MIN_GAP_HOURS}시간이 지나지 않았습니다")
 
 
 def connect():

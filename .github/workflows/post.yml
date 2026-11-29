@@ -4,6 +4,7 @@ on:
     - cron: "7 23 * * *"
     - cron: "37 3 * * *"
     - cron: "7 10 * * *"
+    - cron: "37 13 * * *"   # 22:37 예비: 앞에서 빠진 게 있을 때만 게시
   workflow_dispatch:
     inputs:
       dry_run: {description: "업로드 없이 시험", type: boolean, default: true}
