@@ -45,6 +45,9 @@ def rank(notices, history, theme=None, max_age=12):
         if n.adapter == "culture":   # 공연은 많으니 최근에 올렸으면 뒤로, 인기 장르는 앞으로
             n.score += (4 if re.search(r"뮤지컬|연극|콘서트|발레|호두까기|만원|크리스마스", n.title) else -4)
             n.score -= 12 if any(u.startswith("culture:") for u in recent) else 0
+        if n.adapter == "tour":
+            n.score += 6
+            n.score -= 14 if any(u.startswith("tour:") for u in recent) else 0
         if last and n.theme == last:   # 같은 분야가 연달아 나오지 않게
             n.score -= 5
         if n.score >= MIN_SCORE:
