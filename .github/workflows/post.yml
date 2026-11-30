@@ -34,9 +34,6 @@ jobs:
         run: pip install -r requirements.txt && playwright install --with-deps --only-shell chromium
       - if: github.event_name == 'workflow_dispatch' || steps.gate.outputs.due == 'true'
         run: npm install -g @anthropic-ai/claude-code
-      - name: source check
-        if: github.event_name == 'workflow_dispatch'
-        run: python -X utf8 main.py run --list
       - name: run
         if: github.event_name == 'workflow_dispatch' || steps.gate.outputs.due == 'true'
         env:

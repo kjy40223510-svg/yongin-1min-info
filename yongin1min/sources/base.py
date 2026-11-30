@@ -50,7 +50,7 @@ class Source:
         self.s.mount("https://www.cheoingu.go.kr", OldTLS())
 
     def soup(self, url, encoding=None):
-        r = self.s.get(url, timeout=50)
+        r = self.s.get(url, timeout=(10, 30))
         r.raise_for_status()
         time.sleep(0.4)   # 공공 사이트 부담 최소화
         return BeautifulSoup(r.content, "html.parser", from_encoding=encoding)

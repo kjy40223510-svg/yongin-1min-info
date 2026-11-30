@@ -2,6 +2,7 @@ import argparse
 import json
 import logging
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
 
@@ -17,17 +18,20 @@ log = logging.getLogger("yongin")
 
 
 def collect(only=None):
-    out, by_name = [], {}
-    for s in all_sources():
-        if only and s.name not in only:
-            continue
-        by_name[s.name] = s
+    srcs = [s for s in all_sources() if not only or s.name in only]
+    out, by_name = [], {s.name: s for s in srcs}
+
+    def one(s):
         try:
             rows = s.list()
             (log.info if rows else log.warning)("수집 %-10s %d건", s.name, len(rows))
-            out += rows
+            return rows
         except Exception as e:   # 한 사이트가 막혀도 나머지는 계속
-            log.error("수집 실패 %s: %s", s.name, e)
+            log.error("수집 실패 %s: %s", s.name, str(e)[:160])
+            return []
+    with ThreadPoolExecutor(5) as ex:
+        for rows in ex.map(one, srcs):
+            out += rows
     return list({n.uid: n for n in out}.values()), by_name
 
 
