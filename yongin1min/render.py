@@ -1,4 +1,3 @@
-from datetime import date
 from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader
@@ -9,12 +8,12 @@ from .config import HANDLE, ROOT
 
 # 넘치는 글은 조금씩 줄이되 본문 78% 아래로는 내려가지 않고 실패 처리 (4050 가독성 하한)
 FIT = """() => [...document.querySelectorAll('.card')].map(c => {
-  const inner = c.clientWidth - 160;
-  c.querySelectorAll('h1').forEach(h => { let s = 108;
+  const inner = c.clientWidth - 150;
+  c.querySelectorAll('h1').forEach(h => { let s = 124;
     const wide = () => [...h.children].some(x => { const r = document.createRange();
       r.selectNodeContents(x); return r.getBoundingClientRect().width > inner; });
     while (wide() && s > 66) { s -= 2; h.style.fontSize = s + 'px'; } });
-  const els = [...c.querySelectorAll('h2,dt,dd,li h3,li p,.sub,b,em')];
+  const els = [...c.querySelectorAll('h2,dt,dd,li h3,li p,.sub')];
   const base = els.map(e => parseFloat(getComputedStyle(e).fontSize));
   let k = 1;
   const over = () => c.scrollHeight > c.clientHeight + 1 || c.scrollWidth > c.clientWidth + 1;
@@ -27,7 +26,7 @@ def render(post, notice, out: Path):
     out.mkdir(parents=True, exist_ok=True)
     env = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=True)
     html = env.get_template("card.html").render(
-        post=post, theme=notice.theme, source=notice.source, handle=HANDLE, issue=f"{date.today():%Y.%m.%d}",
+        post=post, topic=post.topic, source=notice.source, handle=HANDLE,
         css=(ROOT / "templates/themes.css").read_text("utf8"),
         font=(ROOT / "assets/fonts/PretendardVariable.woff2").as_uri())
     page_file = out / "card.html"
