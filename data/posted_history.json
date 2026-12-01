@@ -127,5 +127,38 @@
   "at": "2026-12-01T09:01:58",
   "media_id": "18133713721699044",
   "post_url": "https://www.instagram.com/p/DgYpNSsCfN5/"
+ },
+ {
+  "uid": "yongin:20261201124424270",
+  "title": "[농촌테마파크] 2026년 딸기 수확 및 디저트 만들기 체험",
+  "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1259&q_clCode=-1&q_bbscttSn=20261201124424270",
+  "status": "skipped",
+  "at": "2026-12-01T12:58:39"
+ },
+ {
+  "uid": "yongin:20261130142123014",
+  "title": "2026년 2차 경기주택도시공사 매입임대 예비입주자 모집공고문 안내",
+  "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261130142123014",
+  "status": "failed",
+  "at": "2026-12-01T13:00:35"
+ },
+ {
+  "uid": "gosi:149872",
+  "title": "수지1구역 수지삼성4차 재건축사업  정비계획 변경(안) 및 정비구역 지정...",
+  "url": "https://eminwon.yongin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=Y&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=149872",
+  "status": "uploading",
+  "at": "2026-12-01T13:01:39",
+  "output": "20261201_130137_gosi-149872",
+  "theme": "estate",
+  "forced": false
+ },
+ {
+  "uid": "gosi:149872",
+  "title": "수지1구역 수지삼성4차 재건축사업  정비계획 변경(안) 및 정비구역 지정...",
+  "url": "https://eminwon.yongin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=Y&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=149872",
+  "status": "posted",
+  "at": "2026-12-01T13:02:23",
+  "media_id": "17996481453082773",
+  "post_url": "https://www.instagram.com/p/DgZExEhF0L_/"
  }
 ]
