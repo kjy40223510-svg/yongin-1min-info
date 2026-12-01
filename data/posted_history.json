@@ -160,5 +160,31 @@
   "at": "2026-12-01T13:02:23",
   "media_id": "17996481453082773",
   "post_url": "https://www.instagram.com/p/DgZExEhF0L_/"
+ },
+ {
+  "uid": "culture:16757",
+  "title": "[공연·전시] 뮤지컬 <호두까기인형>",
+  "url": "https://www.yongin.go.kr/partInfo/cultureArt/BD_selectCultureArt.do?q_showIdx=16757&q_year=2026&q_month=12",
+  "status": "skipped",
+  "at": "2026-12-01T21:13:09"
+ },
+ {
+  "uid": "yongin:20261126110835735",
+  "title": "용인특례시, QR코드로 간편하게! 반려동물등록 AI 플랫폼 서비스 안내",
+  "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261126110835735",
+  "status": "uploading",
+  "at": "2026-12-01T21:13:53",
+  "output": "20261201_211351_yongin-20261126110835735",
+  "theme": "magazine",
+  "forced": false
+ },
+ {
+  "uid": "yongin:20261126110835735",
+  "title": "용인특례시, QR코드로 간편하게! 반려동물등록 AI 플랫폼 서비스 안내",
+  "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261126110835735",
+  "status": "posted",
+  "at": "2026-12-01T21:14:25",
+  "media_id": "17956374123320024",
+  "post_url": "https://www.instagram.com/p/DgZ9GfGjhtt/"
  }
 ]
