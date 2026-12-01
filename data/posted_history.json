@@ -108,5 +108,24 @@
   "at": "2026-11-30T19:26:17",
   "media_id": "17946388020380718",
   "post_url": "https://www.instagram.com/p/DgXL5u_DSEF/"
+ },
+ {
+  "uid": "tour:카페:2836556,2834615,2837070,2838594",
+  "title": "기흥구 카페 4곳 - 카페서천, 어반리프, 구성커피로스터스, 문스",
+  "url": "https://apis.data.go.kr/B551011/KorService2/",
+  "status": "uploading",
+  "at": "2026-12-01T09:00:50",
+  "output": "20261201_090049_tour-카페-2836556,2834615,2837070,2838594",
+  "theme": "benefit",
+  "forced": false
+ },
+ {
+  "uid": "tour:카페:2836556,2834615,2837070,2838594",
+  "title": "기흥구 카페 4곳 - 카페서천, 어반리프, 구성커피로스터스, 문스",
+  "url": "https://apis.data.go.kr/B551011/KorService2/",
+  "status": "posted",
+  "at": "2026-12-01T09:01:58",
+  "media_id": "18133713721699044",
+  "post_url": "https://www.instagram.com/p/DgYpNSsCfN5/"
  }
 ]
