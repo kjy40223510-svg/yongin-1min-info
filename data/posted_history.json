@@ -212,5 +212,38 @@
   "at": "2026-12-02T09:47:08",
   "media_id": "18123338744050353",
   "post_url": "https://www.instagram.com/p/DgbTN6gjWU9/"
+ },
+ {
+  "uid": "culture:16758",
+  "title": "[공연·전시] 뮤지컬 <산타클로스와 브레멘음악대>",
+  "url": "https://www.yongin.go.kr/partInfo/cultureArt/BD_selectCultureArt.do?q_showIdx=16758&q_year=2026&q_month=12",
+  "status": "failed",
+  "at": "2026-12-02T13:18:40"
+ },
+ {
+  "uid": "yongin:20261130142123014",
+  "title": "2026년 2차 경기주택도시공사 매입임대 예비입주자 모집공고문 안내",
+  "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261130142123014",
+  "status": "skipped",
+  "at": "2026-12-02T13:19:14"
+ },
+ {
+  "uid": "culture:16801",
+  "title": "[공연·전시] 바다탐험대 옥토넛 시즌4 : 숨겨진 보물을 찾아라!",
+  "url": "https://www.yongin.go.kr/partInfo/cultureArt/BD_selectCultureArt.do?q_showIdx=16801&q_year=2026&q_month=12",
+  "status": "uploading",
+  "at": "2026-12-02T13:19:31",
+  "output": "20261202_131930_culture-16801",
+  "theme": "benefit",
+  "forced": false
+ },
+ {
+  "uid": "culture:16801",
+  "title": "[공연·전시] 바다탐험대 옥토넛 시즌4 : 숨겨진 보물을 찾아라!",
+  "url": "https://www.yongin.go.kr/partInfo/cultureArt/BD_selectCultureArt.do?q_showIdx=16801&q_year=2026&q_month=12",
+  "status": "posted",
+  "at": "2026-12-02T13:20:00",
+  "media_id": "18104117669454637",
+  "post_url": "https://www.instagram.com/p/DgbrmukjT1h/"
  }
 ]
