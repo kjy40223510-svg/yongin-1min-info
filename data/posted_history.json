@@ -186,5 +186,31 @@
   "at": "2026-12-01T21:14:25",
   "media_id": "17956374123320024",
   "post_url": "https://www.instagram.com/p/DgZ9GfGjhtt/"
+ },
+ {
+  "uid": "yongin:20261202075637616",
+  "title": "용인특례시, 중부권광역급행철도(JTX) 사업 ‘청신호’…부가세 영세율 적용 받도록 세법개정",
+  "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261202075637616",
+  "status": "skipped",
+  "at": "2026-12-02T09:45:54"
+ },
+ {
+  "uid": "tour:맛집:2759830,810992,811067,2751600",
+  "title": "기흥구 맛집 4곳 - 화덕위에 고등어, 하이드파크, 바소, 살살녹소",
+  "url": "https://apis.data.go.kr/B551011/KorService2/",
+  "status": "uploading",
+  "at": "2026-12-02T09:46:25",
+  "output": "20261202_094624_tour-맛집-2759830,810992,811067,2751600",
+  "theme": "benefit",
+  "forced": false
+ },
+ {
+  "uid": "tour:맛집:2759830,810992,811067,2751600",
+  "title": "기흥구 맛집 4곳 - 화덕위에 고등어, 하이드파크, 바소, 살살녹소",
+  "url": "https://apis.data.go.kr/B551011/KorService2/",
+  "status": "posted",
+  "at": "2026-12-02T09:47:08",
+  "media_id": "18123338744050353",
+  "post_url": "https://www.instagram.com/p/DgbTN6gjWU9/"
  }
 ]
