@@ -302,5 +302,24 @@
   "at": "2026-12-03T14:11:07",
   "media_id": "18095843810199644",
   "post_url": "https://www.instagram.com/p/DgeWOB8ESX-/"
+ },
+ {
+  "uid": "tour:맛집:2756808,2749557,2756785,133201",
+  "title": "처인구 맛집 4곳 - 신짬뽕, 바위꽃, 원삼메밀집, 송전매운탕",
+  "url": "https://apis.data.go.kr/B551011/KorService2/",
+  "status": "uploading",
+  "at": "2026-12-03T20:23:51",
+  "output": "20261203_202349_tour-맛집-2756808,2749557,2756785,133201",
+  "theme": "benefit",
+  "forced": false
+ },
+ {
+  "uid": "tour:맛집:2756808,2749557,2756785,133201",
+  "title": "처인구 맛집 4곳 - 신짬뽕, 바위꽃, 원삼메밀집, 송전매운탕",
+  "url": "https://apis.data.go.kr/B551011/KorService2/",
+  "status": "posted",
+  "at": "2026-12-03T20:24:23",
+  "media_id": "18063535115652584",
+  "post_url": "https://www.instagram.com/p/DgfA9W9D110/"
  }
 ]
