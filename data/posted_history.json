@@ -442,5 +442,24 @@
   "at": "2026-12-05T19:57:16",
   "media_id": "18118035773147707",
   "post_url": "https://www.instagram.com/p/DgkHdAPjPdO/"
+ },
+ {
+  "uid": "tour:카페:2749472,2917448,2749848",
+  "title": "수지구 카페 3곳 - 르헤브드베베, 카페다작, 책가옥",
+  "url": "https://apis.data.go.kr/B551011/KorService2/",
+  "status": "uploading",
+  "at": "2026-12-06T08:48:35",
+  "output": "20261206_084833_tour-카페-2749472,2917448,2749848",
+  "theme": "benefit",
+  "forced": false
+ },
+ {
+  "uid": "tour:카페:2749472,2917448,2749848",
+  "title": "수지구 카페 3곳 - 르헤브드베베, 카페다작, 책가옥",
+  "url": "https://apis.data.go.kr/B551011/KorService2/",
+  "status": "posted",
+  "at": "2026-12-06T08:49:40",
+  "media_id": "18000196638062268",
+  "post_url": "https://www.instagram.com/p/Dglf0bnmkii/"
  }
 ]
