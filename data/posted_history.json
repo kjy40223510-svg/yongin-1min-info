@@ -378,5 +378,24 @@
   "at": "2026-12-04T20:00:14",
   "media_id": "18127386575214402",
   "post_url": "https://www.instagram.com/p/Dghi99hGukW/"
+ },
+ {
+  "uid": "tour:맛집:2749468,2751597,811276,2742193",
+  "title": "수지구 맛집 4곳 - 뜰사랑, 미젠한정식, 산사랑, 꽃담",
+  "url": "https://apis.data.go.kr/B551011/KorService2/",
+  "status": "uploading",
+  "at": "2026-12-05T08:59:45",
+  "output": "20261205_085943_tour-맛집-2749468,2751597,811276,2742193",
+  "theme": "benefit",
+  "forced": false
+ },
+ {
+  "uid": "tour:맛집:2749468,2751597,811276,2742193",
+  "title": "수지구 맛집 4곳 - 뜰사랑, 미젠한정식, 산사랑, 꽃담",
+  "url": "https://apis.data.go.kr/B551011/KorService2/",
+  "status": "posted",
+  "at": "2026-12-05T09:00:37",
+  "media_id": "18103982156451538",
+  "post_url": "https://www.instagram.com/p/Dgi8R0ZkSXa/"
  }
 ]
