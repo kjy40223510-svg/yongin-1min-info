@@ -43,6 +43,10 @@ jobs:
         env:
           THREADS_KEY: ${{ secrets.THREADS_KEY }}
         run: python -X utf8 main.py threads refresh --auto
+      - name: threads stats   # 최근 Threads 반응 수집 → 잘 되는 첫 줄을 더 자주 사용
+        if: github.event_name == 'workflow_dispatch' || steps.gate.outputs.due == 'true'
+        continue-on-error: true
+        run: python -X utf8 main.py threads stats
       - name: run
         if: github.event_name == 'workflow_dispatch' || steps.gate.outputs.due == 'true'
         env:

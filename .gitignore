@@ -6,6 +6,7 @@ data/*
 !data/THREADS_PAUSED.txt
 !data/threads_token.json
 !data/threads_token.enc
+!data/threads_stats.json
 output/
 logs/
 __pycache__/

@@ -158,6 +158,13 @@ def threads_cmd(a):
         elif a.action == "refresh":
             exp = threads.refresh_token(auto=a.auto)
             print("새 토큰 만료일:", exp) if exp else print("갱신 필요 없음")
+        elif a.action == "stats":
+            stats = threads.collect_stats(History().rows)
+            by = {}
+            for s in stats.values():
+                by.setdefault(s.get("opener") or "(이전 형식)", []).append(threads.score(s))
+            for k, v in sorted(by.items(), key=lambda kv: -sum(kv[1]) / len(kv[1])):
+                print(f"{k:12s} 게시 {len(v)}건 평균점수 {sum(v) / len(v):.1f}")
         else:
             out = Path(a.out)
             if a.dry_run:
@@ -189,7 +196,7 @@ def main():
     r.add_argument("--uid", help="특정 소식 지정")
     r.add_argument("--content", help="카피 JSON 직접 지정 (--uid와 함께)")
     t = sub.add_parser("threads", help="Threads 도구")
-    t.add_argument("action", choices=["check", "refresh", "post"])
+    t.add_argument("action", choices=["check", "refresh", "post", "stats"])
     t.add_argument("--out", help="post: 이미 인스타에 올린 output 폴더 (수동 시험)")
     t.add_argument("--dry-run", action="store_true", help="post: 게시 없이 Threads 글만 출력")
     t.add_argument("--auto", action="store_true", help="refresh: 7일마다만 갱신 (클라우드용)")
