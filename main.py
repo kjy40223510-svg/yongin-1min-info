@@ -161,7 +161,10 @@ def threads_cmd(a):
         else:
             out = Path(a.out)
             if a.dry_run:
-                print(threads.text_of(json.loads((out / "post.json").read_text("utf8"))))
+                print("
+
+--- 댓글 ---
+".join(threads.text_of(json.loads((out / "post.json").read_text("utf8")))))
             else:
                 print(threads.publish(out, threads.cover_of(out)))
         return 0

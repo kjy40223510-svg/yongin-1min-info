@@ -60,23 +60,43 @@ def _call(method, path, **params):
 TAGS = {"home": "용인부동산", "play": "용인나들이", "food": "용인맛집", "money": "용인생활정보", "move": "용인교통", "notice": "용인소식"}
 
 
+# 사실 주장 없는 주제별 첫 줄(스크롤 멈춤용)과 댓글을 부르는 마지막 질문
+OPENERS = {"home": "용인 청약·분양 기다리던 분들 👀", "play": "용인에서 뭐 할지 고민이라면 👀",
+           "food": "용인 동네 맛집·카페 찾는 분들 👀", "money": "놓치기 쉬운 용인 혜택 소식이에요 👀",
+           "move": "용인 교통 소식 하나 가져왔어요 👀", "notice": "용인 이웃님들, 알아두면 좋은 소식이에요 👀"}
+ASKS = {"home": "청약 넣어보실 분 계세요? 댓글로 같이 정보 나눠요", "play": "같이 갈 사람 있으면 댓글로 불러주세요 🙌",
+        "food": "가보신 곳 있으면 댓글로 후기 남겨주세요", "money": "해당될 것 같은 분께 공유해 주세요",
+        "move": "출퇴근길에 도움이 될까요? 의견 댓글로 남겨주세요", "notice": "궁금한 점은 댓글로 남겨주세요"}
+
+
+def _fit(lines, limit):
+    """줄 단위로 limit 안에 들어갈 만큼만"""
+    out = []
+    for l in lines:
+        if len("\n".join(out + [l])) > limit:
+            break
+        out.append(l)
+    return out
+
+
 def text_of(p: dict):
-    """Threads 전용 글: 검수를 통과한 카드 내용(헤드라인·facts·points)만으로 짧은 구어체 브리핑을 만듭니다.
-    새 사실을 만들지 않으므로 별도 LLM 호출·검수가 필요 없습니다. 해시태그는 주제 태그 1개만"""
+    """Threads 전용 (본문, 내 댓글). 검수를 통과한 카드 내용만 쓰므로 새 사실이 생기지 않습니다.
+    본문: 주제별 첫 줄 → 헤드라인 → 핵심 3줄 → 댓글 유도 → 질문 → 주제 태그 1개 (짧게, 클릭·댓글 유도)
+    댓글: 꼭 알아둘 점·나머지 정보·출처"""
+    topic = p.get("topic", "notice")
     src = re.search(r"\(출처:[^)]*\)", p.get("closing", ""))
-    head = f"용인 이웃님들, {' '.join(p['headline'])} {p.get('cover_emoji', '')[:2]}".strip()
-    facts = [f"· {x['label']}: {x['value']}" for x in p.get("facts", [])]
-    points = [f"{x.get('emoji', '')} {x['title']} — {x['body']}".strip() for x in p.get("points", [])]
-    end = f"필요한 분께 공유해 주시고, 궁금한 건 댓글로 남겨주세요. {src.group(0) if src else ''}".strip()
-    tail = f"\n\n#{TAGS.get(p.get('topic'), '용인소식')}"
-    parts = [head, p.get("sub", ""), "\n".join(facts), "\n".join(points), end]
-    while len("\n\n".join(x for x in parts if x)) + len(tail) > MAX_CHARS and points:   # 길면 팁부터 덜어냄
-        points.pop()
-        parts[3] = "\n".join(points)
-    body = "\n\n".join(x for x in parts if x)
-    if len(body) + len(tail) > MAX_CHARS:
-        body = "\n\n".join(x for x in (head, "\n".join(facts), end) if x)[: MAX_CHARS - len(tail)]
-    return body + tail
+    facts = [f"✔️ {x['label']} {x['value']}" for x in p.get("facts", [])]
+    points = [f"{x.get('emoji', '')} {x['title']}\n{x['body']}".strip() for x in p.get("points", [])]
+    tag = f"#{TAGS.get(topic, '용인소식')}"
+    head = [OPENERS.get(topic, OPENERS["notice"]), "", f"{' '.join(p['headline'])} {p.get('cover_emoji', '')[:2]}".strip()]
+    tail = ["", "👇 꼭 알아둘 점은 댓글에 정리했어요", ASKS.get(topic, ASKS["notice"]), "", tag]
+    room = MAX_CHARS - len("\n".join(head + [""] + tail)) - 1
+    shown = _fit(facts[:3], room)
+    main = "\n".join(head + [""] + shown + tail)
+    rest = facts[len(shown):]
+    reply = "\n\n".join(_fit(points + (["\n".join(rest)] if rest else []), MAX_CHARS - 60))
+    reply = f"{reply}\n\n저장해두면 필요할 때 바로 꺼내 볼 수 있어요 {src.group(0) if src else ''}".strip()
+    return main, reply[:MAX_CHARS]
 
 
 def _wait(cid, tries=40):
@@ -90,35 +110,52 @@ def _wait(cid, tries=40):
     raise ApiError("Threads 미디어 처리 시간 초과")
 
 
-def publish(out: Path, image: Path):
-    """out 폴더의 검수된 카드 내용으로 Threads 글 1개 + 표지 카드 이미지 1장 게시"""
+def publish(out: Path, images):
+    """검수된 카드 내용으로 Threads 본문 + 카드 이미지(여러 장이면 넘겨보기) 게시 후, 내 댓글로 상세 정보"""
     me = _call("GET", "me", fields="id,username")
     if me.get("username") != IG_USERNAME:
         raise ApiError(f"Threads 토큰 계정 불일치: {me.get('username')}")
-    text = text_of(json.loads((out / "post.json").read_text("utf8")))
-    (out / "threads.txt").write_text(text, "utf8")
-    with open(image, "rb") as f:
-        h = _cloud("upload", files={"file": f})
+    main, reply = text_of(json.loads((out / "post.json").read_text("utf8")))
+    (out / "threads.txt").write_text(f"{main}\n\n--- 댓글 ---\n{reply}", "utf8")
+    hosted = []
     try:
-        cid = _call("POST", "me/threads", media_type="IMAGE", image_url=h["secure_url"], text=text)["id"]
+        for img in images:
+            with open(img, "rb") as f:
+                hosted.append(_cloud("upload", files={"file": f}))
+        if len(hosted) == 1:
+            cid = _call("POST", "me/threads", media_type="IMAGE", image_url=hosted[0]["secure_url"], text=main)["id"]
+        else:
+            kids = [_call("POST", "me/threads", media_type="IMAGE", image_url=h["secure_url"], is_carousel_item="true")["id"]
+                    for h in hosted]
+            for k in kids:
+                _wait(k)
+            cid = _call("POST", "me/threads", media_type="CAROUSEL", children=",".join(kids), text=main)["id"]
         _wait(cid)
         mid = _call("POST", "me/threads_publish", creation_id=cid)["id"]
     finally:
-        try:
-            _cloud("destroy", public_id=h["public_id"])
-        except Exception:
-            pass
+        for h in hosted:
+            try:
+                _cloud("destroy", public_id=h["public_id"])
+            except Exception:
+                pass
+    res = {"threads_id": mid, "threads_url": ""}
     try:
-        url = _call("GET", mid, fields="permalink").get("permalink", "")
+        res["threads_url"] = _call("GET", mid, fields="permalink").get("permalink", "")
     except ApiError:
-        url = ""
-    return {"threads_id": mid, "threads_url": url}
+        pass
+    try:   # 댓글 실패는 본문 게시 결과에 영향 없음
+        rid = _call("POST", "me/threads", media_type="TEXT", text=reply, reply_to_id=mid)["id"]
+        _wait(rid, tries=8)
+        res["threads_reply_id"] = _call("POST", "me/threads_publish", creation_id=rid)["id"]
+    except ApiError as e:
+        res["threads_reply_error"] = str(e)[:120]
+    return res
 
 
 def cover_of(out: Path):
-    """첨부할 표지 이미지: 1080x1350 카드 1장(JPEG)"""
+    """첨부할 카드 이미지: 1080x1350 카드 전부(JPEG, 넘겨보기)"""
     from .render import to_jpeg
-    return to_jpeg([out / "card_1.png"])[0]
+    return to_jpeg(sorted(out.glob("card_*.png")))
 
 
 def refresh_token(auto=False):
