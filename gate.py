@@ -7,7 +7,7 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-SLOTS = ((8, 0), (12, 30), (19, 0))
+SLOTS = ((7, 30), (12, 0), (20, 30))   # 출근길·점심·밤 피크
 DAY_START = 6      # 새벽 수동 게시는 하루 몫에서 제외
 MAX_TRIES = 5      # 결과가 불확실한 업로드가 반복될 때의 상한
 HISTORY = Path(__file__).parent / "data/posted_history.json"
@@ -38,7 +38,7 @@ if __name__ == "__main__":
         if tok.exists() and now.hour >= 22:   # Threads 장기 토큰은 60일. 만료 7일 전부터 알림
             left = (datetime.fromisoformat(json.loads(tok.read_text("utf8"))["expires"]) - now).days
             if left < 7:
-                sys.exit(f"Threads 토큰 만료 {left}일 전: python main.py threads refresh 후 set_secrets.ps1 실행")
+                sys.exit(f"Threads 토큰 만료 {left}일 전: 자동 갱신 실패. Claude에게 Threads 토큰 확인 요청")
         if now.hour >= 22 and posted < len(SLOTS):
             sys.exit(f"오늘 {posted}건만 게시됨: 확인 필요")
     elif os.getenv("GITHUB_OUTPUT"):

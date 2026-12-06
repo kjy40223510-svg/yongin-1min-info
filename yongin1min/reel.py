@@ -30,13 +30,13 @@ def make_reel(post, notice, out: Path):
         page.evaluate("fit()")
         dur = page.evaluate("DUR")
         # 넘침 검사: 자막이 화면 밖(안전영역 밖)으로 나가면 실패
-        for t in (2.9, 6.9, dur - 4.6, dur - 0.1):
+        for t in (2.5, 5.9, dur - 3.7, dur - 0.1):
             page.evaluate(f"setT({t})")
             bad = page.evaluate("""() => [...document.querySelectorAll('.st')].filter(s => +getComputedStyle(s).opacity > .5)
                 .some(s => s.scrollHeight > s.clientHeight + 2 || s.scrollWidth > s.clientWidth + 2)""")
             if bad:
                 raise RuntimeError(f"릴스 자막이 화면을 넘침 (t={t:.1f}s)")
-        page.evaluate("setT(2.6)")
+        page.evaluate("setT(1.2)")
         page.screenshot(path=str(cover), type="jpeg", quality=92)
         seed = abs(hash(post.headline[0] + notice.uid)) % (1 << 30)
         audio = pick_file(seed) or compose(dur, post.topic, seed, out / "music.wav")[0]

@@ -156,7 +156,8 @@ def threads_cmd(a):
             me = threads._call("GET", "me", fields="id,username")
             print("Threads 연결 OK:", me.get("username"), "| 게시 사용:", threads.enabled())
         elif a.action == "refresh":
-            print("새 토큰 만료일:", threads.refresh_token(), "→ set_secrets.ps1을 다시 실행하세요")
+            exp = threads.refresh_token(auto=a.auto)
+            print("새 토큰 만료일:", exp) if exp else print("갱신 필요 없음")
         else:
             out = Path(a.out)
             if a.dry_run:
@@ -191,6 +192,7 @@ def main():
     t.add_argument("action", choices=["check", "refresh", "post"])
     t.add_argument("--out", help="post: 이미 인스타에 올린 output 폴더 (수동 시험)")
     t.add_argument("--dry-run", action="store_true", help="post: 게시 없이 Threads 글만 출력")
+    t.add_argument("--auto", action="store_true", help="refresh: 7일마다만 갱신 (클라우드용)")
     a = p.parse_args()
     if a.cmd == "threads":
         return threads_cmd(a)

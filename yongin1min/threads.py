@@ -13,16 +13,33 @@ from .uploader import ApiError, _cloud
 
 API = "https://graph.threads.net/v1.0"
 PAUSE_FILE = DATA / "THREADS_PAUSED.txt"
-TOKEN_INFO = DATA / "threads_token.json"   # 만료일만 기록 (토큰 자체는 저장하지 않음)
+TOKEN_INFO = DATA / "threads_token.json"   # 만료일·갱신일 (평문 토큰은 저장하지 않음)
+TOKEN_ENC = DATA / "threads_token.enc"     # 자동 갱신된 토큰 (THREADS_KEY로 암호화, 키는 GitHub Secret에만)
 MAX_CHARS, TOPIC = 500, "용인"
 
 
+def _fernet():
+    from cryptography.fernet import Fernet
+    return Fernet(env("THREADS_KEY").encode()) if env("THREADS_KEY") else None
+
+
+def token():
+    """자동 갱신된 암호화 토큰이 있으면 그것을, 없으면 .env/Secret의 THREADS_ACCESS_TOKEN"""
+    f = _fernet()
+    if f and TOKEN_ENC.exists():
+        try:
+            return f.decrypt(TOKEN_ENC.read_bytes()).decode()
+        except Exception:
+            pass
+    return env("THREADS_ACCESS_TOKEN")
+
+
 def enabled():
-    return bool(env("THREADS_ACCESS_TOKEN")) and not PAUSE_FILE.exists()
+    return bool(token()) and not PAUSE_FILE.exists()
 
 
 def _call(method, path, **params):
-    params["access_token"] = env("THREADS_ACCESS_TOKEN")
+    params["access_token"] = token()
     if not params["access_token"]:
         raise ApiError("THREADS_ACCESS_TOKEN이 없습니다. README의 Threads 연결 순서를 참고하세요.")
     try:
@@ -104,17 +121,30 @@ def cover_of(out: Path):
     return to_jpeg([out / "card_1.png"])[0]
 
 
-def refresh_token():
-    """장기 토큰(60일) 갱신 → .env 교체 + 만료일 기록. 발급 후 24시간이 지나야 갱신됩니다"""
-    old = env("THREADS_ACCESS_TOKEN")
+def refresh_token(auto=False):
+    """장기 토큰(60일) 갱신 → 만료일 기록. 발급 후 24시간이 지나야 갱신됩니다.
+    auto: 마지막 갱신 후 7일이 지났을 때만 갱신하고 암호화 파일에 저장 (클라우드 실행용)"""
+    info = json.loads(TOKEN_INFO.read_text("utf8")) if TOKEN_INFO.exists() else {}
+    if auto:
+        if not _fernet():
+            return None
+        last = date.fromisoformat(info.get("refreshed", info.get("issued", "2000-01-01")))
+        if (date.today() - last).days < 7:
+            return None
     r = requests.get(f"{API.rsplit('/', 1)[0]}/refresh_access_token",
-                     params={"grant_type": "th_refresh_token", "access_token": old}, timeout=60)
+                     params={"grant_type": "th_refresh_token", "access_token": token()}, timeout=60)
     js = r.json()
     if "access_token" not in js:
         raise ApiError(f"갱신 실패: {js.get('error', {}).get('message', r.status_code)}")
+    new = js["access_token"]
+    f = _fernet()
+    if f:
+        TOKEN_ENC.write_bytes(f.encrypt(new.encode()))
     p = ROOT / ".env"
-    lines = [l for l in p.read_text("utf8").splitlines() if not l.startswith("THREADS_ACCESS_TOKEN=")]
-    p.write_text("\n".join(lines + [f"THREADS_ACCESS_TOKEN={js['access_token']}"]) + "\n", "utf8")
+    if p.exists():
+        lines = [l for l in p.read_text("utf8").splitlines() if not l.startswith("THREADS_ACCESS_TOKEN=")]
+        p.write_text("\n".join(lines + [f"THREADS_ACCESS_TOKEN={new}"]) + "\n", "utf8")
     exp = date.today() + timedelta(seconds=js.get("expires_in", 0))
-    TOKEN_INFO.write_text(json.dumps({"expires": exp.isoformat()}), "utf8")
+    TOKEN_INFO.write_text(json.dumps({"issued": info.get("issued", date.today().isoformat()),
+                                      "refreshed": date.today().isoformat(), "expires": exp.isoformat()}), "utf8")
     return exp

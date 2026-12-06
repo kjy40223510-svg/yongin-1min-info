@@ -88,8 +88,8 @@ def check(p, source_text, source_label):
         err.append("facts/points/cover 이모지 누락")
     if len(p.stats) > 3 or not 2 <= len(p.caption_body) <= 5:
         err.append("stats 0~3개, caption_body 2~5줄이어야 함")
-    if not 8 <= len(p.hashtags) <= 12:
-        err.append("해시태그는 8~12개여야 함")
+    if not 3 <= len(p.hashtags) <= 5:
+        err.append("해시태그는 3~5개여야 함")
     if f"(출처: {source_label})" not in p.closing:
         err.append(f"마무리에 '(출처: {source_label})' 없음")
     if len(caption(p)) > 2200:

@@ -65,5 +65,5 @@ class Post(BaseModel):
     lead: str = Field(description="캡션 둘째 줄. 사실 정보 없이 추임새·공감 한두 문장, 숫자 금지. 이모지 1개")
     caption_body: List[str] = Field(description="2~5줄. '📍 어디서? 내용' 처럼 이모지로 시작")
     closing: str
-    hashtags: List[str] = Field(description="8~12개, # 포함")
+    hashtags: List[str] = Field(description="3~5개, # 포함. 지역+주제 검색어 위주")
     evidence: List[Evidence] = Field(description="모든 항목의 원문 근거")

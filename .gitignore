@@ -5,6 +5,7 @@ data/*
 !data/PAUSED.txt
 !data/THREADS_PAUSED.txt
 !data/threads_token.json
+!data/threads_token.enc
 output/
 logs/
 __pycache__/
