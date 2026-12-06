@@ -1,0 +1,2 @@
+2026-12-07 Threads 190/0 Error validating access token: You cannot access the app till you log in to www.threads.com and follow the instructions given.
+원인을 확인한 뒤 이 파일을 지우면 Threads 게시가 재개됩니다.
