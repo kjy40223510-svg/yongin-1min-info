@@ -533,5 +533,42 @@
   "threads_id": "18106368362457445",
   "threads_url": "https://www.threads.com/@yongin_1min_info/post/Dgl6fneEQSL",
   "threads_reply_id": "18098478446180113"
+ },
+ {
+  "uid": "tour:맛집:2751791,2742140,2739430,2737292",
+  "title": "기흥구 맛집 4곳 - 원평시골장터, 장수한우프라자 용인점, 자작나무갈비 용인동백점, 수담",
+  "url": "https://apis.data.go.kr/B551011/KorService2/",
+  "status": "uploading",
+  "at": "2026-12-06T20:58:02",
+  "output": "20261206_205701_tour-맛집-2751791,2742140,2739430,2737292",
+  "theme": "benefit",
+  "forced": false
+ },
+ {
+  "uid": "tour:맛집:2751791,2742140,2739430,2737292",
+  "title": "기흥구 맛집 4곳 - 원평시골장터, 장수한우프라자 용인점, 자작나무갈비 용인동백점, 수담",
+  "url": "https://apis.data.go.kr/B551011/KorService2/",
+  "status": "posted",
+  "at": "2026-12-06T20:59:08",
+  "phrases": [
+   "메뉴 고르기 어려운 날 슬쩍 열어봐요 😋",
+   "어디서 뭐 먹을까?",
+   "헛걸음 안 하려면",
+   "기흥구 사는 분들,",
+   "오늘 뭐 먹어요?"
+  ],
+  "media_id": "18351505915283527",
+  "post_url": "https://www.instagram.com/reel/DgmzRQqBvX4/"
+ },
+ {
+  "uid": "tour:맛집:2751791,2742140,2739430,2737292",
+  "title": "기흥구 맛집 4곳 - 원평시골장터, 장수한우프라자 용인점, 자작나무갈비 용인동백점, 수담",
+  "url": "https://apis.data.go.kr/B551011/KorService2/",
+  "status": "threads",
+  "at": "2026-12-06T21:00:01",
+  "threads_id": "17995139342861625",
+  "threads_url": "https://www.threads.com/@yongin_1min_info/post/DgmzXfeofVB",
+  "opener": "food:0",
+  "threads_reply_id": "18092647673288803"
  }
 ]
