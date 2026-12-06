@@ -34,6 +34,11 @@ if __name__ == "__main__":
     posted, tries = today(rows, now)
     print(f"{now:%m-%d %H:%M} 오늘 게시 {posted}/{len(SLOTS)} (시도 {tries})")
     if sys.argv[1:] == ["final"]:
+        tok = Path(__file__).parent / "data/threads_token.json"
+        if tok.exists() and now.hour >= 22:   # Threads 장기 토큰은 60일. 만료 7일 전부터 알림
+            left = (datetime.fromisoformat(json.loads(tok.read_text("utf8"))["expires"]) - now).days
+            if left < 7:
+                sys.exit(f"Threads 토큰 만료 {left}일 전: python main.py threads refresh 후 set_secrets.ps1 실행")
         if now.hour >= 22 and posted < len(SLOTS):
             sys.exit(f"오늘 {posted}건만 게시됨: 확인 필요")
     elif os.getenv("GITHUB_OUTPUT"):

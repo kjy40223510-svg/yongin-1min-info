@@ -7,7 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
 
-from yongin1min import copywriter, editor, quality, uploader
+from yongin1min import copywriter, editor, quality, threads, uploader
 from yongin1min.config import LOGS, OUTPUT
 from yongin1min.history import History
 from yongin1min.models import Post
@@ -75,6 +75,17 @@ def post_of(out):
         return {}
 
 
+def cross_post(hist, n, out):
+    """같은 글을 Threads에도. 실패해도 인스타 게시 결과에는 영향 없음"""
+    if not threads.enabled():
+        return
+    try:
+        tr = threads.publish(out, threads.cover_of(out))
+        hist.add(n, "threads", **tr)
+        log.info("Threads 게시 완료 %s", tr["threads_url"])
+    except Exception as e:
+        log.warning("Threads 게시 실패 (인스타는 정상): %s", str(e)[:200])
+
 
 def run(a):
     hist = History()
@@ -135,8 +146,27 @@ def run(a):
         p = post_of(out)
         hist.add(n, "posted", phrases=[p.get(k, "") for k in ("lead", "fact_heading", "point_heading")] + p.get("headline", []), **res)
         log.info("업로드 완료 %s %s", res["media_id"], res["post_url"])
+        cross_post(hist, n, out)
     return 0 if done or not failed else 1
 
+
+def threads_cmd(a):
+    try:
+        if a.action == "check":
+            me = threads._call("GET", "me", fields="id,username")
+            print("Threads 연결 OK:", me.get("username"), "| 게시 사용:", threads.enabled())
+        elif a.action == "refresh":
+            print("새 토큰 만료일:", threads.refresh_token(), "→ set_secrets.ps1을 다시 실행하세요")
+        else:
+            out = Path(a.out)
+            if a.dry_run:
+                print(threads.text_of(json.loads((out / "post.json").read_text("utf8"))))
+            else:
+                print(threads.publish(out, threads.cover_of(out)))
+        return 0
+    except Exception as e:
+        log.error("%s", e)
+        return 2
 
 
 def main():
@@ -157,7 +187,13 @@ def main():
     r.add_argument("--force", action="store_true", help="간격·횟수 제한 1회 무시 (수동 시험용)")
     r.add_argument("--uid", help="특정 소식 지정")
     r.add_argument("--content", help="카피 JSON 직접 지정 (--uid와 함께)")
+    t = sub.add_parser("threads", help="Threads 도구")
+    t.add_argument("action", choices=["check", "refresh", "post"])
+    t.add_argument("--out", help="post: 이미 인스타에 올린 output 폴더 (수동 시험)")
+    t.add_argument("--dry-run", action="store_true", help="post: 게시 없이 Threads 글만 출력")
     a = p.parse_args()
+    if a.cmd == "threads":
+        return threads_cmd(a)
     if a.content and not a.uid:
         p.error("--content는 --uid와 함께 사용하세요")
     try:

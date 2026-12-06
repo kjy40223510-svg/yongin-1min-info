@@ -16,6 +16,25 @@
 안전장치: 하루 최대 3건, 게시 간격 3시간, 권한·정책·한도 오류 시 `data/PAUSED.txt`를 남기고 자동 중단.
 팔로우·좋아요·댓글·DM 자동화는 하지 않습니다.
 
+## Threads 연결 (선택)
+인스타 게시가 성공하면 같은 소식을 Threads(@yongin_1min_info)에도 올립니다. 공식 Threads API만 씁니다.
+글은 검수를 통과한 카드 내용으로 따로 짜고(500자 이내, 주제 태그 1개), 표지 카드 1장을 붙입니다.
+1. 휴대폰 Threads 앱에서 yongin_1min_info 인스타 계정으로 Threads 프로필 만들기 (공개 계정)
+2. developers.facebook.com에서 새 앱 만들기 → 이용 사례 "Access the Threads API"
+   (권한: threads_basic, threads_content_publish) → 역할 > Threads 테스터에 yongin_1min_info 추가
+3. Threads 앱 설정 > 계정 > 웹사이트 권한 > 초대에서 수락
+4. 이용 사례 설정의 User Token Generator로 장기 토큰 발급 → `.env`의 `THREADS_ACCESS_TOKEN`에 직접 입력
+5. `main.py threads check` 로 연결 확인 → `set_secrets.ps1` 실행 (GitHub Secrets 등록)
+
+토큰은 60일 유효. 50일쯤 `main.py threads refresh` 후 `set_secrets.ps1`을 다시 실행하세요
+(만료 7일 전부터 GitHub에서 실패 알림). Threads 오류는 인스타 게시에 영향이 없고,
+권한·정책 오류면 `data/THREADS_PAUSED.txt`가 생겨 Threads만 멈춥니다.
+```
+%PY% main.py threads check                          연결 확인
+%PY% main.py threads post --out output\<폴더> --dry-run   Threads 글 미리보기
+%PY% main.py threads post --out output\<폴더>       이미 인스타에 올린 글을 Threads에 수동 게시
+```
+
 ## 실행
 ```
 set PY=.venv\Scripts\python.exe -X utf8

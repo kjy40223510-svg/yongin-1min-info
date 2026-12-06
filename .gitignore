@@ -3,6 +3,8 @@
 data/*
 !data/posted_history.json
 !data/PAUSED.txt
+!data/THREADS_PAUSED.txt
+!data/threads_token.json
 output/
 logs/
 __pycache__/
