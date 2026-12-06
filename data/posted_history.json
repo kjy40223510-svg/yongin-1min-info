@@ -461,5 +461,31 @@
   "at": "2026-12-06T08:49:40",
   "media_id": "18000196638062268",
   "post_url": "https://www.instagram.com/p/Dglf0bnmkii/"
+ },
+ {
+  "uid": "roundup:culture:20261207",
+  "title": "[모아보기] 다음 주 용인 공연·전시 4개",
+  "url": "https://www.yongin.go.kr/partInfo/cultureArt/BD_selectCultureArtCalList.do",
+  "status": "uploading",
+  "at": "2026-12-06T11:23:15",
+  "output": "20261206_112216_roundup-culture-20261207",
+  "theme": "benefit",
+  "forced": true
+ },
+ {
+  "uid": "roundup:culture:20261207",
+  "title": "[모아보기] 다음 주 용인 공연·전시 4개",
+  "url": "https://www.yongin.go.kr/partInfo/cultureArt/BD_selectCultureArtCalList.do",
+  "status": "posted",
+  "at": "2026-12-06T11:24:33",
+  "phrases": [
+   "주말 계획이 아직 비었다면 한번 훑어봐요 👀",
+   "날짜·장소 한눈에",
+   "가기 전에 체크",
+   "다음 주 뭐 해요?",
+   "용인 공연·전시 4개"
+  ],
+  "media_id": "18024481481956489",
+  "post_url": "https://www.instagram.com/reel/Dglxhf5MvmV/"
  }
 ]
