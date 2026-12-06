@@ -78,27 +78,27 @@ def connect():
     return token, uid
 
 
-def _cloud(action, files=None, **params):
+def _cloud(action, files=None, kind="image", **params):
     params["timestamp"] = int(time.time())
     base = "&".join(f"{k}={params[k]}" for k in sorted(params))
     params["signature"] = hashlib.sha1((base + env("CLOUDINARY_API_SECRET")).encode()).hexdigest()
     params["api_key"] = env("CLOUDINARY_API_KEY")
-    r = requests.post(f"https://api.cloudinary.com/v1_1/{env('CLOUDINARY_CLOUD_NAME')}/image/{action}",
-                      data=params, files=files, timeout=90)
+    r = requests.post(f"https://api.cloudinary.com/v1_1/{env('CLOUDINARY_CLOUD_NAME')}/{kind}/{action}",
+                      data=params, files=files, timeout=180)
     if not r.ok:
         raise ApiError(f"이미지 호스팅 오류 HTTP {r.status_code}")
     return r.json()
 
 
-def _wait(token, cid):
-    for _ in range(20):
+def _wait(token, cid, tries=20):
+    for _ in range(tries):
         s = _call("GET", cid, token, fields="status_code")["status_code"]
         if s == "FINISHED":
             return
         if s in ("ERROR", "EXPIRED"):
-            raise ApiError(f"이미지 처리 실패: {s}")
+            raise ApiError(f"미디어 처리 실패: {s}")
         time.sleep(15)
-    raise ApiError("이미지 처리 시간 초과")
+    raise ApiError("미디어 처리 시간 초과")
 
 
 def upload(conn, jpgs, caption):
@@ -120,8 +120,34 @@ def upload(conn, jpgs, caption):
                 _cloud("destroy", public_id=h["public_id"])
             except Exception:
                 pass
+    return _result(token, mid)
+
+
+def _result(token, mid):
     try:
         url = _call("GET", mid, token, fields="permalink").get("permalink", "")
     except ApiError:   # 게시 자체는 성공
         url = ""
     return {"media_id": mid, "post_url": url}
+
+
+def upload_reel(conn, mp4, cover, caption):
+    """릴스: 영상과 표지를 잠시 호스팅 → REELS 컨테이너 → 처리 대기 → 게시 (피드에도 노출)"""
+    token, uid = conn
+    hosted = []
+    try:
+        with open(mp4, "rb") as f:
+            hosted.append(("video", _cloud("upload", files={"file": f}, kind="video")))
+        with open(cover, "rb") as f:
+            hosted.append(("image", _cloud("upload", files={"file": f})))
+        cid = _call("POST", f"{uid}/media", token, media_type="REELS", video_url=hosted[0][1]["secure_url"],
+                    cover_url=hosted[1][1]["secure_url"], caption=caption, share_to_feed="true")["id"]
+        _wait(token, cid, tries=40)   # 영상은 처리에 몇 분 걸림
+        mid = _call("POST", f"{uid}/media_publish", token, creation_id=cid)["id"]
+    finally:
+        for kind, h in hosted:
+            try:
+                _cloud("destroy", kind=kind, public_id=h["public_id"])
+            except Exception:
+                pass
+    return _result(token, mid)

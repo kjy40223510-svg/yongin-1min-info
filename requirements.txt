@@ -7,3 +7,4 @@ anthropic
 pydantic
 pillow
 pypdfium2
+imageio-ffmpeg

@@ -1,0 +1,98 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>
+@font-face{font-family:Pretendard;src:url("{{ font }}") format("woff2");font-weight:45 920}
+{{ css|safe }}
+/* 릴스 1080x1920. 위 200px, 아래 420px, 오른쪽 150px은 인스타 화면 요소에 가려지므로 비워둠 */
+html,body{width:1080px;height:1920px;overflow:hidden}
+.reel{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--bg);color:var(--on)}
+.reel .scales{position:absolute;left:0;top:-120px;width:1080px;height:2200px;color:#fff;opacity:.1}
+.reel .scene{position:absolute;left:0;bottom:0;width:1080px;height:430px}
+.st{position:absolute;left:72px;right:150px;top:250px;bottom:440px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.st>*{flex:none}.st .r-card{align-self:stretch}
+.bar{position:absolute;left:72px;right:72px;top:150px;height:10px;border-radius:9px;background:rgba(255,255,255,.28)}
+.bar i{display:block;height:100%;border-radius:9px;background:var(--ac);width:0}
+.chip{display:inline-block;font-size:40px;font-weight:800;line-height:1;padding:20px 32px;border-radius:99px;background:var(--ac);color:#14161D}
+.r-emo{font-size:200px;line-height:1.1;margin-top:40px;letter-spacing:0}
+.r-h1{font-size:132px;font-weight:850;line-height:1.18;letter-spacing:-.05em;margin-top:26px}
+.r-h1 span{display:block;white-space:nowrap}
+.r-h1 mark{background:linear-gradient(var(--ac),var(--ac)) no-repeat 0 0/var(--w,0%) 100%;color:inherit;padding:0 12px;border-radius:14px}
+.r-sub{font-size:76px;font-weight:800;line-height:1.32;letter-spacing:-.04em;text-wrap:balance}
+.r-sub small{display:block;font-size:46px;font-weight:600;margin-top:40px;opacity:.95}
+.r-title{font-size:78px;font-weight:850;line-height:1.2;letter-spacing:-.045em;margin-bottom:44px}
+.r-card{display:flex;gap:30px;align-items:center;background:#fff;color:#14161D;border:6px solid #14161D;border-radius:34px;padding:32px 36px;margin-bottom:28px;box-shadow:10px 10px 0 var(--m3)}
+.r-card i{font-style:normal;font-size:76px;line-height:1;flex:0 0 88px;text-align:center;letter-spacing:0}
+.r-card dt{font-size:36px;font-weight:700;color:#5C6270;line-height:1.3}
+.r-card dd{font-size:52px;font-weight:800;line-height:1.28;text-wrap:balance}
+.r-cta{margin-top:50px;font-size:56px;font-weight:850;line-height:1.35}
+.r-cta div{display:inline-block;background:#14161D;color:#fff;border-radius:99px;padding:22px 40px;margin:0 0 24px}
+.r-src{position:absolute;left:72px;top:184px;font-size:30px;font-weight:700;opacity:.9}
+</style></head><body>
+{% import "card.html" as c with context %}
+{% set A = namespace(t=0) %}
+<div class="reel {{ topic }}">
+  {{ c.scales('rs') }}
+  <div class="bar"><i id="bar"></i></div>
+
+  {# 0~3초: 후킹 #}
+  <div class="st" data-a="0,3,up">
+    <span class="chip" data-a="0,0,pop">용인 1분정보 · {{ names[topic] }}</span>
+    <div class="r-emo" data-a="0.15,0,pop">{{ post.cover_emoji }}</div>
+    <div class="r-h1">{% for l in post.headline %}<span data-a="{{ 0.35 + loop.index0 * 0.3 }},0,up">{{ c.hl(l) }}</span>{% endfor %}</div>
+  </div>
+  {{ c.scene() }}
+
+  {# 3~7초: 상황 #}
+  <div class="st" data-a="3,7,up">
+    <div class="r-sub" data-a="3.1,0,up">{{ post.sub }}<small data-a="4.4,0,up">{{ post.fact_heading }} 👇</small></div>
+  </div>
+
+  {# 7초~: 핵심 정보 한 장씩 #}
+  {% set t3 = 7 %}{% set t4 = 7 + 2.3 * post.facts|length %}
+  <div class="st" data-a="{{ t3 }},{{ t4 }},up">
+    <div class="r-title">{{ post.fact_heading }}</div>
+    {% for f in post.facts %}<div class="r-card" data-a="{{ t3 + 0.2 + 2.3 * loop.index0 }},0,left"><i>{{ f.emoji }}</i><div><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div></div>{% endfor %}
+  </div>
+
+  {# 마지막 4.5초: 주의점 + 행동 유도 #}
+  <div class="st" data-a="{{ t4 }},99,up">
+    <div class="r-title">{{ post.point_heading }}</div>
+    {% for p in post.points[:2] %}<div class="r-card" data-a="{{ t4 + 0.2 + 0.5 * loop.index0 }},0,left"><i>{{ p.emoji }}</i><div><dd>{{ p.title }}</dd></div></div>{% endfor %}
+    <div class="r-cta" style="align-self:flex-start" data-a="{{ t4 + 1.4 }},0,pop"><div>🔖 저장해두고</div><br><div>👥 같이 갈 사람 태그!</div></div>
+  </div>
+  <div class="r-src">출처: {{ source }} · {{ handle }}</div>
+</div>
+<script>
+const DUR = {{ t4 + 4.5 }};
+const els = [...document.querySelectorAll('[data-a]')].map(e => { const [a, b, k] = e.dataset.a.split(','); return {e, a: +a, b: +b, k}; });
+const cl = x => Math.max(0, Math.min(1, x)), out = p => 1 - Math.pow(1 - p, 3);
+const back = p => { const s = 1.7; p -= 1; return p * p * ((s + 1) * p + s) + 1; };
+function setT(t) {
+  for (const {e, a, b, k} of els) {
+    const p = cl((t - a) / 0.45), q = b > 0 ? cl((t - b) / 0.3) : 0;
+    e.style.opacity = (k === 'fade' ? 1 : out(p)) * (1 - q) * (t >= a || a === 0 ? 1 : 0);
+    if (k === 'pop') e.style.transform = `scale(${0.55 + 0.45 * back(p)})`;
+    if (k === 'up') e.style.transform = `translateY(${(1 - out(p)) * 70 - q * 40}px)`;
+    if (k === 'left') e.style.transform = `translateX(${(1 - out(p)) * -120}px)`;
+    if (k === 'pop') e.style.transformOrigin = 'left center';
+  }
+  document.querySelectorAll('mark').forEach(m => m.style.setProperty('--w', `${out(cl((t - 1.0) / 0.5)) * 100}%`));
+  document.querySelector('.reel .scales').style.transform = `translateY(${-(t * 6) % 120}px)`;
+  document.getElementById('bar').style.width = `${cl(t / DUR) * 100}%`;
+}
+// 글자 맞춤: 제목은 한 줄 유지, 카드 묶음은 안전영역(아래 420px) 안에 들어오게 축소
+function fit() {
+  document.querySelectorAll('.r-h1').forEach(h => {
+    let s = 132; const w = h.parentElement.clientWidth;
+    while (s > 70 && [...h.children].some(x => x.scrollWidth > w)) { s -= 2; h.style.fontSize = s + 'px'; }
+  });
+  document.querySelectorAll('.st').forEach(st => {
+    const els = [...st.querySelectorAll('.r-sub,.r-sub small,.r-title,.r-card dt,.r-card dd,.r-card i,.r-cta')];
+    const base = els.map(e => parseFloat(getComputedStyle(e).fontSize));
+    let k = 1;
+    const over = () => st.scrollHeight > st.clientHeight + 2 || st.scrollWidth > st.clientWidth + 2;
+    while (over() && k > .7) { k -= .03; els.forEach((e, i) => e.style.fontSize = base[i] * k + 'px'); }
+  });
+}
+document.fonts.ready.then(fit); fit();
+window.DUR = DUR; setT(0);
+</script>
+</body></html>

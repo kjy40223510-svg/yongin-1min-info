@@ -1,5 +1,6 @@
 import argparse
 import json
+import os
 import logging
 import sys
 from concurrent.futures import ThreadPoolExecutor
@@ -10,7 +11,10 @@ from yongin1min import copywriter, editor, quality, uploader
 from yongin1min.config import LOGS, OUTPUT
 from yongin1min.history import History
 from yongin1min.models import Post
+from yongin1min.reel import make_reel
 from yongin1min.render import render, to_jpeg
+
+FORMAT = os.getenv("POST_FORMAT", "reels")   # reels | carousel
 from yongin1min.select import rank, theme_for
 from yongin1min.sources import all_sources
 
@@ -53,6 +57,8 @@ def prepare(n, src, content):
         post = copywriter.write(n)
     out = OUTPUT / f"{datetime.now():%Y%m%d_%H%M%S}_{n.uid.replace(':', '-')[:40]}"
     pngs = render(post, n, out)
+    if FORMAT == "reels":
+        make_reel(post, n, out)
     cap = quality.caption(post)
     (out / "caption.txt").write_text(cap, "utf8")
     (out / "post.json").write_text(post.model_dump_json(indent=1), "utf8")
@@ -115,7 +121,8 @@ def run(a):
             uploader.check_pace(hist)
         # 응답이 끊겨도 다음 실행에서 중복 업로드되지 않도록 먼저 기록
         hist.add(n, "uploading", output=out.name, theme=n.theme, forced=a.force)
-        res = uploader.upload(conn, to_jpeg(pngs), cap)
+        res = (uploader.upload_reel(conn, out / "reel.mp4", out / "reel_cover.jpg", cap) if FORMAT == "reels"
+               else uploader.upload(conn, to_jpeg(pngs), cap))
         hist.add(n, "posted", **res)
         log.info("업로드 완료 %s %s", res["media_id"], res["post_url"])
     return 0 if done or not failed else 1
