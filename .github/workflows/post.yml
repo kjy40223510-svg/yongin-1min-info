@@ -25,7 +25,6 @@ jobs:
       CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
       DATA_GO_KR_SERVICE_KEY: ${{ secrets.DATA_GO_KR_SERVICE_KEY }}
       THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}   # 없으면 Threads는 건너뜀
-      THREADS_KEY: ${{ secrets.THREADS_KEY }}   # 자동 갱신 토큰 복호화 키
     steps:
       - uses: actions/checkout@v4
       - id: gate
@@ -37,12 +36,6 @@ jobs:
         run: pip install -r requirements.txt && playwright install --with-deps --only-shell chromium
       - if: github.event_name == 'workflow_dispatch' || steps.gate.outputs.due == 'true'
         run: npm install -g @anthropic-ai/claude-code
-      - name: threads token refresh   # 7일마다 자동 연장, 암호화해서 data/에 저장
-        if: github.event_name == 'workflow_dispatch' || steps.gate.outputs.due == 'true'
-        continue-on-error: true
-        env:
-          THREADS_KEY: ${{ secrets.THREADS_KEY }}
-        run: python -X utf8 main.py threads refresh --auto
       - name: run
         if: github.event_name == 'workflow_dispatch' || steps.gate.outputs.due == 'true'
         env:
