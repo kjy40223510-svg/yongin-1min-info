@@ -39,7 +39,7 @@ def collect(only=None):
     return list({n.uid: n for n in out}.values()), by_name
 
 
-def prepare(n, src, content):
+def prepare(n, src, content, avoid=()):
     """본문 수집 → 카피 → 검수 → 렌더링. 본문이 부족하면 None"""
     n.body = src[n.adapter].detail(n)
     if len(n.body) < (60 if n.adapter == "culture" else 120):
@@ -54,7 +54,7 @@ def prepare(n, src, content):
         if err:
             raise RuntimeError("; ".join(err))
     else:
-        post = copywriter.write(n)
+        post = copywriter.write(n, avoid=avoid)
     out = OUTPUT / f"{datetime.now():%Y%m%d_%H%M%S}_{n.uid.replace(':', '-')[:40]}"
     pngs = render(post, n, out)
     if FORMAT == "reels":
@@ -66,6 +66,14 @@ def prepare(n, src, content):
         {"title": n.title, "url": n.url, "theme": n.theme, "body": n.body}, ensure_ascii=False, indent=1), "utf8")
     log.info("생성 완료 [%s] %s -> %s", n.theme, n.title, out)
     return out, pngs, cap
+
+
+def post_of(out):
+    try:
+        return json.loads((out / "post.json").read_text("utf8"))
+    except (OSError, ValueError):
+        return {}
+
 
 
 def run(a):
@@ -98,7 +106,8 @@ def run(a):
         if done >= a.limit or failed >= 3 or skipped >= 4:
             break
         try:
-            made = prepare(n, src, a.content)
+            avoid = [x for r in hist.rows[-12:] for x in r.get("phrases", []) if x]
+            made = prepare(n, src, a.content, avoid)
         except copywriter.Skip as e:
             log.info("건너뜀 %s: %s", n.title, e)
             skipped += 1
@@ -123,9 +132,11 @@ def run(a):
         hist.add(n, "uploading", output=out.name, theme=n.theme, forced=a.force)
         res = (uploader.upload_reel(conn, out / "reel.mp4", out / "reel_cover.jpg", cap) if FORMAT == "reels"
                else uploader.upload(conn, to_jpeg(pngs), cap))
-        hist.add(n, "posted", **res)
+        p = post_of(out)
+        hist.add(n, "posted", phrases=[p.get(k, "") for k in ("lead", "fact_heading", "point_heading")] + p.get("headline", []), **res)
         log.info("업로드 완료 %s %s", res["media_id"], res["post_url"])
     return 0 if done or not failed else 1
+
 
 
 def main():

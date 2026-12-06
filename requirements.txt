@@ -8,3 +8,4 @@ pydantic
 pillow
 pypdfium2
 imageio-ffmpeg
+numpy

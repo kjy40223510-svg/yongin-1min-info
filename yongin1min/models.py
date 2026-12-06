@@ -16,7 +16,9 @@ class Notice:
     dept: str = ""
     body: str = ""
     score: int = 0
-    theme: Optional[str] = None   # magazine / benefit / estate
+    theme: Optional[str] = None
+    start: Optional[date] = None
+    end: Optional[date] = None   # magazine / benefit / estate
 
 
 class Pair(BaseModel):
@@ -51,7 +53,7 @@ class Post(BaseModel):
     usefulness: int = Field(default=5, description="인스타를 보는 용인의 20~40대에게 얼마나 유용하거나 흥미로운지 1~5. 5: 용인 청약·분양·임대 일정, 교통·개발 변화, 청년·신혼·육아 지원금, 주말에 갈 만한 축제·공연·전시·나들이·맛집. 4: 곧 신청·참여할 수 있는 무료·저가 프로그램. 3: 알아두면 좋은 정도. 2: 일부만 해당하거나 고령층 위주 소식. 1: 시정 홍보·캠페인. 후하게 주지 않기")
     topic: Literal["home", "play", "food", "money", "move", "notice"] = Field(description="home 집·청약·분양 / play 공연·축제·나들이 / food 맛집·카페·먹거리 / money 지원금·혜택·무료 / move 교통·개발 / notice 그 밖의 생활소식")
     cover_emoji: str = Field(description="표지에 크게 들어갈 이모지 1~2개 (숫자 이모지 금지)")
-    headline: List[str] = Field(description="정확히 2줄, 줄당 10자 안팎. 넘겨보고 싶게 만드는 말투. 과장·낚시 금지")
+    headline: List[str] = Field(description="정확히 2줄, 줄당 10자 안팎. 스크롤을 멈추게 하는 후킹 문장. 원문 사실만 사용")
     highlight: str = Field(description="headline 한 줄 안에 그대로 들어있는 핵심 어구")
     sub: str = Field(description="커버 보조 문장. 해요체 45자 이내")
     fact_heading: str = Field(description="2번 카드 제목. 12자 이내의 추임새 있는 말. 예: 그래서 언제 어디서?")

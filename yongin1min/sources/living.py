@@ -103,10 +103,10 @@ class Culture(Source):
                 box, m = a, None
                 for _ in range(3):
                     box = box.parent
-                    m = re.search(r"(20\d\d-\d\d-\d\d)\s*~\s*20\d\d", box.get_text(" "))
+                    m = re.search(r"(20\d\d-\d\d-\d\d)\s*~\s*(20\d\d-\d\d-\d\d)", box.get_text(" "))
                     if m:
                         break
-                if not m or idx in out or not 2 <= (to_date(m[1]) - today).days <= 21:
+                if not m or idx in out or to_date(m[2]) < today or (to_date(m[1]) - today).days > 21:
                     continue
                 lines = [x.strip() for x in box.get_text("\n").split("\n") if x.strip()]
                 k = next((i for i, x in enumerate(lines) if "팝업 닫기" in x), -1)
@@ -114,7 +114,35 @@ class Culture(Source):
                 if len(title) > 4 and not SKIP.search(title):
                     out[idx] = Notice(f"culture:{idx}", f"[공연·전시] {title}", self.abs(self.BASE, a["href"]),
                                       today, self.label, self.name, theme="benefit")
-        return list(out.values())
+                    out[idx].start, out[idx].end = to_date(m[1]), to_date(m[2])
+        items = list(out.values())
+        single = [n for n in items if 2 <= (n.start - today).days <= 21]
+        return single + self._roundup(items, today)
+
+    def _roundup(self, items, today):
+        """모아보기: 저장이 가장 많이 나오는 형식. 주말 직전엔 이번 주말, 그 외엔 다음 7일"""
+        wd = today.weekday()
+        if 2 <= wd <= 5:   # 수~토: 다가오는 주말
+            sat = today + timedelta((5 - wd) % 7)
+            lo, hi, label = sat, sat + timedelta(1), "이번 주말"
+        else:
+            lo, hi, label = today + timedelta(1), today + timedelta(7), ("다음 주" if wd == 6 else "이번 주")
+        pick = sorted((n for n in items if n.start <= hi and n.end >= lo), key=lambda n: (n.end - n.start).days)[:6]
+        if len(pick) < 3:
+            return []
+        parts = []
+        for n in pick:
+            try:
+                parts.append(f"{n.title.replace('[공연·전시] ', '')}\n{self.detail(n)[:500]}")
+            except Exception:
+                continue
+        if len(parts) < 3:
+            return []
+        return [Notice(f"roundup:culture:{lo:%Y%m%d}", f"[모아보기] {label} 용인 공연·전시 {len(parts)}개",
+                       self.BASE + "BD_selectCultureArtCalList.do", today, self.label, self.name, theme="benefit",
+                       body=f"{label}({lo:%m월 %d일}~{hi:%m월 %d일}) 용인에서 열리는 공연·전시 {len(parts)}개\n\n" + "\n\n".join(parts))]
 
     def detail(self, n):
+        if n.uid.startswith("roundup:"):
+            return n.body
         return clean(self.soup(n.url).select_one(".hs_program_festival"))

@@ -7,6 +7,7 @@ from jinja2 import Environment, FileSystemLoader
 from playwright.sync_api import sync_playwright
 
 from .config import HANDLE, ROOT
+from .music import compose, pick_file
 
 FPS = 30
 NAMES = {'home': '집·청약', 'play': '놀거리', 'food': '먹거리', 'money': '혜택', 'move': '교통·개발', 'notice': '생활소식'}
@@ -37,9 +38,11 @@ def make_reel(post, notice, out: Path):
                 raise RuntimeError(f"릴스 자막이 화면을 넘침 (t={t:.1f}s)")
         page.evaluate("setT(2.6)")
         page.screenshot(path=str(cover), type="jpeg", quality=92)
+        seed = abs(hash(post.headline[0] + notice.uid)) % (1 << 30)
+        audio = pick_file(seed) or compose(dur, post.topic, seed, out / "music.wav")[0]
         cmd = [imageio_ffmpeg.get_ffmpeg_exe(), "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(FPS), "-i", "-",
-               "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-shortest", "-c:v", "libx264", "-preset", "medium",
-               "-crf", "20", "-pix_fmt", "yuv420p", "-profile:v", "high", "-r", str(FPS), "-c:a", "aac", "-b:a", "128k",
+               "-i", str(audio), "-map", "0:v", "-map", "1:a", "-shortest", "-af", f"afade=t=out:st={max(0, dur - 1.5):.2f}:d=1.5", "-ar", "48000", "-c:v", "libx264", "-preset", "medium",
+               "-crf", "20", "-vf", "scale=out_range=tv,format=yuv420p", "-color_range", "tv", "-profile:v", "high", "-r", str(FPS), "-c:a", "aac", "-b:a", "128k",
                "-movflags", "+faststart", str(mp4)]
         ff = subprocess.Popen(cmd, stdin=subprocess.PIPE)
         for i in range(int(dur * FPS)):
