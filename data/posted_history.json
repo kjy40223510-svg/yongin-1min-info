@@ -668,5 +668,26 @@
   "url": "https://eminwon.yongin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=Y&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=150081",
   "status": "skipped",
   "at": "2026-12-07T15:22:32"
+ },
+ {
+  "uid": "yongin:20261207161717073",
+  "title": "2027년 공공심야약국 모집 안내[처인구]",
+  "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1019&q_bbscttSn=20261207161717073",
+  "status": "skipped",
+  "at": "2026-12-07T17:53:09"
+ },
+ {
+  "uid": "suji:NDI1NzQg",
+  "title": "신봉동 고양창릉 S-2블록 공공분양주택 기관추천 특별공급(다문화가족)안내",
+  "url": "https://www.sujigu.go.kr/lmth/03com02.asp?no=NDI1NzQg",
+  "status": "skipped",
+  "at": "2026-12-07T17:53:33"
+ },
+ {
+  "uid": "suji:NDI1NzYg",
+  "title": "동천동 고양「창릉 S-2 블록」장애인 특별공급 안내",
+  "url": "https://www.sujigu.go.kr/lmth/03com02.asp?no=NDI1NzYg",
+  "status": "skipped",
+  "at": "2026-12-07T17:54:01"
  }
 ]
