@@ -626,5 +626,33 @@
   "url": "https://www.sujigu.go.kr/lmth/03com02.asp?no=NDI1NzIg",
   "status": "skipped",
   "at": "2026-12-07T12:43:23"
+ },
+ {
+  "uid": "suji:NDI1NzMg",
+  "title": "상현3동 고양창릉 S-2블록 공공분양주택 기관추천 특별공급(다문화가족)",
+  "url": "https://www.sujigu.go.kr/lmth/03com02.asp?no=NDI1NzMg",
+  "status": "skipped",
+  "at": "2026-12-07T13:21:58"
+ },
+ {
+  "uid": "gosi:150109",
+  "title": "환경전문공사업 변경등록 공고",
+  "url": "https://eminwon.yongin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=Y&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=150109",
+  "status": "skipped",
+  "at": "2026-12-07T13:22:07"
+ },
+ {
+  "uid": "gosi:150116",
+  "title": "무단방치 이륜자동차 자진처리 안내 공고",
+  "url": "https://eminwon.yongin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=Y&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=150116",
+  "status": "skipped",
+  "at": "2026-12-07T13:22:28"
+ },
+ {
+  "uid": "gosi:150070",
+  "title": "환매권 공고[대한항공 진입도로 개설공사(중2-105호)]",
+  "url": "https://eminwon.yongin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=Y&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=150070",
+  "status": "skipped",
+  "at": "2026-12-07T13:22:48"
  }
 ]
