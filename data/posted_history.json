@@ -745,5 +745,38 @@
   "url": "https://eminwon.yongin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=Y&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=150111",
   "status": "skipped",
   "at": "2026-12-07T21:08:34"
+ },
+ {
+  "uid": "tour:가볼:2732148,2502595,2612877,3032064",
+  "title": "용인 가볼 만한 나들이 장소 4곳 - 용인시기후변화체험교육센터, 술샘, 장욱진 고택, 용인청정팜",
+  "url": "https://apis.data.go.kr/B551011/KorService2/",
+  "status": "failed",
+  "at": "2026-12-07T21:38:43"
+ },
+ {
+  "uid": "tour:맛집:2749571,2749537,2749470,2739447",
+  "title": "처인구 맛집 4곳 - 수제갈비진상, 유프로네, 뜰안애, 자연의 밥 로송",
+  "url": "https://apis.data.go.kr/B551011/KorService2/",
+  "status": "uploading",
+  "at": "2026-12-07T21:40:58",
+  "output": "20261207_214024_tour-맛집-2749571,2749537,2749470,2739447",
+  "theme": "benefit",
+  "forced": false
+ },
+ {
+  "uid": "tour:맛집:2749571,2749537,2749470,2739447",
+  "title": "처인구 맛집 4곳 - 수제갈비진상, 유프로네, 뜰안애, 자연의 밥 로송",
+  "url": "https://apis.data.go.kr/B551011/KorService2/",
+  "status": "posted",
+  "at": "2026-12-07T21:42:15",
+  "phrases": [
+   "🚗 주말 밥집 고민이었다면 한번 훑어봐요.",
+   "어디서 먹을까?",
+   "가기 전에 체크",
+   "처인구 맛집 4곳",
+   "골라왔어요"
+  ],
+  "media_id": "18438359959149937",
+  "post_url": "https://www.instagram.com/reel/DgpdAOUIJ2C/"
  }
 ]
