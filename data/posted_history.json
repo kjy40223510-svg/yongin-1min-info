@@ -717,5 +717,33 @@
   "url": "https://eminwon.yongin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=Y&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=150129",
   "status": "skipped",
   "at": "2026-12-07T19:28:26"
+ },
+ {
+  "uid": "gosi:150143",
+  "title": "[공시공달 공고] 개발행위허가 기간만료에 따른 취소 청문 알림",
+  "url": "https://eminwon.yongin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=Y&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=150143",
+  "status": "skipped",
+  "at": "2026-12-07T21:07:38"
+ },
+ {
+  "uid": "gosi:150114",
+  "title": "2026년도 하반기(독촉분) 환경개선부담금 부과관련 개인정보 제3자 제공...",
+  "url": "https://eminwon.yongin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=Y&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=150114",
+  "status": "skipped",
+  "at": "2026-12-07T21:07:55"
+ },
+ {
+  "uid": "giheung:MTIwMjk4",
+  "title": "동백2동 고양 「창릉 S-2블록」 장애인 특별공...",
+  "url": "https://www.giheunggu.go.kr/_lmth/03_board/board_0701.asp?mode=view&board_idx=MTIwMjk4&page=1",
+  "status": "skipped",
+  "at": "2026-12-07T21:08:05"
+ },
+ {
+  "uid": "gosi:150111",
+  "title": "2027년 물가모니터요원 모집 공고(기간연장)",
+  "url": "https://eminwon.yongin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=Y&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=150111",
+  "status": "skipped",
+  "at": "2026-12-07T21:08:34"
  }
 ]
