@@ -689,5 +689,33 @@
   "url": "https://www.sujigu.go.kr/lmth/03com02.asp?no=NDI1NzYg",
   "status": "skipped",
   "at": "2026-12-07T17:54:01"
+ },
+ {
+  "uid": "yuc:12105",
+  "title": "2026년 하반기 용인시 공영주차장 고객만족도 조사",
+  "url": "https://www.yuc.co.kr/www/brd/m_432/view.do?seq=12105",
+  "status": "skipped",
+  "at": "2026-12-07T19:27:14"
+ },
+ {
+  "uid": "suji:NDI1NzUg",
+  "title": "상현2동 고양「창릉 S-2 블록」장애인 특별공급 안내",
+  "url": "https://www.sujigu.go.kr/lmth/03com02.asp?no=NDI1NzUg",
+  "status": "skipped",
+  "at": "2026-12-07T19:28:02"
+ },
+ {
+  "uid": "gosi:150159",
+  "title": "처분 사전통지서(위반건축물 시정명령)[THE○○떡볶이 영업주 외1, 상현...",
+  "url": "https://eminwon.yongin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=Y&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=150159",
+  "status": "skipped",
+  "at": "2026-12-07T19:28:09"
+ },
+ {
+  "uid": "gosi:150129",
+  "title": "무단 방치자전거 보관 및 처분 공고",
+  "url": "https://eminwon.yongin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=Y&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=150129",
+  "status": "skipped",
+  "at": "2026-12-07T19:28:26"
  }
 ]
