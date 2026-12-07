@@ -2,6 +2,7 @@ from .agencies import Yicf, Yuc
 from .eminwon import Gosi
 from .gu import Cheoin, GuHome
 from .living import ApplyHomePage, Culture, LH
+from .money import Money
 from .tour import Tour
 from .yongin_city import YonginBoard
 
@@ -22,4 +23,5 @@ def all_sources():
         LH(),
         Culture(),
         Tour(),
+        Money(),
     ]

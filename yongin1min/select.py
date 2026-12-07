@@ -32,7 +32,8 @@ def rank(notices, history, theme=None, max_age=12):
     picked = []
     # 연속 감점은 최근 20시간 안에 올린 글만 기준 (못 올린 날 같은 감점이 계속 남아 후보가 바닥나는 것 방지)
     since = (datetime.now() - timedelta(hours=20)).isoformat()
-    recent = [r["uid"] for r in history.rows if r["status"] == "posted" and r["at"] >= since][-2:]
+    recent_all = [r["uid"] for r in history.rows if r["status"] == "posted" and r["at"] >= since]
+    recent = recent_all[-2:]
     last = next((r.get("theme") for r in reversed(history.rows) if r["status"] == "uploading"), None)
     for n in notices:
         age = (date.today() - n.posted).days
@@ -52,10 +53,12 @@ def rank(notices, history, theme=None, max_age=12):
         if n.adapter == "tour":
             n.score += 6
             n.score -= 8 if recent[-1:] and recent[-1].startswith("tour:") else 0
+        if n.adapter == "money":   # 전국 돈 정보는 하루 1개까지: 20시간 안에 올렸으면 맨 뒤로
+            n.score += 8 - (30 if any(u.startswith("money:") for u in recent_all) else 0)
         if last and n.theme == last:   # 같은 분야가 연달아 나오지 않게
             n.score -= 5
         # 맛집·나들이·공연은 늘 쓸 만한 글감이라 점수는 순서에만 반영하고 후보에서 빼지 않음
-        if n.score >= MIN_SCORE or n.adapter in ("tour", "culture") or n.uid.startswith("roundup:"):
+        if n.score >= MIN_SCORE or n.adapter in ("tour", "culture", "money") or n.uid.startswith("roundup:"):
             picked.append(n)
     picked.sort(key=lambda x: (-x.score, -x.posted.toordinal()))
     out = []

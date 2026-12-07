@@ -12,6 +12,7 @@ from .base import Source
 
 GU = {"461": "처인구", "463": "기흥구", "465": "수지구"}
 NOTE = "영업시간과 휴무일은 바뀔 수 있으니 방문 전에 전화 등으로 확인해 주세요."
+FOOD = False   # 맛집·카페 묶음: 경쟁 계정이 많아 당분간 쉼 (사용자 요청 2026-12-07). 다시 하려면 True
 SKIP = re.compile(r"골프|CC$|C\.C|컨트리|승마|사격|카트장|모텔|주점|호프")
 
 
@@ -64,7 +65,7 @@ class Tour(Source):
         spots = [x for ty in (12, 14, 28) for x in
                  self._get("areaBasedList2", areaCode=31, sigunguCode=23, contentTypeId=ty, numOfRows=100, pageNo=1, arrange="C")]
         groups = [("가볼 만한 나들이 장소", "용인", spots)]
-        for code, gu in GU.items():
+        for code, gu in (GU.items() if FOOD else ()):
             mine = [x for x in food if x.get("lDongSignguCd") == code]
             groups.append(("카페", gu, [x for x in mine if x.get("cat3") == "A05020900"]))
             groups.append(("맛집", gu, [x for x in mine if x.get("cat3") != "A05020900"]))
