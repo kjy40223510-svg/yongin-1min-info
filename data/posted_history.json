@@ -778,5 +778,35 @@
   ],
   "media_id": "18438359959149937",
   "post_url": "https://www.instagram.com/reel/DgpdAOUIJ2C/"
+ },
+ {
+  "uid": "tour:맛집:2739472,2746378,2739466,2756761",
+  "title": "기흥구 맛집 4곳 - 만미정, 만우정 본점, 메이란, 콩게미",
+  "url": "https://apis.data.go.kr/B551011/KorService2/",
+  "status": "uploading",
+  "at": "2026-12-07T23:27:28",
+  "output": "20261207_215705_tour-맛집-2739472,2746378,2739466,2756761",
+  "theme": "benefit",
+  "forced": true
+ },
+ {
+  "uid": "tour:맛집:2739472,2746378,2739466,2756761",
+  "title": "기흥구 맛집 4곳 - 만미정, 만우정 본점, 메이란, 콩게미",
+  "url": "https://apis.data.go.kr/B551011/KorService2/",
+  "status": "posted",
+  "at": "2026-12-07T23:29:09",
+  "phrases": [
+   "점심 메뉴 정하는 게 제일 어려운 날, 저장해두면 든든할 거예요 🙌",
+   "동네와 대표메뉴",
+   "출발 전에 확인할 것",
+   "기흥구 맛집 4곳",
+   "장어부터 콩국수까지"
+  ],
+  "layout": "guide",
+  "hook_angle": "숫자",
+  "critic": 59,
+  "rounds": 4,
+  "media_id": "18103832021550097",
+  "post_url": "https://www.instagram.com/reel/DgppPxbSf3Y/"
  }
 ]
