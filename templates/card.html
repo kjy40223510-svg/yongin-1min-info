@@ -11,7 +11,7 @@
   {% if onphoto %}<img class="photo" src="{{ cover_photo }}"><div class="shade"></div>{% endif %}
   {{ k.mast('No.%03d · %s'|format(issue, day)) }}
   <div class="hero">
-    {{ k.kicker(names[topic]) }}
+    {{ k.kicker(label) }}
     {% if not onphoto %}{{ k.bignum() }}{% endif %}
     <h1>{% for l in post.headline %}<span>{{ k.hl(l) }}</span>{% endfor %}</h1>
     <p class="sub">{{ post.sub }}</p>
@@ -24,7 +24,7 @@
 {# 2장: 핵심 정보. 번호 행(에디션·가이드) / 티켓(라인업) #}
 <section class="card detail {{ layout }} {{ topic }}" data-name="2">
   {{ k.mast('2 / %d'|format(total)) }}
-  {{ k.kicker(names[topic]) }}
+  {{ k.kicker(label) }}
   <h2>{{ post.fact_heading }}</h2>
   <dl class="rows">{% for f in post.facts %}{{ k.row(f, loop.index) }}{% endfor %}</dl>
   <footer><span>출처 {{ source }}</span><em>{{ handle }}</em></footer>

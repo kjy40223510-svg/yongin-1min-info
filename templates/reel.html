@@ -40,7 +40,7 @@ html,body{width:1080px;height:1920px;overflow:hidden}
 
   {# 0~2.6초: 후킹. 첫 프레임부터 제목이 보이게 #}
   <div class="st{{ ' low' if onphoto }}{{ ' onphoto' if onphoto }}" data-a="0,2.6,up">
-    <div data-a="0,0,pop">{{ k.kicker(names[topic]) }}</div>
+    <div data-a="0,0,pop">{{ k.kicker(label) }}</div>
     {% if not onphoto %}<div data-a="0,0,pop">{{ k.bignum() }}</div>{% endif %}
     <div class="r-h1">{% for l in post.headline %}<span data-a="0,0,up">{{ k.hl(l) }}</span>{% endfor %}</div>
   </div>

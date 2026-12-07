@@ -80,7 +80,8 @@ def context(post, notice, out: Path) -> dict:
         m = re.search(r"(\d+)\s*(곳|개)", notice.title)
         if m:
             count, unit = int(m[1]), m[2]
-    return dict(post=post, topic=post.topic, layout=layout, names=NAMES, source=notice.source, handle=HANDLE,
+    label = "용인 사람 돈 정보" if notice.adapter == "money" else NAMES[post.topic]
+    return dict(post=post, topic=post.topic, layout=layout, names=NAMES, label=label, source=notice.source, handle=HANDLE,
                 issue=_issue(), day=f"{date.today():%m.%d}", photos=photos, count=count, unit=unit,
                 cover_photo=next((p["src"] for p in photos if not p["keep"]), None),
                 css=(ROOT / "templates/themes.css").read_text("utf8"),

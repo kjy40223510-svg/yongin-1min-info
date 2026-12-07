@@ -34,7 +34,7 @@ class Money(Source):
             if len(facts) < 2 or not srcs or today - checked > timedelta(days=MAX_AGE):
                 continue
             label = "·".join(dict.fromkeys(_name(u) for u in srcs[:2]))
-            body = (f"[전국 정보 · 용인 한정 아님] 분야: {t.get('theme', '')}\n주제: {t.get('topic', '')}\n확인일: {checked}\n\n"
+            body = (f"[전국 공통 제도 · 용인 시민도 조건이 맞으면 해당] 분야: {t.get('theme', '')}\n주제: {t.get('topic', '')}\n확인일: {checked}\n\n"
                     + "\n".join(f"- {f}" for f in facts) + "\n\n출처: " + " / ".join(srcs))
             out.append(Notice(f"money:{t['id']}", f"[돈 정보] {t.get('topic') or t['id']}", srcs[0], today, label,
                               self.name, body=body, theme="benefit"))
