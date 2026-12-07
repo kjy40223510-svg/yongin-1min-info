@@ -1,4 +1,4 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date
 from typing import List, Literal, Optional
 
@@ -19,6 +19,7 @@ class Notice:
     theme: Optional[str] = None
     start: Optional[date] = None
     end: Optional[date] = None   # magazine / benefit / estate
+    images: list = field(default_factory=list)   # [{name, url, license}] 한국관광공사 사진 (공공누리 유형 포함)
 
 
 class Pair(BaseModel):
@@ -39,6 +40,11 @@ class Point(BaseModel):
     body: str = Field(description="해요체 한두 문장, 60자 이내")
 
 
+class HookOption(BaseModel):
+    angle: Literal["숫자", "반전", "질문", "손해회피", "지역호명", "계절·시기"] = Field(description="후킹 방식")
+    lines: List[str] = Field(description="표지 2줄 후보, 줄당 10자 안팎. 원문 사실만")
+
+
 class Evidence(BaseModel):
     field: str = Field(description="headline, sub, hook, facts.0, stats.0, points.0, caption_body.0 등")
     quotes: List[str] = Field(description="원문에서 글자 그대로 복사한 구절들")
@@ -53,7 +59,10 @@ class Post(BaseModel):
     usefulness: int = Field(default=5, description="인스타를 보는 용인의 20~40대에게 얼마나 유용하거나 흥미로운지 1~5. 5: 용인 청약·분양·임대 일정, 교통·개발 변화, 청년·신혼·육아 지원금, 주말에 갈 만한 축제·공연·전시·나들이·맛집. 4: 곧 신청·참여할 수 있는 무료·저가 프로그램. 3: 알아두면 좋은 정도. 2: 일부만 해당하거나 고령층 위주 소식. 1: 시정 홍보·캠페인. 후하게 주지 않기")
     topic: Literal["home", "play", "food", "money", "move", "notice"] = Field(description="home 집·청약·분양 / play 공연·축제·나들이 / food 맛집·카페·먹거리 / money 지원금·혜택·무료 / move 교통·개발 / notice 그 밖의 생활소식")
     cover_emoji: str = Field(description="표지에 크게 들어갈 이모지 1~2개 (숫자 이모지 금지)")
-    headline: List[str] = Field(description="정확히 2줄, 줄당 10자 안팎. 스크롤을 멈추게 하는 후킹 문장. 원문 사실만 사용")
+    hook_options: List[HookOption] = Field(default_factory=list, description="표지 후킹 후보 정확히 3개. 서로 다른 angle로")
+    hook_pick: int = Field(default=0, description="hook_options 중 고른 번호(0부터). headline은 이 후보와 같아야 함")
+    hook_reason: str = Field(default="", description="이 후보를 고른 이유 한 문장 (이 테마·주제에서 왜 스크롤이 멈추는지)")
+    headline: List[str] = Field(description="정확히 2줄, 줄당 10자 안팎. 고른 hook_options 후보 그대로. 원문 사실만 사용")
     highlight: str = Field(description="headline 한 줄 안에 그대로 들어있는 핵심 어구")
     sub: str = Field(description="커버 보조 문장. 해요체 45자 이내")
     fact_heading: str = Field(description="2번 카드 제목. 12자 이내의 추임새 있는 말. 예: 그래서 언제 어디서?")
@@ -67,3 +76,16 @@ class Post(BaseModel):
     closing: str
     hashtags: List[str] = Field(description="3~5개, # 포함. 지역+주제 검색어 위주")
     evidence: List[Evidence] = Field(description="모든 항목의 원문 근거")
+
+
+class Critique(BaseModel):
+    cover_stop: int = Field(description="첫 장 시선강탈력 0~25: 첫 2줄만 보고 멈추는가, 구체적 숫자·장소·반전이 있는가")
+    theme_fit: int = Field(description="테마 일관성·세련미 0~25: 지정 레이아웃(edition/lineup/guide)에 맞는 문법인가, 제목·소제목이 매거진처럼 짧고 정확한가")
+    save_follow: int = Field(description="저장·공유·팔로우 유도력 0~25: 나중에 다시 볼 이유(일정·가격·주의점)가 분명한가, 태그·댓글 유도가 자연스러운가")
+    natural: int = Field(description="AI 티 제거 자연스러움 0~25: 사람 에디터가 쓴 것처럼 리듬이 있고 상투어·과장·반복이 없는가")
+    best_hook: int = Field(description="hook_options 중 가장 강한 후보 번호(0부터)")
+    fixes: List[str] = Field(description="점수를 올릴 구체적 수정 지시 1~4개. 원문에 없는 사실·순위·희소성을 더하라는 지시는 금지")
+
+    @property
+    def total(self) -> int:
+        return sum(max(0, min(25, v)) for v in (self.cover_stop, self.theme_fit, self.save_follow, self.natural))

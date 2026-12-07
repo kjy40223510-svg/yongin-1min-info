@@ -1,0 +1,8 @@
+{# 카드·릴스 공용 조각 #}
+{% macro hl(line) %}{% if post.highlight and post.highlight in line %}{% set parts = line.split(post.highlight, 1) %}{{ parts[0] }}<mark>{{ post.highlight }}</mark>{{ parts[1] }}{% else %}{{ line }}{% endif %}{% endmacro %}
+{% macro mast(right) %}<header class="mast"><b class="logo">YONGIN<i>1MIN</i></b><span>{{ right }}</span></header>{% endmacro %}
+{% macro kicker(text) %}<div class="kicker"><i></i>{{ text }}</div>{% endmacro %}
+{% macro bignum() %}{% if count %}<div class="bignum"><b>{{ count }}</b><small>{{ unit }}</small></div>{% endif %}{% endmacro %}
+{% macro photo_of(f) %}{% for ph in photos if ph.name and (ph.name in f.label or f.label in ph.name) %}{% if loop.first %}<img class="thumb{{ ' keep' if ph.keep }}" src="{{ ph.src }}">{% endif %}{% endfor %}{% endmacro %}
+{% macro row(f, i) %}<div class="row"><b class="no">{{ '%02d'|format(i) }}</b>{% if layout == 'guide' %}{{ photo_of(f) }}{% endif %}<div><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div></div>{% endmacro %}
+{% macro check(p, i) %}<li><span class="no">{{ i }}</span><div><h3>{{ p.title }}</h3>{% if p.body %}<p>{{ p.body }}</p>{% endif %}</div></li>{% endmacro %}

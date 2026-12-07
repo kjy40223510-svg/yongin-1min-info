@@ -1,42 +1,107 @@
+import json
+import logging
+import re
+from datetime import date
 from pathlib import Path
 
+import requests
 from jinja2 import Environment, FileSystemLoader
 from PIL import Image
 from playwright.sync_api import sync_playwright
 
-from .config import HANDLE, ROOT
+from .config import HANDLE, HISTORY_FILE, ROOT
 
-# 넘치는 글은 조금씩 줄이되 본문 78% 아래로는 내려가지 않고 실패 처리 (4050 가독성 하한)
+log = logging.getLogger("yongin")
+NAMES = {'home': '집·청약', 'play': '놀거리', 'food': '먹거리', 'money': '혜택', 'move': '교통·개발', 'notice': '생활소식'}
+LAYOUTS = ("edition", "lineup", "guide")
+
+# 넘치는 글은 조금씩 줄이되 78% 아래로는 내려가지 않고 실패 처리 (가독성 하한)
 FIT = """() => [...document.querySelectorAll('.card')].map(c => {
-  const inner = c.clientWidth - 150;
-  c.querySelectorAll('h1').forEach(h => { let s = 124;
+  const inner = c.clientWidth - 144;
+  c.querySelectorAll('h1').forEach(h => { let s = parseFloat(getComputedStyle(h).fontSize);
     const wide = () => [...h.children].some(x => { const r = document.createRange();
       r.selectNodeContents(x); return r.getBoundingClientRect().width > inner; });
     while (wide() && s > 66) { s -= 2; h.style.fontSize = s + 'px'; } });
-  const els = [...c.querySelectorAll('h2,dt,dd,li h3,li p,.sub')];
-  const base = els.map(e => parseFloat(getComputedStyle(e).fontSize));
+  const els = [...c.querySelectorAll('h2,dt,dd,.checks h3,.checks p,.sub,.index li,.bignum b,.thumb,.frames figure')];
+  const base = els.map(e => e.matches('.thumb,.frames figure') ? e.offsetHeight : parseFloat(getComputedStyle(e).fontSize));
+  const set = (e, v) => e.matches('.thumb') ? (e.style.width = e.style.height = v + 'px')
+                     : e.matches('.frames figure') ? (e.style.height = v + 'px') : (e.style.fontSize = v + 'px');
   let k = 1;
   const over = () => c.scrollHeight > c.clientHeight + 1 || c.scrollWidth > c.clientWidth + 1;
-  while (over() && k > .78) { k -= .02; els.forEach((e, i) => e.style.fontSize = base[i] * k + 'px'); }
+  while (over() && k > .78) { k -= .02; els.forEach((e, i) => set(e, base[i] * k)); }
   return {name: c.dataset.name, scale: k, ok: !over()};
 })"""
 
 
-def render(post, notice, out: Path):
+def layout_of(notice) -> str:
+    """시그니처 테마: 맛집·나들이 묶음은 가이드, 공연·전시는 라인업, 나머지는 에디션(매거진)"""
+    if notice.adapter == "tour":
+        return "guide"
+    if notice.adapter == "culture" or notice.uid.startswith("roundup:culture"):
+        return "lineup"
+    return "edition"
+
+
+def _issue() -> int:
+    try:
+        rows = json.loads(HISTORY_FILE.read_text("utf8"))
+        return sum(r["status"] == "posted" for r in rows) + 1
+    except (OSError, ValueError):
+        return 1
+
+
+def _photos(notice, out: Path):
+    """관광공사 사진을 받아 둠. 3유형(변경금지)은 keep=True → 자르거나 글씨를 얹지 않음"""
+    got = []
+    for i, im in enumerate(notice.images[:4]):
+        f = out / f"photo_{i}.jpg"
+        try:
+            if not f.exists():
+                url = im["url"]
+                r = requests.get(url, timeout=(10, 30))
+                if r.status_code != 200 and url.startswith("https://"):
+                    r = requests.get("http://" + url[8:], timeout=(10, 30))
+                r.raise_for_status()
+                f.write_bytes(r.content)
+                Image.open(f).verify()
+            got.append({"name": im["name"], "src": f.resolve().as_uri(), "keep": im["license"] != "Type1"})
+        except Exception as e:   # 사진이 없어도 글자 테마로 게시
+            log.warning("사진 받기 실패 %s: %s", im.get("name"), type(e).__name__)
+            f.unlink(missing_ok=True)
+    return got
+
+
+def context(post, notice, out: Path) -> dict:
     out.mkdir(parents=True, exist_ok=True)
-    env = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=True)
-    html = env.get_template("card.html").render(
-        post=post, topic=post.topic, source=notice.source, handle=HANDLE,
-        css=(ROOT / "templates/themes.css").read_text("utf8"),
-        font=(ROOT / "assets/fonts/PretendardVariable.woff2").as_uri())
+    layout = layout_of(notice)
+    photos = _photos(notice, out) if layout == "guide" else []
+    count, unit = None, ""
+    if layout == "guide" or notice.uid.startswith("roundup:"):
+        m = re.search(r"(\d+)\s*(곳|개)", notice.title)
+        if m:
+            count, unit = int(m[1]), m[2]
+    return dict(post=post, topic=post.topic, layout=layout, names=NAMES, source=notice.source, handle=HANDLE,
+                issue=_issue(), day=f"{date.today():%m.%d}", photos=photos, count=count, unit=unit,
+                cover_photo=next((p["src"] for p in photos if not p["keep"]), None),
+                css=(ROOT / "templates/themes.css").read_text("utf8"),
+                font=(ROOT / "assets/fonts/PretendardVariable.woff2").as_uri())
+
+
+def env():
+    return Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=True)
+
+
+def render(post, notice, out: Path):
+    ctx = context(post, notice, out)
     page_file = out / "card.html"
-    page_file.write_text(html, "utf8")
+    page_file.write_text(env().get_template("card.html").render(**ctx), "utf8")
     pngs = []
     with sync_playwright() as p:
         b = p.chromium.launch()
         page = b.new_page(viewport={"width": 1080, "height": 1350})
-        page.goto(page_file.as_uri())
+        page.goto(page_file.resolve().as_uri())
         page.evaluate("document.fonts.ready")
+        page.wait_for_load_state("load")   # 사진까지 로드
         if not page.evaluate("[...document.fonts].some(f => f.family.includes('Pretendard') && f.status === 'loaded')"):
             raise RuntimeError("Pretendard 폰트 로드 실패")
         bad = [r for r in page.evaluate(FIT) if not r["ok"]]
@@ -50,6 +115,7 @@ def render(post, notice, out: Path):
                     raise RuntimeError(f"이미지 크기 오류: {f} {im.size}")
             pngs.append(f)
         b.close()
+    log.info("테마 %s (%s) 사진 %d장", ctx["layout"], post.topic, len(ctx["photos"]))
     return pngs
 
 

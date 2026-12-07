@@ -2,67 +2,41 @@
 @font-face{font-family:Pretendard;src:url("{{ font }}") format("woff2");font-weight:45 920}
 {{ css|safe }}
 </style></head><body>
-{% set names = {'home':'집·청약','play':'놀거리','food':'먹거리','money':'혜택','move':'교통·개발','notice':'생활소식'} %}
-{% macro hl(line) %}{% if post.highlight and post.highlight in line %}{% set parts = line.split(post.highlight, 1) %}{{ parts[0] }}<mark>{{ post.highlight }}</mark>{{ parts[1] }}{% else %}{{ line }}{% endif %}{% endmacro %}
-{% macro foot() %}<footer><span>출처: {{ source }}</span><span>{{ handle }}</span></footer>{% endmacro %}
+{% import "parts.html" as k with context %}
+{% set total = 3 %}
 
-{# 용비늘 무늬 #}
-{% macro scales(id) %}<svg class="scales" viewBox="0 0 1080 1350"><defs><pattern id="{{ id }}" width="120" height="120" patternUnits="userSpaceOnUse"><g fill="none" stroke="currentColor" stroke-width="5"><path d="M0 0a60 60 0 0 0 120 0M-60 60a60 60 0 0 0 120 0M60 60a60 60 0 0 0 120 0"/></g></pattern></defs><rect width="1080" height="1350" fill="url(#{{ id }})"/></svg>{% endmacro %}
-
-{# 용인 풍경: 산 능선 + 주제별 그림 #}
-{% macro scene() %}<svg class="scene" viewBox="0 0 1080 430">
-<path class="m1" d="M0 190Q130 60 260 150T520 110T780 160T1080 70V430H0Z"/>
-<path class="m2" d="M0 280Q160 170 330 250T660 210T900 260T1080 190V430H0Z"/>
-{% if topic == 'home' %}
-<g class="w"><rect x="640" y="90" width="120" height="260" rx="8"/><rect x="780" y="40" width="130" height="310" rx="8"/><rect x="930" y="120" width="100" height="230" rx="8"/></g>
-<g class="d">{% for x in (662,712,804,858,950,992) %}{% for y in (160,210,260) %}<rect x="{{ x }}" y="{{ y }}" width="26" height="28" rx="4"/>{% endfor %}{% endfor %}</g>
-<path class="a" d="M560 250l70-62 70 62v100H560z"/><rect class="d" x="612" y="290" width="36" height="60" rx="4"/>
-{% elif topic == 'play' %}
-<g class="ln"><circle cx="850" cy="170" r="125"/><path d="M850 45v250M725 170h250M762 82l176 176M938 82L762 258M850 170l-80 180M850 170l80 180"/></g>
-<g class="a">{% for c in ((850,45),(850,295),(725,170),(975,170),(762,82),(938,258),(938,82),(762,258)) %}<circle cx="{{ c[0] }}" cy="{{ c[1] }}" r="22"/>{% endfor %}</g>
-<path class="w" d="M570 352V262h130v90z"/><path class="d" d="M536 268q46-10 66-58h66q20 48 66 58z"/><path class="a" d="M598 212h74l-10-20h-54z"/><rect class="d" x="612" y="290" width="46" height="62" rx="4"/>
-{% elif topic == 'food' %}
-<path class="w" d="M640 230h360a180 120 0 0 1-120 110H760a180 120 0 0 1-120-110z"/><rect class="d" x="620" y="215" width="400" height="26" rx="13"/>
-<g class="ln"><path d="M740 180q-26-36 0-66t0-66M820 180q-26-36 0-66t0-66M900 180q-26-36 0-66t0-66"/></g><path class="a" d="M560 350V210h26v140zM520 150h14v60h-14zM552 150h14v60h-14zM584 150h14v60h-14zM520 205h78v22h-78z"/>
-{% elif topic == 'money' %}
-<g class="a"><ellipse cx="880" cy="320" rx="110" ry="34"/><ellipse cx="880" cy="280" rx="110" ry="34"/><ellipse cx="880" cy="240" rx="110" ry="34"/></g><circle class="w" cx="880" cy="130" r="82"/>
-<g class="ln2"><path d="M836 104l22 60 22-48 22 48 22-60M828 130h104"/></g><rect class="w" x="580" y="250" width="150" height="100" rx="10"/><rect class="a" x="570" y="222" width="170" height="40" rx="8"/><rect class="d" x="644" y="222" width="22" height="128"/>
-{% elif topic == 'move' %}
-<path class="d" d="M0 322h1080v20H0zM620 342h24v90h-24zM900 342h24v90h-24z"/><rect class="w" x="560" y="200" width="420" height="122" rx="36"/><rect class="a" x="560" y="284" width="420" height="18"/>
-<g class="d">{% for x in (600,690,780,870) %}<rect x="{{ x }}" y="226" width="66" height="44" rx="8"/>{% endfor %}</g>
-{% else %}
-<path class="w" d="M600 350V240h380v110z"/><path class="d" d="M550 246q60-14 90-76h300q30 62 90 76z"/><path class="a" d="M640 170h300l-12-24H652z"/><g class="d"><rect x="650" y="276" width="70" height="74"/><rect x="755" y="276" width="70" height="74"/><rect x="860" y="276" width="70" height="74"/></g>
-{% endif %}
-<path class="m3" d="M0 335Q220 305 430 325T860 322T1080 318V430H0Z"/>
-<g class="fl">{% for x,y,r in ((455,302,14),(490,280,11),(520,308,16),(1030,296,12),(1056,312,15)) %}<circle cx="{{ x }}" cy="{{ y }}" r="{{ r }}"/>{% endfor %}</g>
-</svg>{% endmacro %}
-
-<section class="card cover {{ topic }}" data-name="1">
-  {{ scales('s1') }}{{ scene() }}
-  <header><span class="brand">용인 1분정보</span><span class="badge">{{ names[topic] }}</span></header>
+{# 1장: 표지. 레이아웃마다 다른 첫인상, 같은 머리띠·서체로 브랜드 통일 #}
+{% set onphoto = layout == 'guide' and cover_photo %}
+<section class="card cover {{ layout }} {{ topic }}{{ ' onphoto' if onphoto }}" data-name="1">
+  {% if onphoto %}<img class="photo" src="{{ cover_photo }}"><div class="shade"></div>{% endif %}
+  {{ k.mast('No.%03d · %s'|format(issue, day)) }}
   <div class="hero">
-    <div class="emo">{{ post.cover_emoji }}</div>
-    <h1>{% for l in post.headline %}<span>{{ hl(l) }}</span>{% endfor %}</h1>
+    {{ k.kicker(names[topic]) }}
+    {% if not onphoto %}{{ k.bignum() }}{% endif %}
+    <h1>{% for l in post.headline %}<span>{{ k.hl(l) }}</span>{% endfor %}</h1>
     <p class="sub">{{ post.sub }}</p>
   </div>
-  <div class="swipe">옆으로 넘겨보세요 <b>→</b></div>
-  {{ foot() }}
+  {% if layout == 'guide' and not onphoto and photos %}<div class="frames">{% for ph in photos[:3] %}<figure><img src="{{ ph.src }}"></figure>{% endfor %}</div>{% endif %}
+  {% if layout == 'edition' %}<ol class="index">{% for f in post.facts %}<li><b>{{ '%02d'|format(loop.index) }}</b>{{ f.label }}</li>{% endfor %}</ol>{% endif %}
+  <footer><span>출처 {{ source }}{{ ' · 사진 한국관광공사(공공누리)' if photos }}</span><em>SWIPE →</em></footer>
 </section>
 
-<section class="card detail {{ topic }}" data-name="2">
-  {{ scales('s2') }}
-  <header><span class="brand">용인 1분정보</span><span class="page">2 / 3</span></header>
+{# 2장: 핵심 정보. 번호 행(에디션·가이드) / 티켓(라인업) #}
+<section class="card detail {{ layout }} {{ topic }}" data-name="2">
+  {{ k.mast('2 / %d'|format(total)) }}
+  {{ k.kicker(names[topic]) }}
   <h2>{{ post.fact_heading }}</h2>
-  <dl class="table">{% for f in post.facts %}<div><i>{{ f.emoji }}</i><div class="kv"><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div></div>{% endfor %}</dl>
-  {{ foot() }}
+  <dl class="rows">{% for f in post.facts %}{{ k.row(f, loop.index) }}{% endfor %}</dl>
+  <footer><span>출처 {{ source }}</span><em>{{ handle }}</em></footer>
 </section>
 
-<section class="card points {{ topic }}" data-name="3">
-  {{ scales('s3') }}
-  <header><span class="brand">용인 1분정보</span><span class="page">3 / 3</span></header>
+{# 3장: 가기 전 체크 + 저장·팔로우. 어두운 장으로 리듬 전환 #}
+<section class="card points dark {{ topic }}" data-name="3">
+  {{ k.mast('3 / %d'|format(total)) }}
+  {{ k.kicker('CHECK') }}
   <h2>{{ post.point_heading }}</h2>
-  <ol>{% for p in post.points %}<li><i>{{ p.emoji }}</i><div><h3>{{ p.title }}</h3><p>{{ p.body }}</p></div></li>{% endfor %}</ol>
-  <div class="save">🔖 저장해두고 필요할 때 꺼내보세요</div>
-  {{ foot() }}
+  <ol class="checks">{% for p in post.points %}{{ k.check(p, loop.index) }}{% endfor %}</ol>
+  <div class="cta"><div><b><em>저장</em>해두면 {{ '갈 때' if topic in ('play', 'food') else '필요할 때' }} 편해요</b><span>용인 소식, 매일 3개씩 골라 올려요</span></div><div class="follow">팔로우 {{ handle }}</div></div>
+  <footer><span>출처 {{ source }}</span><em>YONGIN 1MIN</em></footer>
 </section>
 </body></html>

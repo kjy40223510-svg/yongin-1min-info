@@ -1,43 +1,83 @@
+/* 용인 1분정보 테마 v2: 에디토리얼(매거진) 시스템
+   레이아웃 3종  edition 매거진 한컷 요약형 / lineup 공연·전시 티켓 리스트형 / guide 로컬 실전 가이드형(사진)
+   주제(topic)는 포인트 색만 바꾼다. 바탕은 종이색·잉크색 두 가지로 고정해 피드 전체 톤을 통일 */
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Pretendard,"Noto Sans KR","Noto Color Emoji","Segoe UI Emoji",sans-serif;letter-spacing:-.03em;line-height:1.5;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;width:1080px}
-.home{--bg:#2746F2;--m1:#1F3AD6;--m2:#172EB4;--m3:#0F2190;--ac:#D9FF43;--on:#fff;--tint:#E9EDFF}
-.play{--bg:#E6327C;--m1:#D0246B;--m2:#B31758;--m3:#8F0E45;--ac:#FFE94A;--on:#fff;--tint:#FFE8F1}
-.food{--bg:#FF7A22;--m1:#F36811;--m2:#DD5605;--m3:#B94400;--ac:#FFEFA8;--on:#2A1200;--tint:#FFF0E2}
-.money{--bg:#00965F;--m1:#008453;--m2:#006F45;--m3:#005735;--ac:#FFED4A;--on:#fff;--tint:#E2F7EC}
-.move{--bg:#25BDF0;--m1:#14A6D9;--m2:#0A8BBA;--m3:#076C92;--ac:#FFE94A;--on:#06283D;--tint:#E2F6FE}
-.notice{--bg:#5A3CF0;--m1:#4B2FDA;--m2:#3D23BD;--m3:#2D1796;--ac:#7CFFB4;--on:#fff;--tint:#EEEAFF}
-.card{position:relative;width:1080px;height:1350px;padding:72px 72px 56px;display:flex;flex-direction:column;overflow:hidden;color:#14161D}
-.cover{background:var(--bg);color:var(--on)}
-.detail,.points{background:var(--tint)}
-.card>*{position:relative}
-.card>.scales,.card>.scene{position:absolute;left:0}
-.scales{top:0;width:1080px;height:1350px;color:#fff;opacity:.1}
-.detail .scales,.points .scales{color:var(--bg);opacity:.07}
-.scene{bottom:0;width:1080px;height:430px}
-.m1{fill:var(--m1)}.m2{fill:var(--m2)}.m3{fill:var(--m3)}
-.scene .w{fill:#fff}.scene .a{fill:var(--ac)}.scene .d{fill:var(--m3)}.scene .fl{fill:#FF8FC0}
-.scene .ln{fill:none;stroke:#fff;stroke-width:9;stroke-linecap:round}
-.scene .ln2{fill:none;stroke:var(--m3);stroke-width:12;stroke-linecap:round;stroke-linejoin:round}
-header{display:flex;justify-content:space-between;align-items:center;flex:none}
-.brand{font-size:34px;font-weight:800}
-.badge{font-size:32px;font-weight:800;line-height:1;padding:18px 28px;border-radius:99px;background:var(--ac);color:#14161D}
-.page{font-size:29px;font-weight:700;color:#5C6270}
-.hero{flex:none;padding-top:44px}
-.emo{font-size:150px;line-height:1.1;letter-spacing:0}
-h1{font-weight:850;font-size:124px;line-height:1.2;letter-spacing:-.05em;margin-top:14px}
-h1 span{display:block;white-space:nowrap}
-mark{color:#14161D;background:var(--ac);padding:0 14px;margin:0 -4px;border-radius:14px}
-.sub{font-size:45px;font-weight:600;line-height:1.45;margin-top:34px;text-wrap:balance}
-.card>.swipe{position:absolute;left:72px;bottom:122px;font-size:34px;font-weight:700;background:#14161D;color:#fff;padding:16px 30px;border-radius:99px;line-height:1.2}
-.swipe b{color:var(--ac)}
-footer{display:flex;justify-content:space-between;font-size:25px;font-weight:600;color:#5C6270;padding-top:30px;flex:none;margin-top:auto}
-.cover footer{color:#fff}
-h2{font-size:80px;font-weight:850;line-height:1.25;letter-spacing:-.045em;margin:50px 0 40px;flex:none}
-dl,ol{flex:none;display:grid;gap:24px;list-style:none}
-.table>div,li{display:flex;gap:30px;align-items:center;background:#fff;border:5px solid #14161D;border-radius:30px;padding:30px 36px;box-shadow:9px 9px 0 var(--bg)}
-.table i,li i{font-style:normal;font-size:66px;line-height:1;flex:0 0 78px;text-align:center;letter-spacing:0}
-dt{font-size:32px;font-weight:700;color:#5C6270;line-height:1.35}
-dd{font-size:46px;font-weight:800;line-height:1.32;text-wrap:balance}
-li h3{font-size:46px;font-weight:800;line-height:1.3}
-li p{font-size:38px;font-weight:500;line-height:1.45;color:#343A46;margin-top:6px;text-wrap:balance}
-.save{flex:none;margin-top:36px;background:var(--bg);color:var(--on);font-size:38px;font-weight:800;text-align:center;border-radius:99px;padding:24px 20px;line-height:1.25}
+body{font-family:Pretendard,"Noto Sans KR","Noto Color Emoji","Segoe UI Emoji",sans-serif;letter-spacing:-.035em;line-height:1.45;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;width:1080px}
+:root{--paper:#F2EFE8;--ink:#111214;--mute:#6B6F78;--line:rgba(17,18,20,.16);--lime:#D6FF3C}
+.home{--ac:#2D4BFF}.play{--ac:#FF3B6B}.food{--ac:#FF6A1A}.money{--ac:#00A36C}.move{--ac:#7B4DFF}.notice{--ac:#E8890C}
+
+.card{position:relative;width:1080px;height:1350px;padding:64px 72px 56px;display:flex;flex-direction:column;overflow:hidden;background:var(--paper);color:var(--ink)}
+.card>*{position:relative;flex:none}
+.dark,.lineup{background:var(--ink);color:#F4F2EC;--line:rgba(244,242,236,.2);--mute:#A5A9B2}
+.lineup{--ac:var(--lime)}
+
+/* 머리띠: 로고 + 호수 + 날짜 */
+.mast{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:22px;border-bottom:3px solid currentColor}
+.logo{font-size:40px;font-weight:900;letter-spacing:-.06em;line-height:1}
+.logo i{font-style:normal;color:var(--ac);margin-left:6px}
+.mast span{font-size:26px;font-weight:700;letter-spacing:.02em;color:var(--mute)}
+.kicker{display:flex;align-items:center;gap:16px;font-size:32px;font-weight:800;margin-top:44px;letter-spacing:-.02em}
+.kicker i{width:22px;height:22px;background:var(--ac);border-radius:4px;flex:none}
+
+/* 표지 */
+.cover h1{font-weight:900;font-size:132px;line-height:1.1;letter-spacing:-.065em;margin-top:30px}
+.cover h1 span{display:block;white-space:nowrap}
+mark{background:none;color:var(--ac);white-space:nowrap}
+.cover .sub{font-size:44px;font-weight:600;line-height:1.42;margin-top:36px;color:var(--mute);text-wrap:balance;max-width:900px}
+.bignum{display:flex;align-items:flex-end;gap:14px;margin-top:26px;line-height:.8}
+.bignum b{font-size:300px;font-weight:900;letter-spacing:-.08em;color:var(--ac)}
+.bignum small{font-size:56px;font-weight:800;padding-bottom:28px}
+.index{list-style:none;margin-top:auto;border-top:2px solid var(--line)}
+.index li{display:flex;gap:28px;font-size:34px;font-weight:700;padding:18px 0;border-bottom:2px solid var(--line)}
+.index b{color:var(--ac);font-weight:900;width:52px}
+footer{display:flex;justify-content:space-between;align-items:center;font-size:25px;font-weight:700;color:var(--mute);padding-top:26px;margin-top:auto}
+.cover .index+footer{margin-top:0}
+footer em{font-style:normal;color:inherit;letter-spacing:.06em}
+.dark footer em,.lineup footer em{color:var(--ac)}
+
+/* guide: 사진 */
+.photo{position:absolute!important;inset:0;width:1080px;height:100%;object-fit:cover}
+.shade{position:absolute!important;inset:0;background:linear-gradient(180deg,rgba(10,10,12,.55) 0%,rgba(10,10,12,0) 26%,rgba(10,10,12,0) 42%,rgba(10,10,12,.86) 78%)}
+.onphoto{color:#fff;--mute:rgba(255,255,255,.82);--line:rgba(255,255,255,.3)}
+.onphoto .mast span{color:#fff}
+.onphoto .hero{margin-top:auto}
+.onphoto h1{font-size:126px}
+.onphoto mark{color:var(--lime)}
+.onphoto .sub{color:rgba(255,255,255,.9)}
+/* 공공누리 제3유형(변경금지): 자르거나 글씨를 얹지 않고 원본 비율 그대로 액자에 */
+.frames{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.frames figure{background:#fff;border:2px solid var(--line);border-radius:10px;padding:10px;height:250px;display:flex;align-items:center;justify-content:center}
+.frames img{max-width:100%;max-height:100%;object-fit:contain}
+
+/* 본문 장: 번호 매긴 행 */
+.card h2{font-size:78px;font-weight:900;line-height:1.18;letter-spacing:-.055em;margin:26px 0 34px}
+.rows{display:flex;flex-direction:column;border-top:3px solid currentColor}
+.row{display:flex;gap:30px;align-items:center;padding:30px 0;border-bottom:2px solid var(--line)}
+.row .no{font-size:64px;font-weight:900;color:var(--ac);letter-spacing:-.06em;width:96px;flex:none;line-height:1}
+.row dt{font-size:30px;font-weight:700;color:var(--mute);line-height:1.3}
+.row dd{font-size:48px;font-weight:800;line-height:1.3;text-wrap:balance}
+.thumb{width:170px;height:170px;flex:none;border-radius:14px;object-fit:cover}
+.thumb.keep{object-fit:contain;background:#fff;border:2px solid var(--line);padding:6px}
+/* lineup: 티켓 */
+.lineup .rows{border-top:0;gap:22px}
+.lineup .row{border:0;border-radius:22px;background:#1E2024;padding:28px 34px;position:relative}
+.lineup .row::before,.lineup .row::after{content:"";position:absolute;left:150px;width:30px;height:30px;border-radius:50%;background:var(--ink)}
+.lineup .row::before{top:-15px}.lineup .row::after{bottom:-15px}
+.lineup .row .no{width:110px;border-right:3px dashed rgba(244,242,236,.25);margin-right:6px}
+
+/* 마지막 장: 체크리스트 + 저장·팔로우 */
+.checks{list-style:none;display:flex;flex-direction:column;gap:30px}
+.checks li{display:flex;gap:28px}
+.checks .no{font-size:40px;font-weight:900;color:var(--ink);background:var(--ac);width:64px;height:64px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center}
+.checks h3{font-size:46px;font-weight:800;line-height:1.3}
+.checks p{font-size:36px;font-weight:500;line-height:1.48;color:var(--mute);margin-top:6px;text-wrap:balance}
+.cta{margin-top:auto;border-top:3px solid currentColor;padding-top:30px;display:flex;justify-content:space-between;align-items:flex-end;gap:30px}
+.cta b{display:block;font-size:54px;font-weight:900;letter-spacing:-.05em;line-height:1.2}
+.cta b em{font-style:normal;color:var(--ac)}
+.cta span{display:block;font-size:30px;font-weight:600;color:var(--mute);margin-top:10px}
+.cta .follow{font-size:30px;font-weight:800;background:var(--ac);color:var(--ink);border-radius:99px;padding:18px 30px;white-space:nowrap}
+.points footer{margin-top:22px}
+.edition.cover .hero{margin:auto 0}
+.edition.cover .index{margin-top:0}
+.cta b{font-size:46px}
+.onphoto .logo i{color:var(--lime)}

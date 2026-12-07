@@ -3,93 +3,105 @@
 {{ css|safe }}
 /* 릴스 1080x1920. 위 200px, 아래 420px, 오른쪽 150px은 인스타 화면 요소에 가려지므로 비워둠 */
 html,body{width:1080px;height:1920px;overflow:hidden}
-.reel{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--bg);color:var(--on)}
-.reel .scales{position:absolute;left:0;top:-120px;width:1080px;height:2200px;color:#fff;opacity:.1}
-.reel .scene{position:absolute;left:0;bottom:0;width:1080px;height:430px}
-.st{position:absolute;left:72px;right:150px;top:250px;bottom:440px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
-.st>*{flex:none}.st .r-card{align-self:stretch}
-.bar{position:absolute;left:72px;right:72px;top:150px;height:10px;border-radius:9px;background:rgba(255,255,255,.28)}
-.bar i{display:block;height:100%;border-radius:9px;background:var(--ac);width:0}
-.chip{display:inline-block;font-size:40px;font-weight:800;line-height:1;padding:20px 32px;border-radius:99px;background:var(--ac);color:#14161D}
-.r-emo{font-size:200px;line-height:1.1;margin-top:40px;letter-spacing:0}
-.r-h1{font-size:132px;font-weight:850;line-height:1.18;letter-spacing:-.05em;margin-top:26px}
-.r-h1 span{display:block;white-space:nowrap}
-.r-h1 mark{background:linear-gradient(var(--ac),var(--ac)) no-repeat 0 0/var(--w,0%) 100%;color:inherit;padding:0 12px;border-radius:14px}
-.r-sub{font-size:76px;font-weight:800;line-height:1.32;letter-spacing:-.04em;text-wrap:balance}
-.r-sub small{display:block;font-size:46px;font-weight:600;margin-top:40px;opacity:.95}
-.r-title{font-size:78px;font-weight:850;line-height:1.2;letter-spacing:-.045em;margin-bottom:44px}
-.r-card{display:flex;gap:30px;align-items:center;background:#fff;color:#14161D;border:6px solid #14161D;border-radius:34px;padding:32px 36px;margin-bottom:28px;box-shadow:10px 10px 0 var(--m3)}
-.r-card i{font-style:normal;font-size:76px;line-height:1;flex:0 0 88px;text-align:center;letter-spacing:0}
-.r-card dt{font-size:36px;font-weight:700;color:#5C6270;line-height:1.3}
-.r-card dd{font-size:52px;font-weight:800;line-height:1.28;text-wrap:balance}
-.r-cta{margin-top:50px;font-size:56px;font-weight:850;line-height:1.35}
-.r-cta div{display:inline-block;background:#14161D;color:#fff;border-radius:99px;padding:22px 40px;margin:0 0 24px}
-.r-src{position:absolute;left:72px;top:184px;font-size:30px;font-weight:700;opacity:.9}
+.reel{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--paper);color:var(--ink)}
+.reel.lineup{background:var(--ink);color:#F4F2EC}
+.reel .photo{height:1920px}
+.reel .top{position:absolute;left:72px;right:72px;top:150px;z-index:3}
+.reel .mast{border-bottom-width:4px}
+.bar{height:8px;margin-top:14px;background:var(--line);border-radius:9px}
+.bar i{display:block;height:100%;width:0;background:var(--ac);border-radius:9px}
+.st{position:absolute;left:72px;right:150px;top:300px;bottom:440px;display:flex;flex-direction:column;justify-content:center;align-items:stretch;z-index:2}
+.st>*{flex:none}
+.r-h1{font-size:150px;font-weight:900;line-height:1.08;letter-spacing:-.07em;margin-top:28px}
+.r-h1 span{display:block;text-wrap:balance}
+.r-sub{font-size:80px;font-weight:850;line-height:1.28;letter-spacing:-.05em;text-wrap:balance}
+.r-sub small{display:block;font-size:44px;font-weight:700;margin-top:44px;color:var(--mute);letter-spacing:-.03em}
+.r-sub small b{color:var(--ac)}
+.reel .kicker{margin-top:0;font-size:40px}
+.reel .bignum b{font-size:340px}
+.reel h2{font-size:88px;margin:0 0 30px}
+.reel .row dd{font-size:52px}
+.reel .row dt{font-size:34px}
+.reel .checks h3{font-size:54px}
+.reel .checks p{font-size:38px}
+.endbg{position:absolute;inset:0;background:var(--ink);z-index:1}
+.end{color:#F4F2EC;--mute:#A5A9B2;--line:rgba(244,242,236,.2)}
+.end .cta{margin-top:56px}
+.end .cta b{font-size:60px}
+.reel .onphoto .r-h1 mark,.onphoto mark{color:var(--lime)}
+.r-src{position:absolute;left:72px;bottom:450px;font-size:28px;font-weight:700;color:var(--mute);z-index:3}
+.st.low{padding-bottom:70px}
+.st.low{justify-content:flex-end}
 </style></head><body>
-{% import "card.html" as c with context %}
-{% set A = namespace(t=0) %}
-<div class="reel {{ topic }}">
-  {{ c.scales('rs') }}
-  <div class="bar"><i id="bar"></i></div>
+{% import "parts.html" as k with context %}
+{% set onphoto = layout == 'guide' and cover_photo %}
+<div class="reel {{ layout }} {{ topic }}{{ ' hasphoto' if onphoto }}">
+  {% if onphoto %}<img class="photo" id="kb" src="{{ cover_photo }}" data-a="0,2.6,fade"><div class="shade" data-a="0,2.6,fade"></div>{% endif %}
 
-  {# 0~3초: 후킹 #}
-  <div class="st" data-a="0,2.6,up">
-    <span class="chip" data-a="0,0,pop">용인 1분정보 · {{ names[topic] }}</span>
-    <div class="r-emo" data-a="0,0,pop">{{ post.cover_emoji }}</div>
-    <div class="r-h1">{% for l in post.headline %}<span data-a="{{ 0.05 + loop.index0 * 0.15 }},0,up">{{ c.hl(l) }}</span>{% endfor %}</div>
+  {# 0~2.6초: 후킹. 첫 프레임부터 제목이 보이게 #}
+  <div class="st{{ ' low' if onphoto }}{{ ' onphoto' if onphoto }}" data-a="0,2.6,up">
+    <div data-a="0,0,pop">{{ k.kicker(names[topic]) }}</div>
+    {% if not onphoto %}<div data-a="0,0,pop">{{ k.bignum() }}</div>{% endif %}
+    <div class="r-h1">{% for l in post.headline %}<span data-a="0,0,up">{{ k.hl(l) }}</span>{% endfor %}</div>
   </div>
-  {{ c.scene() }}
 
-  {# 3~7초: 상황 #}
+  {# 2.6~6초: 상황 #}
   <div class="st" data-a="2.6,6,up">
-    <div class="r-sub" data-a="2.7,0,up">{{ post.sub }}<small data-a="3.8,0,up">{{ post.fact_heading }} 👇</small></div>
+    <div class="r-sub" data-a="2.7,0,up">{{ post.sub }}<small data-a="3.8,0,up"><b>▶</b> {{ post.fact_heading }}</small></div>
   </div>
 
-  {# 7초~: 핵심 정보 한 장씩 #}
+  {# 6초~: 핵심 정보 한 줄씩 #}
   {% set t3 = 6 %}{% set t4 = 6 + 1.9 * post.facts|length %}
   <div class="st" data-a="{{ t3 }},{{ t4 }},up">
-    <div class="r-title">{{ post.fact_heading }}</div>
-    {% for f in post.facts %}<div class="r-card" data-a="{{ t3 + 0.15 + 1.9 * loop.index0 }},0,left"><i>{{ f.emoji }}</i><div><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div></div>{% endfor %}
+    <h2>{{ post.fact_heading }}</h2>
+    <dl class="rows">{% for f in post.facts %}<div data-a="{{ t3 + 0.15 + 1.9 * loop.index0 }},0,left">{{ k.row(f, loop.index) }}</div>{% endfor %}</dl>
   </div>
 
-  {# 마지막 3.6초: 주의점 + 행동 유도 #}
-  <div class="st" data-a="{{ t4 }},99,up">
-    <div class="r-title">{{ post.point_heading }}</div>
-    {% for p in post.points[:2] %}<div class="r-card" data-a="{{ t4 + 0.2 + 0.5 * loop.index0 }},0,left"><i>{{ p.emoji }}</i><div><dd>{{ p.title }}</dd></div></div>{% endfor %}
-    <div class="r-cta" style="align-self:flex-start" data-a="{{ t4 + 1.0 }},0,pop"><div>🔖 저장해두고</div><br><div>👥 같이 갈 사람 태그!</div></div>
+  {# 마지막 3.6초: 어두운 장으로 전환, 체크 + 저장·팔로우 #}
+  <div class="endbg" data-a="{{ t4 }},99,fade"></div>
+  <div class="st end" data-a="{{ t4 }},99,up">
+    {{ k.kicker('CHECK') }}
+    <h2 style="margin-top:24px">{{ post.point_heading }}</h2>
+    <ol class="checks">{% for p in post.points[:2] %}<div data-a="{{ t4 + 0.2 + 0.5 * loop.index0 }},0,left">{{ k.check(p, loop.index) }}</div>{% endfor %}</ol>
+    <div class="cta" data-a="{{ t4 + 1.0 }},0,pop"><div><b><em>저장</em>하고 {{ '같이 갈 사람 태그' if topic in ('play', 'food') else '필요할 때 꺼내 보기' }}</b><span>용인 소식, 매일 3개씩 골라 올려요</span></div></div>
   </div>
-  <div class="r-src">출처: {{ source }} · {{ handle }}</div>
+
+  <div class="top{{ ' onphoto' if onphoto }}" id="top">{{ k.mast('No.%03d · %s'|format(issue, day)) }}<div class="bar"><i id="bar"></i></div></div>
+  <div class="r-src">출처 {{ source }}{{ ' · 사진 한국관광공사(공공누리)' if photos }} · {{ handle }}</div>
 </div>
 <script>
-const DUR = {{ t4 + 3.6 }};
+const DUR = {{ t4 + 3.6 }}, T4 = {{ t4 }};
 const els = [...document.querySelectorAll('[data-a]')].map(e => { const [a, b, k] = e.dataset.a.split(','); return {e, a: +a, b: +b, k}; });
 const cl = x => Math.max(0, Math.min(1, x)), out = p => 1 - Math.pow(1 - p, 3);
 const back = p => { const s = 1.7; p -= 1; return p * p * ((s + 1) * p + s) + 1; };
 function setT(t) {
   for (const {e, a, b, k} of els) {
-    const p = cl((t - a) / 0.45), q = b > 0 ? cl((t - b) / 0.3) : 0;
-    e.style.opacity = (k === 'fade' ? 1 : out(p)) * (1 - q) * (t >= a || a === 0 ? 1 : 0);
-    if (k === 'pop') e.style.transform = `scale(${0.55 + 0.45 * back(p)})`;
+    const p = a === 0 ? 1 : cl((t - a) / 0.45), q = b > 0 ? cl((t - b) / 0.3) : 0;   // 첫 프레임부터 후킹 문구가 완전히 보이게
+    e.style.opacity = (k === 'fade' ? (a === 0 ? 1 : out(p)) : out(p)) * (1 - q) * (t >= a || a === 0 ? 1 : 0);
+    if (k === 'pop') { e.style.transform = `scale(${0.55 + 0.45 * back(p)})`; e.style.transformOrigin = 'left center'; }
     if (k === 'up') e.style.transform = `translateY(${(1 - out(p)) * 70 - q * 40}px)`;
     if (k === 'left') e.style.transform = `translateX(${(1 - out(p)) * -120}px)`;
-    if (k === 'pop') e.style.transformOrigin = 'left center';
   }
-  document.querySelectorAll('mark').forEach(m => m.style.setProperty('--w', `${out(cl((t - 0.4) / 0.4)) * 100}%`));
-  document.querySelector('.reel .scales').style.transform = `translateY(${-(t * 6) % 120}px)`;
+  const kb = document.getElementById('kb');   // 공공누리 1유형 사진만 천천히 확대
+  if (kb) kb.style.transform = `scale(${1 + 0.06 * cl(t / 2.6)})`;
+  const dark = t >= T4 || document.querySelector('.reel').classList.contains('lineup') || (kb && t < 2.6);
+  document.getElementById('top').classList.toggle('onphoto', !!dark);
+  document.getElementById('top').style.color = dark ? '#F4F2EC' : '';
+  document.querySelector('.r-src').style.color = dark ? 'rgba(244,242,236,.8)' : '';
   document.getElementById('bar').style.width = `${cl(t / DUR) * 100}%`;
 }
-// 글자 맞춤: 제목은 한 줄 유지, 카드 묶음은 안전영역(아래 420px) 안에 들어오게 축소
+// 글자 맞춤: 제목은 한 줄 유지, 각 장면은 안전영역 안에 들어오게 축소
 function fit() {
-  document.querySelectorAll('.r-h1').forEach(h => {
-    let s = 132; const w = h.parentElement.clientWidth;
-    while (s > 70 && [...h.children].some(x => x.scrollWidth > w)) { s -= 2; h.style.fontSize = s + 'px'; }
+  document.querySelectorAll('.r-h1').forEach(h => {   // 줄당 최대 2줄로 감기도록, 넘치면 줄임
+    let s = 150; const lh = () => parseFloat(getComputedStyle(h).fontSize) * 1.08;
+    while (s > 80 && [...h.children].some(x => x.offsetHeight > lh() * 2.2)) { s -= 4; h.style.fontSize = s + 'px'; }
   });
   document.querySelectorAll('.st').forEach(st => {
-    const els = [...st.querySelectorAll('.r-sub,.r-sub small,.r-title,.r-card dt,.r-card dd,.r-card i,.r-cta')];
-    const base = els.map(e => parseFloat(getComputedStyle(e).fontSize));
+    const els = [...st.querySelectorAll('.r-h1,.r-sub,.r-sub small,h2,.row dt,.row dd,.row .no,.checks h3,.checks p,.cta b,.bignum b,.kicker,.thumb')];
+    const base = els.map(e => e.matches('.thumb') ? e.offsetWidth : parseFloat(getComputedStyle(e).fontSize));
     let k = 1;
     const over = () => st.scrollHeight > st.clientHeight + 2 || st.scrollWidth > st.clientWidth + 2;
-    while (over() && k > .7) { k -= .03; els.forEach((e, i) => e.style.fontSize = base[i] * k + 'px'); }
+    while (over() && k > .62) { k -= .03; els.forEach((e, i) => e.matches('.thumb') ? (e.style.width = e.style.height = base[i] * k + 'px') : (e.style.fontSize = base[i] * k + 'px')); }
   });
 }
 document.fonts.ready.then(fit); fit();

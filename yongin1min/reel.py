@@ -3,22 +3,16 @@ import subprocess
 from pathlib import Path
 
 import imageio_ffmpeg
-from jinja2 import Environment, FileSystemLoader
 from playwright.sync_api import sync_playwright
 
-from .config import HANDLE, ROOT
 from .music import compose, pick_file
+from .render import context, env
 
 FPS = 30
-NAMES = {'home': '집·청약', 'play': '놀거리', 'food': '먹거리', 'money': '혜택', 'move': '교통·개발', 'notice': '생활소식'}
 
 
 def make_reel(post, notice, out: Path):
-    env = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=True)
-    html = env.get_template("reel.html").render(
-        post=post, topic=post.topic, names=NAMES, source=notice.source, handle=HANDLE,
-        css=(ROOT / "templates/themes.css").read_text("utf8"),
-        font=(ROOT / "assets/fonts/PretendardVariable.woff2").as_uri())
+    html = env().get_template("reel.html").render(**context(post, notice, out))
     page_file = out / "reel.html"
     page_file.write_text(html, "utf8")
     mp4, cover = out / "reel.mp4", out / "reel_cover.jpg"
@@ -27,6 +21,7 @@ def make_reel(post, notice, out: Path):
         page = b.new_page(viewport={"width": 1080, "height": 1920})
         page.goto(page_file.resolve().as_uri())
         page.evaluate("document.fonts.ready")
+        page.wait_for_load_state("load")
         page.evaluate("fit()")
         dur = page.evaluate("DUR")
         # 넘침 검사: 자막이 화면 밖(안전영역 밖)으로 나가면 실패

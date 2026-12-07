@@ -1,7 +1,7 @@
 """업로드 전 검수: 톤 규칙 + 원문에 없는 숫자(잘못된 정보) 차단"""
 import re
 
-BANNED = ["알아보겠습니다", "하시기 바랍니다", "지금 바로 확인", "필독", "!!", "놓치지 마세요", "축사", "이상일", "시장은 ", "밝혔", "도모", "제공할 계획", "많은 관심", "매진 임박", "역대급"]
+BANNED = ["알아보겠습니다", "하시기 바랍니다", "지금 바로 확인", "필독", "!!", "놓치지 마세요", "축사", "이상일", "시장은 ", "밝혔", "도모", "제공할 계획", "많은 관심", "매진 임박", "역대급", "핵심만 쏙", "꿀팁", "옆으로 넘겨", "총정리"]
 EMOJI = re.compile("[\U0001F300-\U0001FAFF☀-➿]")
 FORMAL_END = re.compile(r"(?:함|됨|바람|의 건)\.?\s*$", re.M)
 
@@ -21,7 +21,7 @@ def all_text(p):
         elif isinstance(v, list):
             for x in v:
                 walk(x)
-    walk(p.model_dump(exclude={"skip_reason", "usefulness", "evidence"}))
+    walk(p.model_dump(exclude={"skip_reason", "usefulness", "evidence", "hook_options", "hook_pick", "hook_reason"}))
     return "\n".join(out)
 
 
@@ -80,6 +80,8 @@ def check(p, source_text, source_label):
     err += grounding(p, source_text)
     if len(p.headline) != 2 or any(len(h) > 15 for h in p.headline):
         err.append("헤드라인은 2줄, 줄당 15자 이내")
+    if p.hook_options and (len(p.hook_options) != 3 or not 0 <= p.hook_pick < len(p.hook_options) or p.hook_options[p.hook_pick].lines != p.headline):
+        err.append("hook_options는 3개, headline은 hook_pick 번 후보와 똑같아야 함")
     if not p.highlight or not any(p.highlight in h for h in p.headline):
         err.append("highlight가 헤드라인 안에 없음")
     if not 2 <= len(p.facts) <= 4 or not 1 <= len(p.points) <= 3:

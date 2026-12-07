@@ -12,7 +12,7 @@ from yongin1min.config import LOGS, OUTPUT
 from yongin1min.history import History
 from yongin1min.models import Post
 from yongin1min.reel import make_reel
-from yongin1min.render import render, to_jpeg
+from yongin1min.render import layout_of, render, to_jpeg
 
 FORMAT = os.getenv("POST_FORMAT", "reels")   # reels | carousel
 from yongin1min.select import rank, theme_for
@@ -54,13 +54,16 @@ def prepare(n, src, content, avoid=()):
         if err:
             raise RuntimeError("; ".join(err))
     else:
-        post = copywriter.write(n, avoid=avoid)
+        post = copywriter.write(n, avoid=avoid, layout=layout_of(n))
     out = OUTPUT / f"{datetime.now():%Y%m%d_%H%M%S}_{n.uid.replace(':', '-')[:40]}"
     pngs = render(post, n, out)
     if FORMAT == "reels":
         make_reel(post, n, out)
     cap = quality.caption(post)
     (out / "caption.txt").write_text(cap, "utf8")
+    if not content:   # 훅 후보 3개·선택 이유·심사 점수 (A/B 회고용)
+        (out / "creative.json").write_text(json.dumps({"layout": layout_of(n), "rounds": copywriter.last_log},
+                                                      ensure_ascii=False, indent=1), "utf8")
     (out / "post.json").write_text(post.model_dump_json(indent=1), "utf8")
     (out / "source.json").write_text(json.dumps(
         {"title": n.title, "url": n.url, "theme": n.theme, "body": n.body}, ensure_ascii=False, indent=1), "utf8")
@@ -72,6 +75,18 @@ def post_of(out):
     try:
         return json.loads((out / "post.json").read_text("utf8"))
     except (OSError, ValueError):
+        return {}
+
+
+def creative_of(out, p):
+    """히스토리에 남길 테마·훅 정보 (벤치마크 스크립트가 반응과 묶어 분석)"""
+    try:
+        c = json.loads((out / "creative.json").read_text("utf8"))
+        last = c["rounds"][-1] if c["rounds"] else {}
+        score = max([r["critic"]["total"] for r in c["rounds"] if r.get("critic")] or [0]) or None
+        return {"layout": c["layout"], "hook_angle": (p.get("hook_options") or [{}])[p.get("hook_pick", 0)].get("angle"),
+                "critic": score, "rounds": len(c["rounds"])} if last is not None else {}
+    except (OSError, ValueError, KeyError, IndexError):
         return {}
 
 
@@ -144,7 +159,9 @@ def run(a):
         res = (uploader.upload_reel(conn, out / "reel.mp4", out / "reel_cover.jpg", cap) if FORMAT == "reels"
                else uploader.upload(conn, to_jpeg(pngs), cap))
         p = post_of(out)
-        hist.add(n, "posted", phrases=[p.get(k, "") for k in ("lead", "fact_heading", "point_heading")] + p.get("headline", []), **res)
+        cr = creative_of(out, p)
+        hist.add(n, "posted", phrases=[p.get(k, "") for k in ("lead", "fact_heading", "point_heading")] + p.get("headline", []),
+                 **cr, **res)
         log.info("업로드 완료 %s %s", res["media_id"], res["post_url"])
         cross_post(hist, n, out)
     return 0 if done or not failed else 1

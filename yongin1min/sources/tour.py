@@ -49,6 +49,10 @@ class Tour(Source):
                 ("주차", pick("parkingfood", "parking", "parkingculture", "parkingleports")),
                 ("이용요금", pick("usefee", "usefeeleports")),
                 ("문의", pick("infocenterfood", "infocenter", "infocenterculture", "infocenterleports")), ("설명", over[:450])]
+        self._img = None
+        img, lic = c[0].get("firstimage") or "", c[0].get("cpyrhtDivCd") or ""
+        if img and lic in ("Type1", "Type3"):   # 공공누리 1유형(변경 가능)·3유형(변경 금지)만 사용
+            self._img = {"name": it["title"], "url": img.replace("http://", "https://"), "license": lic}
         return "\n".join(f"{k}: {v}" for k, v in rows if v)
 
     def list(self):
@@ -79,16 +83,17 @@ class Tour(Source):
             for it in pool[:9]:
                 body = self._place(it)
                 if body:
-                    got.append((it, body))
+                    got.append((it, body, self._img))
                 if len(got) == 4:
                     break
             if len(got) < 3:
                 continue
-            ids = ",".join(it["contentid"] for it, _ in got)
-            names = ", ".join(it["title"] for it, _ in got)
+            ids = ",".join(it["contentid"] for it, _, _ in got)
+            names = ", ".join(it["title"] for it, _, _ in got)
             out.append(Notice(
                 f"tour:{kind[:2]}:{ids}", f"{area} {kind} {len(got)}곳 - {names}", self.URL, date.today(), self.label,
-                self.name, body=f"{area} {kind} {len(got)}곳\n안내: {NOTE}\n\n" + "\n\n".join(b for _, b in got), theme="benefit"))
+                self.name, body=f"{area} {kind} {len(got)}곳\n안내: {NOTE}\n\n" + "\n\n".join(b for _, b, _ in got), theme="benefit",
+                images=[im for _, _, im in got if im]))
         return out
 
     def detail(self, n):
