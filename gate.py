@@ -39,8 +39,10 @@ if __name__ == "__main__":
             left = (datetime.fromisoformat(json.loads(tok.read_text("utf8"))["expires"]) - now).days
             if left < 7:
                 sys.exit(f"Threads 토큰 만료 {left}일 전: 자동 갱신 실패. Claude에게 Threads 토큰 확인 요청")
-        if now.hour >= 22 and posted < len(SLOTS):
-            sys.exit(f"오늘 {posted}건만 게시됨: 확인 필요")
+        # 시간대가 지난 지 90분이 넘었는데 그 몫이 안 올라갔으면 바로 실패 알림 (GitHub 메일)
+        late = sum(now.hour * 60 + now.minute >= h * 60 + m + 90 for h, m in SLOTS)
+        if posted < late:
+            sys.exit(f"오늘 {posted}건만 게시됨 (지금까지 {late}건 예정): 확인 필요")
     elif os.getenv("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a") as f:
             f.write(f"due={'true' if due(rows, now) else 'false'}\n")

@@ -1,6 +1,6 @@
 """주민 관점의 유용도 점수와 테마 자동 매칭"""
 import re
-from datetime import date
+from datetime import date, datetime, timedelta
 
 from .history import similar
 
@@ -10,7 +10,7 @@ DROP = re.compile(r"공시송달|입찰|용역|식단표|당첨자|표창|감사
 ESTATE = re.compile(r"청약|분양|특별공급|행복주택|입주자|임대주택|GTX|플랫폼시티|반도체|클러스터|지구단위|도시개발|재건축|재개발|역세권")
 BENEFIT = re.compile(r"지원|무료|모집|신청|접종|축제|공연|행사|교육|강좌|체험|일자리|바우처|할인|혜택|상담|보건|문화|캠페인")
 WEIGHTS = [(r"무료|지원금|할인|환급|바우처|감면", 5), (r"지원|접종", 3), (r"신청|모집|접수", 2),
-           (r"버스|노선|도로 개통|교통|주차", 4), (r"분양|청약|GTX|플랫폼시티", 4), (r"축제|공연|행사|체험|문화", 2),
+           (r"버스|노선|도로 개통|교통|주차|철도|지하철|경전철|GTX|복선", 4), (r"분양|청약|GTX|플랫폼시티", 4), (r"축제|공연|행사|체험|문화", 2),
            (r"변경|인상|중단|통제|폐쇄|단수|수수료|요금|세금|납부|마감", 4), (r"안내", 1), (r"어린이|청소년|학부모|아동|소상공인", 2)]
 SENIOR = re.compile(r"노인|어르신|65세|60세|기초연금|경로당|요양|치매|장기요양")
 YOUNG = [(r"청약|분양|행복주택|입주자|임대주택|GTX|플랫폼시티", 14), (r"청년|신혼|육아|출산|돌봄|어린이집|유치원|아이|가족", 5),
@@ -30,7 +30,9 @@ def theme_for(n) -> str:
 
 def rank(notices, history, theme=None, max_age=12):
     picked = []
-    recent = [r["uid"] for r in history.rows if r["status"] == "posted"][-2:]
+    # 연속 감점은 최근 20시간 안에 올린 글만 기준 (못 올린 날 같은 감점이 계속 남아 후보가 바닥나는 것 방지)
+    since = (datetime.now() - timedelta(hours=20)).isoformat()
+    recent = [r["uid"] for r in history.rows if r["status"] == "posted" and r["at"] >= since][-2:]
     last = next((r.get("theme") for r in reversed(history.rows) if r["status"] == "uploading"), None)
     for n in notices:
         age = (date.today() - n.posted).days
@@ -43,16 +45,17 @@ def rank(notices, history, theme=None, max_age=12):
         n.score += sum(w for p, w in YOUNG if re.search(p, n.title))
         n.score -= 14 if SENIOR.search(n.title) else 0
         if n.adapter == "culture":   # 공연은 많으니 최근에 올렸으면 뒤로, 인기 장르는 앞으로
-            n.score += (4 if re.search(r"뮤지컬|연극|콘서트|발레|호두까기|만원|크리스마스", n.title) else -4)
-            n.score -= 12 if any(u.startswith("culture:") for u in recent) else 0
+            n.score += (4 if re.search(r"뮤지컬|연극|콘서트|발레|호두까기|만원|크리스마스|매직|마술|전시", n.title) else 0)
+            n.score -= 6 if recent[-1:] and recent[-1].startswith(("culture:", "roundup:")) else 0
         if n.uid.startswith("roundup:"):
             n.score += 12
         if n.adapter == "tour":
             n.score += 6
-            n.score -= 14 if any(u.startswith("tour:") for u in recent) else 0
+            n.score -= 8 if recent[-1:] and recent[-1].startswith("tour:") else 0
         if last and n.theme == last:   # 같은 분야가 연달아 나오지 않게
             n.score -= 5
-        if n.score >= MIN_SCORE:
+        # 맛집·나들이·공연은 늘 쓸 만한 글감이라 점수는 순서에만 반영하고 후보에서 빼지 않음
+        if n.score >= MIN_SCORE or n.adapter in ("tour", "culture") or n.uid.startswith("roundup:"):
             picked.append(n)
     picked.sort(key=lambda x: (-x.score, -x.posted.toordinal()))
     out = []

@@ -36,4 +36,5 @@ def choose(ranked, history):
     picked = [pool[i] for i in idx] or pool
     for k, n in enumerate(picked, 1):
         log.info("편집장 %d순위: %s", k, n.title)
-    return picked
+    # 고른 글이 모두 건너뛰어져도 그날 몫을 채우도록 나머지 후보를 점수순으로 뒤에 붙임
+    return picked + [n for n in pool if n not in picked]

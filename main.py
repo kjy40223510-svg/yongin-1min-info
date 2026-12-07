@@ -114,7 +114,7 @@ def run(a):
         ranked = editor.choose(ranked, hist)
     done = failed = skipped = 0
     for n in ranked:
-        if done >= a.limit or failed >= 3 or skipped >= 4:
+        if done >= a.limit or failed >= 3 or skipped >= 7:
             break
         try:
             avoid = [x for r in hist.rows[-12:] for x in r.get("phrases", []) if x]
