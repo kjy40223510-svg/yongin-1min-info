@@ -808,5 +808,35 @@
   "rounds": 4,
   "media_id": "18103832021550097",
   "post_url": "https://www.instagram.com/reel/DgppPxbSf3Y/"
+ },
+ {
+  "uid": "money:yearend-2026-changes",
+  "title": "[돈 정보] 2026년 귀속 연말정산 달라진 점",
+  "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148957544",
+  "status": "uploading",
+  "at": "2026-12-08T08:18:04",
+  "output": "20261208_081731_money-yearend-2026-changes",
+  "theme": "benefit",
+  "forced": false
+ },
+ {
+  "uid": "money:yearend-2026-changes",
+  "title": "[돈 정보] 2026년 귀속 연말정산 달라진 점",
+  "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148957544",
+  "status": "posted",
+  "at": "2026-12-08T08:19:35",
+  "phrases": [
+   "연초에 허둥대기 전에 미리 훑어두면 마음이 편해요 🧾",
+   "무엇이 달라져요",
+   "적용 시점 확인",
+   "용인 사는 분 주목",
+   "연말정산 달라져요"
+  ],
+  "layout": "edition",
+  "hook_angle": "지역호명",
+  "critic": 57,
+  "rounds": 4,
+  "media_id": "18105668816375689",
+  "post_url": "https://www.instagram.com/reel/Dgql8-oNSPa/"
  }
 ]
