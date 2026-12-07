@@ -654,5 +654,19 @@
   "url": "https://eminwon.yongin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=Y&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=150070",
   "status": "skipped",
   "at": "2026-12-07T13:22:48"
+ },
+ {
+  "uid": "gosi:150130",
+  "title": "2027년 공공심야약국 모집 공고[처인구]",
+  "url": "https://eminwon.yongin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=Y&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=150130",
+  "status": "skipped",
+  "at": "2026-12-07T15:22:23"
+ },
+ {
+  "uid": "gosi:150081",
+  "title": "주택건설사업계획 변경승인 고시[양지2지구 주택건설사업]",
+  "url": "https://eminwon.yongin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=Y&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=150081",
+  "status": "skipped",
+  "at": "2026-12-07T15:22:32"
  }
 ]
