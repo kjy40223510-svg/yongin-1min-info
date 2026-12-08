@@ -882,5 +882,42 @@
   "rounds": 4,
   "media_id": "17909238735603656",
   "post_url": "https://www.instagram.com/reel/DgrAW9UhgVo/"
+ },
+ {
+  "uid": "yongin:20261208160045457",
+  "title": "용인에코타운 시민체육센터 개관 및 이용안내",
+  "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261208160045457",
+  "status": "skipped",
+  "at": "2026-12-08T21:11:49"
+ },
+ {
+  "uid": "suji:NDI1ODgg",
+  "title": "풍덕천1동 2026년 정신건강 심리상담 바우처(구 전국민 마음투자 지원사업) 신청 재개 안내",
+  "url": "https://www.sujigu.go.kr/lmth/03com02.asp?no=NDI1ODgg",
+  "status": "uploading",
+  "at": "2026-12-08T21:14:33",
+  "output": "20261208_211400_suji-NDI1ODgg",
+  "theme": "benefit",
+  "forced": false
+ },
+ {
+  "uid": "suji:NDI1ODgg",
+  "title": "풍덕천1동 2026년 정신건강 심리상담 바우처(구 전국민 마음투자 지원사업) 신청 재개 안내",
+  "url": "https://www.sujigu.go.kr/lmth/03com02.asp?no=NDI1ODgg",
+  "status": "posted",
+  "at": "2026-12-08T21:15:21",
+  "phrases": [
+   "마음이 힘든 날이 이어진다면 참고해보세요 🌿",
+   "언제, 어디서, 어떻게",
+   "신청 전에 알아둘 것",
+   "심리상담 8회",
+   "바우처 신청 재개"
+  ],
+  "layout": "edition",
+  "hook_angle": "숫자",
+  "critic": 60,
+  "rounds": 4,
+  "media_id": "17889378627691854",
+  "post_url": "https://www.instagram.com/reel/Dgr-t-nhhAg/"
  }
 ]
