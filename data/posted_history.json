@@ -838,5 +838,49 @@
   "rounds": 4,
   "media_id": "18105668816375689",
   "post_url": "https://www.instagram.com/reel/Dgql8-oNSPa/"
+ },
+ {
+  "uid": "yongin:20261208074629781",
+  "title": "용인특례시, 2027년 ‘국비 1조 815억 원’ 확보",
+  "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261208074629781",
+  "status": "skipped",
+  "at": "2026-12-08T12:04:12"
+ },
+ {
+  "uid": "yongin:20261208074549329",
+  "title": "용인특례시, 포곡읍 둔전리 도로 개통…주민 교통 불편 해소",
+  "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261208074549329",
+  "status": "skipped",
+  "at": "2026-12-08T12:05:50"
+ },
+ {
+  "uid": "money:k-pass-refund",
+  "title": "[돈 정보] K-패스 교통비 환급",
+  "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148928697",
+  "status": "uploading",
+  "at": "2026-12-08T12:09:05",
+  "output": "20261208_120839_money-k-pass-refund",
+  "theme": "benefit",
+  "forced": false
+ },
+ {
+  "uid": "money:k-pass-refund",
+  "title": "[돈 정보] K-패스 교통비 환급",
+  "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148928697",
+  "status": "posted",
+  "at": "2026-12-08T12:10:23",
+  "phrases": [
+   "매달 나가는 교통비, 조금이라도 돌려받으면 좋잖아요.",
+   "구분별 환급률",
+   "등록까지 해야 환급",
+   "만 19~34세는",
+   "교통비 30% 환급"
+  ],
+  "layout": "edition",
+  "hook_angle": "숫자",
+  "critic": 60,
+  "rounds": 4,
+  "media_id": "17909238735603656",
+  "post_url": "https://www.instagram.com/reel/DgrAW9UhgVo/"
  }
 ]
