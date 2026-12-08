@@ -919,5 +919,35 @@
   "rounds": 4,
   "media_id": "17889378627691854",
   "post_url": "https://www.instagram.com/reel/Dgr-t-nhhAg/"
+ },
+ {
+  "uid": "money:youth-future-savings",
+  "title": "[돈 정보] 청년미래적금 정부 기여금",
+  "url": "https://www.kinfa.or.kr/financialProduct/youthFutureSavings.do",
+  "status": "uploading",
+  "at": "2026-12-09T08:17:54",
+  "output": "20261209_081732_money-youth-future-savings",
+  "theme": "benefit",
+  "forced": false
+ },
+ {
+  "uid": "money:youth-future-savings",
+  "title": "[돈 정보] 청년미래적금 정부 기여금",
+  "url": "https://www.kinfa.or.kr/financialProduct/youthFutureSavings.do",
+  "status": "posted",
+  "at": "2026-12-09T08:18:48",
+  "phrases": [
+   "매달 붓는 돈에 정부가 얼마를 보태주는지 한번 볼까요 🧐",
+   "누가, 얼마나",
+   "가입 전에 체크",
+   "정부 기여금 6%,",
+   "우대형은 12%"
+  ],
+  "layout": "edition",
+  "hook_angle": "숫자",
+  "critic": 59,
+  "rounds": 4,
+  "media_id": "18135402664905226",
+  "post_url": "https://www.instagram.com/reel/DgtKonqhu7H/"
  }
 ]
