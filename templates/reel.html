@@ -32,17 +32,26 @@ html,body{width:1080px;height:1920px;overflow:hidden}
 .r-src{position:absolute;left:72px;bottom:450px;font-size:28px;font-weight:700;color:var(--mute);z-index:3}
 .st.low{padding-bottom:70px}
 .st.low{justify-content:flex-end}
+.hookbg{position:absolute;inset:0;background:var(--ink);z-index:1}
+.st.hook{color:#F4F2EC;--mute:#A5A9B2}
+.home{--pop:#8FA2FF}.play{--pop:#FF6B93}.food{--pop:#FF8A3D}.money{--pop:#2EDC93}.move{--pop:#B39BFF}.notice{--pop:#FFB547}
+.lineup,.hasphoto{--pop:var(--lime)}
+.st.hook .kicker i{background:var(--pop)}
+.r-hook{margin-top:34px}
+.r-hook span{display:block}
+.r-hook .setup{font-size:96px;font-weight:850;line-height:1.14;letter-spacing:-.06em;text-wrap:balance}
+.r-hook .punch{font-size:330px;font-weight:900;line-height:1.02;letter-spacing:-.075em;color:var(--pop);white-space:nowrap;margin:10px 0 18px}
 </style></head><body>
 {% import "parts.html" as k with context %}
 {% set onphoto = layout == 'guide' and cover_photo %}
 <div class="reel {{ layout }} {{ topic }}{{ ' hasphoto' if onphoto }}">
   {% if onphoto %}<img class="photo" id="kb" src="{{ cover_photo }}" data-a="0,2.6,fade"><div class="shade" data-a="0,2.6,fade"></div>{% endif %}
 
-  {# 0~2.6초: 후킹. 첫 프레임부터 제목이 보이게 #}
-  <div class="st{{ ' low' if onphoto }}{{ ' onphoto' if onphoto }}" data-a="0,2.6,up">
+  {# 0~2.6초: 썸네일형 후킹. 어두운 바탕 + 핵심어 하나를 화면 폭만큼 (초점 1개, 0~4단어, 고대비). 피드 썸네일도 이 화면 #}
+  {% if not onphoto %}<div class="hookbg" data-a="0,2.6,fade"></div>{% endif %}
+  <div class="st hook{{ ' low' if onphoto }}" data-a="0,2.6,up">
     <div data-a="0,0,pop">{{ k.kicker(label) }}</div>
-    {% if not onphoto %}<div data-a="0,0,pop">{{ k.bignum() }}</div>{% endif %}
-    <div class="r-h1">{% for l in post.headline %}<span data-a="0,0,up">{{ k.hl(l) }}</span>{% endfor %}</div>
+    <div class="r-hook">{% set hi = post.highlight %}{% for l in post.headline %}{% if hi and hi in l %}{% set pp = l.split(hi, 1) %}{% if pp[0].strip() %}<span class="setup">{{ pp[0].strip() }}</span>{% endif %}<span class="punch">{{ hi }}</span>{% if pp[1].strip() %}<span class="setup">{{ pp[1].strip() }}</span>{% endif %}{% else %}<span class="setup">{{ l }}</span>{% endif %}{% endfor %}</div>
   </div>
 
   {# 2.6~6초: 상황 #}
@@ -84,7 +93,7 @@ function setT(t) {
   }
   const kb = document.getElementById('kb');   // 공공누리 1유형 사진만 천천히 확대
   if (kb) kb.style.transform = `scale(${1 + 0.06 * cl(t / 2.6)})`;
-  const dark = t >= T4 || document.querySelector('.reel').classList.contains('lineup') || (kb && t < 2.6);
+  const dark = t >= T4 || t < 2.6 || document.querySelector('.reel').classList.contains('lineup');
   document.getElementById('top').classList.toggle('onphoto', !!dark);
   document.getElementById('top').style.color = dark ? '#F4F2EC' : '';
   document.querySelector('.r-src').style.color = dark ? 'rgba(244,242,236,.8)' : '';
@@ -92,12 +101,16 @@ function setT(t) {
 }
 // 글자 맞춤: 제목은 한 줄 유지, 각 장면은 안전영역 안에 들어오게 축소
 function fit() {
+  document.querySelectorAll('.r-hook .punch').forEach(h => {   // 핵심어는 한 줄로 화면 폭에 맞춤
+    let s = 330; const w = h.parentElement.clientWidth;
+    while (s > 110 && h.scrollWidth > w) { s -= 6; h.style.fontSize = s + 'px'; }
+  });
   document.querySelectorAll('.r-h1').forEach(h => {   // 줄당 최대 2줄로 감기도록, 넘치면 줄임
     let s = 150; const lh = () => parseFloat(getComputedStyle(h).fontSize) * 1.08;
     while (s > 80 && [...h.children].some(x => x.offsetHeight > lh() * 2.2)) { s -= 4; h.style.fontSize = s + 'px'; }
   });
   document.querySelectorAll('.st').forEach(st => {
-    const els = [...st.querySelectorAll('.r-h1,.r-sub,.r-sub small,h2,.row dt,.row dd,.row .no,.checks h3,.checks p,.cta b,.bignum b,.kicker,.thumb')];
+    const els = [...st.querySelectorAll('.r-hook .setup,.r-hook .punch,.r-h1,.r-sub,.r-sub small,h2,.row dt,.row dd,.row .no,.checks h3,.checks p,.cta b,.bignum b,.kicker,.thumb')];
     const base = els.map(e => e.matches('.thumb') ? e.offsetWidth : parseFloat(getComputedStyle(e).fontSize));
     let k = 1;
     const over = () => st.scrollHeight > st.clientHeight + 2 || st.scrollWidth > st.clientWidth + 2;

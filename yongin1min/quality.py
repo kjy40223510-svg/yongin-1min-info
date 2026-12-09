@@ -1,7 +1,11 @@
 """업로드 전 검수: 톤 규칙 + 원문에 없는 숫자(잘못된 정보) 차단"""
 import re
 
-BANNED = ["알아보겠습니다", "하시기 바랍니다", "지금 바로 확인", "필독", "!!", "놓치지 마세요", "축사", "이상일", "시장은 ", "밝혔", "도모", "제공할 계획", "많은 관심", "매진 임박", "역대급", "핵심만 쏙", "꿀팁", "옆으로 넘겨", "총정리"]
+BANNED = ["알아보겠습니다", "하시기 바랍니다", "지금 바로 확인", "필독", "!!", "놓치지 마세요", "축사", "이상일", "시장은 ", "밝혔", "도모", "제공할 계획", "많은 관심", "매진 임박", "역대급", "핵심만 쏙", "꿀팁", "옆으로 넘겨", "총정리",
+          # korean-humanizer S1 (AI 티): 번역체·이중피동·결산 피벗·hype 어휘·결말 공식
+          "되어지", "보여지", "에 있어서", "결론적으로", "시사하는", "주목할 만", "다채로운", "자리매김", "발돋움",
+          "향연", "획기적", "압도적", "아우르", "녹여낸", "담아낸", "할 때입니다", "지금이야말로", "의미를 가", "통해 "]
+CONNECTIVE_COMMA = re.compile(r"(?:고|며|지만|면서|아서|어서|는데),")
 EMOJI = re.compile("[\U0001F300-\U0001FAFF☀-➿]")
 FORMAL_END = re.compile(r"(?:함|됨|바람|의 건)\.?\s*$", re.M)
 
@@ -75,6 +79,10 @@ def check(p, source_text, source_label):
         err.append(f"캡션 이모지 {n_emo}개: 4~14개로")
     if chr(0x20E3) in t:
         err.append("숫자 이모지 금지")
+    if len(CONNECTIVE_COMMA.findall(t)) >= 2:
+        err.append("연결어미 뒤 쉼표(~고, ~며, ~지만,)를 빼세요 (AI 티)")
+    if p.highlight and len(re.sub(r"\s", "", p.highlight)) > 8:
+        err.append("highlight는 공백 빼고 8자 이내 (썸네일 핵심어)")
     if FORMAL_END.search(t):
         err.append("공문서체 종결 사용")
     err += grounding(p, source_text)

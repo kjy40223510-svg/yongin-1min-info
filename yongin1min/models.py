@@ -63,7 +63,7 @@ class Post(BaseModel):
     hook_pick: int = Field(default=0, description="hook_options 중 고른 번호(0부터). headline은 이 후보와 같아야 함")
     hook_reason: str = Field(default="", description="이 후보를 고른 이유 한 문장 (이 테마·주제에서 왜 스크롤이 멈추는지)")
     headline: List[str] = Field(description="정확히 2줄, 줄당 10자 안팎. 고른 hook_options 후보 그대로. 원문 사실만 사용")
-    highlight: str = Field(description="headline 한 줄 안에 그대로 들어있는 핵심 어구")
+    highlight: str = Field(description="릴스 썸네일에 화면 폭만큼 크게 들어갈 핵심어. 공백 빼고 8자 이내(0~4단어), 숫자·금액·개수·날짜 우선(예: 661세대, 30% 환급, 4개). headline 한 줄 안에 글자 그대로 들어 있어야 함")
     sub: str = Field(description="커버 보조 문장. 해요체 45자 이내")
     fact_heading: str = Field(description="2번 카드 제목. 12자 이내의 추임새 있는 말. 예: 그래서 언제 어디서?")
     facts: List[Pair] = Field(description="2~4개. 당장 필요한 것만: 언제/어디서/누가/얼마/어떻게")
