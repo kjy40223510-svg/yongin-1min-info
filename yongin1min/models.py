@@ -74,7 +74,7 @@ class Post(BaseModel):
     lead: str = Field(description="캡션 둘째 줄. 사실 정보 없이 추임새·공감 한두 문장, 숫자 금지. 이모지 1개")
     caption_body: List[str] = Field(description="2~5줄. '📍 어디서? 내용' 처럼 이모지로 시작")
     closing: str
-    hashtags: List[str] = Field(description="3~5개, # 포함. 지역+주제 검색어 위주")
+    hashtags: List[str] = Field(description="3~5개, # 포함. 지역+주제 검색어 위주. 첫 번째는 사람들이 인스타 검색창에 가장 많이 칠 '지역+주제' 키워드(예: #용인청약 #수지카페 #K패스환급)로, 릴스 썸네일에도 표시됨")
     evidence: List[Evidence] = Field(description="모든 항목의 원문 근거")
 
 

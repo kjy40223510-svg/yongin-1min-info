@@ -38,6 +38,7 @@ html,body{width:1080px;height:1920px;overflow:hidden}
 .lineup,.hasphoto{--pop:var(--lime)}
 .st.hook .kicker i{background:var(--pop)}
 .r-hook{margin-top:34px}
+.tagchip{align-self:flex-start;margin-top:36px;font-size:44px;font-weight:800;padding:16px 30px;border-radius:99px;border:3px solid var(--pop);color:var(--pop);letter-spacing:-.02em}
 .r-hook span{display:block}
 .r-hook .setup{font-size:96px;font-weight:850;line-height:1.14;letter-spacing:-.06em;text-wrap:balance}
 .r-hook .punch{font-size:330px;font-weight:900;line-height:1.02;letter-spacing:-.075em;color:var(--pop);white-space:nowrap;margin:10px 0 18px}
@@ -52,6 +53,7 @@ html,body{width:1080px;height:1920px;overflow:hidden}
   <div class="st hook{{ ' low' if onphoto }}" data-a="0,2.6,up">
     <div data-a="0,0,pop">{{ k.kicker(label) }}</div>
     <div class="r-hook">{% set hi = post.highlight %}{% for l in post.headline %}{% if hi and hi in l %}{% set pp = l.split(hi, 1) %}{% if pp[0].strip() %}<span class="setup">{{ pp[0].strip() }}</span>{% endif %}<span class="punch">{{ hi }}</span>{% if pp[1].strip() %}<span class="setup">{{ pp[1].strip() }}</span>{% endif %}{% else %}<span class="setup">{{ l }}</span>{% endif %}{% endfor %}</div>
+    {% if post.hashtags %}<div class="tagchip" data-a="0,0,pop">{{ post.hashtags[0] if post.hashtags[0].startswith('#') else '#' ~ post.hashtags[0] }}</div>{% endif %}
   </div>
 
   {# 2.6~6초: 상황 #}
