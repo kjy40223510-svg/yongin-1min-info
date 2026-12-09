@@ -53,8 +53,10 @@ def rank(notices, history, theme=None, max_age=12):
         if n.adapter == "tour":
             n.score += 6
             n.score -= 8 if recent[-1:] and recent[-1].startswith("tour:") else 0
-        if n.adapter == "money":   # 전국 돈 정보는 하루 1개까지: 20시간 안에 올렸으면 맨 뒤로
-            n.score += 8 - (30 if any(u.startswith("money:") for u in recent_all) else 0)
+        if n.adapter == "money":   # 전국 돈 정보는 하루 1개까지: 20시간 안에 올렸으면 후보에서 아예 뺌 (12/8 2건 게시 버그)
+            if any(u.startswith("money:") for u in recent_all):
+                continue
+            n.score += 8
         if last and n.theme == last:   # 같은 분야가 연달아 나오지 않게
             n.score -= 5
         # 맛집·나들이·공연은 늘 쓸 만한 글감이라 점수는 순서에만 반영하고 후보에서 빼지 않음
