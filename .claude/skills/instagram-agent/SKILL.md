@@ -69,3 +69,6 @@ Without the `instagram_business_manage_insights` permission, only likes and comm
 
 ## 9. Threads
 Threads cross-posts after each Instagram success (`threads.py`). A failure there never blocks Instagram. If you see "log in to www.threads.com and follow the instructions", the user must log in to threads.com once.
+
+## 10. Copy & thumbnail rules (2026-12-09)
+The reel hook is the feed thumbnail: dark background with one giant `highlight` (no spaces, 8 chars or fewer, number first). Copy follows the korean-humanizer rules: no 번역체, no comma after connective endings, no "A부터 B까지" ranges, no hype words. Hooks are specific, and the first line must pull the reader to the second. No clickbait. These rules are enforced in quality.py, copywriter.py and critic.py.
