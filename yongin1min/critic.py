@@ -27,7 +27,8 @@ fixes에는 점수를 올릴 구체적 수정 지시를 씁니다(어느 칸을 
 def review(ask, post, layout: str, recent=()) -> Critique:
     draft = post.model_dump(include={"hook_options", "hook_pick", "hook_reason", "headline", "highlight", "sub", "fact_heading",
                                      "facts", "point_heading", "points", "hook", "lead", "caption_body", "closing", "hashtags"})
-    prompt = (f"레이아웃: {layout} — {LAYOUT_GUIDE.get(layout, '')}\n주제: {post.topic}\n"
+    from .copywriter import bench_hooks   # 순환 import 방지
+    prompt = (f"비교 기준(이 수준보다 약하면 cover_stop 감점){bench_hooks(5)}\n\n레이아웃: {layout} — {LAYOUT_GUIDE.get(layout, '')}\n주제: {post.topic}\n"
               f"최근 글 표지(겹치면 감점): {' / '.join(recent) or '없음'}\n\n<draft>\n{json.dumps(draft, ensure_ascii=False, indent=1)}\n</draft>")
     return ask(SYSTEM, prompt, Critique)
 

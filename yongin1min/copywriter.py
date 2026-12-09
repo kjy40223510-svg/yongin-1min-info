@@ -6,6 +6,7 @@ import shutil
 import subprocess
 import tempfile
 from datetime import date
+from pathlib import Path
 
 from . import critic, quality
 from .config import MODEL, env
@@ -92,12 +93,30 @@ CRITIC_ROUNDS = 1   # 심사 미달 재작성 횟수. 클라우드 게시도 같
 last_log = []       # 직전 write()의 훅 후보·선택 이유·심사 점수 기록 (main이 output에 저장)
 
 
+BENCH = Path(__file__).resolve().parent.parent / "benchmark/instagram/refs.jsonl"
+
+
+def bench_hooks(k=8) -> str:
+    """조회수 높은 다른 계정 릴스의 첫 줄·패턴 (Chrome으로 읽어 모은 것). 구조만 참고하게 프롬프트에 붙임"""
+    try:
+        rows = [json.loads(x) for x in BENCH.read_text("utf8").splitlines() if x.strip()]
+    except (OSError, ValueError):
+        return ""
+    rows = sorted((r for r in rows if r.get("hook")), key=lambda r: -(r.get("views") or 0))[:k]
+    if not rows:
+        return ""
+    lines = [f"- [{r['pattern']}] {r['hook']}" + (f" (조회수 {r['views']:,})" if r.get("views") else "") for r in rows]
+    return ("\n\n조회수 높았던 지역·생활정보 릴스의 첫 줄 (문법·리듬만 참고. 문구·업체·사실을 가져오지 말고, 원문에 없는 순위·희소성·이벤트는 만들지 않음):\n"
+            + "\n".join(lines))
+
+
 def write(n, tries=4, avoid=(), layout="edition"):
     """초안 → 사실 검수(실패 시 재작성) → 크리에이티브 심사(88점 미만 재작성).
     사실 검수는 끝까지 엄격(fail closed), 심사는 미달이어도 가장 높은 초안을 사용해 게시가 끊기지 않게 함"""
     last_log.clear()
     feedback, best, crit_rounds = "", None, 0
     recent = ("\n\n최근 글에 쓴 표현(다시 쓰지 말 것): " + " / ".join(avoid)) if avoid else ""
+    recent += bench_hooks()
     for rnd in range(1, tries + 1):
         fb = f"\n\n이전 초안의 문제를 고쳐 주세요: {feedback}" if feedback else ""
         post = _ask(SYSTEM, f"오늘: {date.today()}\n레이아웃: {layout}\n테마: {n.theme}\n출처명: {n.source}\n제목: {n.title}\n게시일: {n.posted}\n"

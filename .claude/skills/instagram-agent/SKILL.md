@@ -72,3 +72,13 @@ Threads cross-posts after each Instagram success (`threads.py`). A failure there
 
 ## 10. Copy & thumbnail rules (2026-12-09)
 The reel hook is the feed thumbnail: dark background with one giant `highlight` (no spaces, 8 chars or fewer, number first). Copy follows the korean-humanizer rules: no 번역체, no comma after connective endings, no "A부터 B까지" ranges, no hype words. Hooks are specific, and the first line must pull the reader to the second. No clickbait. These rules are enforced in quality.py, copywriter.py and critic.py.
+
+## 11. Top-reel bench refresh (do this whenever a session touches this account and refs.jsonl is more than 7 days old)
+- Official Business Discovery and Hashtag APIs are NOT available: this app uses Instagram Login and gets error #10. Do not use scrapers (Bright Data, Apify, instagram-scraper skills). They violate Instagram ToS and risk suspension.
+- Use Chrome **read-only**, at human scale:
+  - Open `instagram.com/<account>/reels/` for local and info accounts such as yongin_holic, and Yongin hashtag pages.
+  - Read tile view counts with JS (`a[href*="/reel/"]` innerText).
+  - Open the top 4–5 reels and read the first caption line (`meta[property="og:title"]`).
+- Append each reel to `benchmark/instagram/refs.jsonl` with `{url, account, pattern, hook, note, views}`. Commit it.
+- `copywriter.bench_hooks()` feeds the top 8 hooks to the writer (structure only, never copy wording or facts), and the critic uses the top 5 as its bar.
+- Skip ads and event posts as models for facts. Learn only the grammar, such as region callout, loss aversion, number stacking, and conditional hooks with timing.
