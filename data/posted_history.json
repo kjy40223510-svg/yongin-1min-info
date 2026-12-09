@@ -1039,5 +1039,35 @@
   "rounds": 4,
   "media_id": "18130274519004843",
   "post_url": "https://www.instagram.com/reel/Dgu1q_PRZbY/"
+ },
+ {
+  "uid": "money:rent-limit-1400",
+  "title": "[돈 정보] 월세 세액공제 한도 1,400만 원",
+  "url": "https://hankyung.com/article/202612049551H",
+  "status": "uploading",
+  "at": "2026-12-10T08:21:02",
+  "output": "20261210_082038_money-rent-limit-1400",
+  "theme": "benefit",
+  "forced": false
+ },
+ {
+  "uid": "money:rent-limit-1400",
+  "title": "[돈 정보] 월세 세액공제 한도 1,400만 원",
+  "url": "https://hankyung.com/article/202612049551H",
+  "status": "posted",
+  "at": "2026-12-10T08:21:50",
+  "phrases": [
+   "월세 영수증 챙기던 분들, 이번 소식은 한 번 읽어봐요 🧾",
+   "한도와 공제율",
+   "받기 전에 확인",
+   "월세 공제 한도가",
+   "1,400만 원으로"
+  ],
+  "layout": "edition",
+  "hook_angle": "숫자",
+  "critic": 61,
+  "rounds": 4,
+  "media_id": "18106233590456957",
+  "post_url": "https://www.instagram.com/reel/DgvvyIeBenz/"
  }
 ]
