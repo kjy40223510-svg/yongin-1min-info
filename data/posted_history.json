@@ -979,5 +979,35 @@
   "rounds": 3,
   "media_id": "18101772845411364",
   "post_url": "https://www.instagram.com/reel/DgtmpiZzSNL/"
+ },
+ {
+  "uid": "yongin:20261209183132269",
+  "title": "전국철도노동조합 총파업에 따른 열차 감축 운행 안내",
+  "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261209183132269",
+  "status": "uploading",
+  "at": "2026-12-09T20:51:03",
+  "output": "20261209_205039_yongin-20261209183132269",
+  "theme": "magazine",
+  "forced": false
+ },
+ {
+  "uid": "yongin:20261209183132269",
+  "title": "전국철도노동조합 총파업에 따른 열차 감축 운행 안내",
+  "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261209183132269",
+  "status": "posted",
+  "at": "2026-12-09T20:52:36",
+  "phrases": [
+   "출근길이 헷갈리지 않게 필요한 것만 정리해 봤어요 👀",
+   "기간과 운행 비율",
+   "타기 전에 체크",
+   "수인분당선 타세요?",
+   "상갈~죽전 감축 운행"
+  ],
+  "layout": "edition",
+  "hook_angle": "질문",
+  "critic": 67,
+  "rounds": 4,
+  "media_id": "18123785732073108",
+  "post_url": "https://www.instagram.com/reel/Dgug68ihz3U/"
  }
 ]
