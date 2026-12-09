@@ -949,5 +949,35 @@
   "rounds": 4,
   "media_id": "18135402664905226",
   "post_url": "https://www.instagram.com/reel/DgtKonqhu7H/"
+ },
+ {
+  "uid": "culture:17023",
+  "title": "[공연·전시] 용인시민과 함께하는 2026 송년의 밤 <조아용 콘서트>",
+  "url": "https://www.yongin.go.kr/partInfo/cultureArt/BD_selectCultureArt.do?q_showIdx=17023&q_year=2026&q_month=12",
+  "status": "uploading",
+  "at": "2026-12-09T12:22:41",
+  "output": "20261209_122214_culture-17023",
+  "theme": "benefit",
+  "forced": false
+ },
+ {
+  "uid": "culture:17023",
+  "title": "[공연·전시] 용인시민과 함께하는 2026 송년의 밤 <조아용 콘서트>",
+  "url": "https://www.yongin.go.kr/partInfo/cultureArt/BD_selectCultureArt.do?q_showIdx=17023&q_year=2026&q_month=12",
+  "status": "posted",
+  "at": "2026-12-09T12:23:32",
+  "phrases": [
+   "한 해 마무리할 자리를 고민 중이었다면 눈여겨봐도 좋겠어요 🎶",
+   "티켓 정보",
+   "수령 규칙",
+   "용인시민 1인 2매",
+   "포은아트홀 조아용 콘서트"
+  ],
+  "layout": "lineup",
+  "hook_angle": "숫자",
+  "critic": 65,
+  "rounds": 3,
+  "media_id": "18101772845411364",
+  "post_url": "https://www.instagram.com/reel/DgtmpiZzSNL/"
  }
 ]
