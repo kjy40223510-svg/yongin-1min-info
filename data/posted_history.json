@@ -1009,5 +1009,35 @@
   "rounds": 4,
   "media_id": "18123785732073108",
   "post_url": "https://www.instagram.com/reel/Dgug68ihz3U/"
+ },
+ {
+  "uid": "culture:16758",
+  "title": "[공연·전시] 뮤지컬 <산타클로스와 브레멘음악대>",
+  "url": "https://www.yongin.go.kr/partInfo/cultureArt/BD_selectCultureArt.do?q_showIdx=16758&q_year=2026&q_month=12",
+  "status": "uploading",
+  "at": "2026-12-09T23:53:14",
+  "output": "20261209_235240_culture-16758",
+  "theme": "benefit",
+  "forced": true
+ },
+ {
+  "uid": "culture:16758",
+  "title": "[공연·전시] 뮤지컬 <산타클로스와 브레멘음악대>",
+  "url": "https://www.yongin.go.kr/partInfo/cultureArt/BD_selectCultureArt.do?q_showIdx=16758&q_year=2026&q_month=12",
+  "status": "posted",
+  "at": "2026-12-09T23:54:04",
+  "phrases": [
+   "달력에 빈 날 찾고 있었다면 후보에 올려둘 만해요 🎄",
+   "날짜와 장소부터",
+   "가기 전에 체크",
+   "큰어울마당에서",
+   "60분 뮤지컬"
+  ],
+  "layout": "lineup",
+  "hook_angle": "숫자",
+  "critic": 52,
+  "rounds": 4,
+  "media_id": "18130274519004843",
+  "post_url": "https://www.instagram.com/reel/Dgu1q_PRZbY/"
  }
 ]
