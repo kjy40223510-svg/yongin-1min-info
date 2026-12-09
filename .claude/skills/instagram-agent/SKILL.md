@@ -1,0 +1,71 @@
+---
+name: instagram-agent
+description: Operate the @yongin_1min_info Instagram pipeline in this repo — check whether today's posts went up, diagnose a missed or failed post, make a dry-run sample, post one now, tune theme/hook/content mix, pull reaction data, or prepare a read-only engagement list. Use whenever the user asks about this Instagram account (게시, 누락, 조회수, 테마, 훅, 지금 올려봐, 소통 목록), even without naming the skill.
+---
+
+# Instagram agent · 용인 1분정보
+
+Reels go out 3 times a day (07:30, 12:00, 20:30 KST) from GitHub Actions (`.github/workflows/post.yml`, `gate.py`). The PC does not need to be on. Don't schedule anything on the PC, because that would post twice.
+
+## Hard rules (never relax)
+- **Facts only.** Every field needs verbatim source quotes, and every number must appear in those quotes (`quality.grounding`). A separate LLM check (`copywriter.verify`) must also pass. If it fails, don't post.
+- **Official Graph API only** (`uploader.py`). Never use password login, unofficial APIs, or browser posting. Never type or store passwords or tokens: the user fills in `.env` and GitHub Secrets.
+- **No automated likes, comments, follows or saves on other accounts.** For promotion, give a read-only list with comment drafts, and the user posts them by hand.
+- **Pace limits:** 3 posts a day and a 3-hour gap. A `--force` post is excluded from the count. If `data/PAUSED.txt` exists, the API reported a policy or token problem. Find the cause before deleting it.
+- **Paid or sponsored posts** must carry a "광고" or 유료 파트너십 label and are posted by hand, never through this pipeline.
+- **Photos:** only use 공공누리 Type1 photos (cropping and overlays allowed) or Type3 photos (shown uncropped). Never use posters or other people's photos.
+- **Claude usage is shared.** Cloud posting uses the same subscription (`CLAUDE_CODE_OAUTH_TOKEN`). Keep local dry runs few, because hitting the 5-hour limit blocks cloud posts.
+
+## 1. "올라갔어?" / status
+```bash
+gh run list --workflow post.yml -L 10
+git pull -q && python -c "import json;[print(r['at'][:16],r['status'],r.get('layout'),r.get('critic'),r['title'][:40],r.get('post_url','')) for r in json.load(open('data/posted_history.json',encoding='utf8'))[-10:]]"
+```
+A green run does **not** mean a post went up. Check for `posted` rows dated today. `gate.py final` fails the job 90 minutes after any missed slot.
+
+## 2. Missed post → diagnose
+`gh run view <id> --log | grep -E "편집장|건너뜀|검수|생성|업로드|ERROR|오늘 게시"`. Common causes:
+- **Candidate pool empty** (all skipped): `python main.py run --list`. Evergreen sources (`culture`, `tour` spots, `money`) must always stay eligible in `select.rank`.
+- **Claude usage limit** ("hit your 5-hour limit"): wait for the reset. A missed slot is then caught up by the hourly cron.
+- **Fact check failing repeatedly**: read the `검수 반려` lines. Don't loosen the rules.
+- **API error / PAUSED.txt**: token expired or a policy issue. Report it to the user.
+
+## 3. Dry-run sample (no upload)
+`python -X utf8 main.py run --dry-run [--source money|culture|tour|applyhome] [--uid <uid>]`
+The output folder has `card_*.png`, `reel.mp4`, `caption.txt`, and `creative.json` (3 hook options, the pick, the reason, and the critic score). Look at a contact sheet of the cards plus reel frames at 0.2, 4 and 9 seconds before calling it done.
+
+## 4. Post one now (user asked explicitly)
+- Normal: `gh workflow run post.yml -f dry_run=false`. The dispatch default is a dry run.
+- To bypass the 3-hour gap, add `-f force=true`, and say that you did.
+- Alternatively, upload an already-verified dry-run output with `uploader.upload_reel`. Write `uploading` and then `posted` rows to history, then commit and push `data/posted_history.json`.
+
+## 5. Theme v2 (see CHANGELOG_IG_THEME.md, benchmark/instagram/playbook_ig_theme.md)
+- **Backgrounds:** paper #F2EFE8 or ink #111214, with one accent color per topic.
+- **Layouts:** chosen by `render.layout_of`:
+  - `edition`: default
+  - `lineup`: culture and roundup
+  - `guide`: tour, with photos
+- **Templates:** `templates/card.html`, `reel.html`, `parts.html`, `themes.css`.
+- **Critic:** `critic.py` scores 4×25 with a pass mark of 88. `CRITIC_ROUNDS=1` to save usage. Fact checks stay fail-closed. A critic miss still posts the best verified draft.
+
+## 6. Content mix
+- **Yongin first.** Sources live in `yongin1min/sources/`.
+- **맛집·카페 bundles are paused** (`tour.FOOD=False`, user request 2026-12-07).
+- **`money`:** nationwide tips framed as "용인 사람 돈 정보", **max 1 per 20 hours** (hard exclude in `select.rank`). They come from verified facts in the shorts2040 repo's `topics.json`. Never present them as a Yongin city program.
+- **`editor.py`** picks the top 5 with one LLM call. `select.py` handles scoring, recency (20h window) and penalties.
+
+## 7. Reaction data
+```bash
+python scripts/update_ig_theme_bench.py own     # read-only; never use uploader._call (it pauses posting on permission errors)
+python scripts/update_ig_theme_bench.py report  # by layout / hook angle → benchmark/instagram/bench_report.md
+```
+Without the `instagram_business_manage_insights` permission, only likes and comments are available. Adding that permission in the Meta app (29398263993191815) unlocks reach, saves and views.
+
+## 8. Engagement list (promotion, manual)
+- Use Chrome **read-only** on Yongin hashtags (`#용인맛집`, `#용인가볼만한곳`, `#용인아이랑` …).
+- Pick 4–5 recent posts with few comments and write a genuine 1-line comment for each.
+- The user clicks, likes and comments themselves.
+- Keep it to about 10–15 accounts a day.
+
+## 9. Threads
+Threads cross-posts after each Instagram success (`threads.py`). A failure there never blocks Instagram. If you see "log in to www.threads.com and follow the instructions", the user must log in to threads.com once.
