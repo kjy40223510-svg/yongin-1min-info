@@ -1157,5 +1157,35 @@
   "rounds": 3,
   "media_id": "18649362718018721",
   "post_url": "https://www.instagram.com/reel/DgxGag2MRP5/"
+ },
+ {
+  "uid": "money:cheongyak-deduction",
+  "title": "[돈 정보] 청약통장 소득공제",
+  "url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=40610&cntntsId=239022",
+  "status": "uploading",
+  "at": "2026-12-11T08:35:23",
+  "output": "20261211_083452_money-cheongyak-deduction",
+  "theme": "benefit",
+  "forced": false
+ },
+ {
+  "uid": "money:cheongyak-deduction",
+  "title": "[돈 정보] 청약통장 소득공제",
+  "url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=40610&cntntsId=239022",
+  "status": "posted",
+  "at": "2026-12-11T08:37:09",
+  "phrases": [
+   "청약통장을 꾸준히 넣고 있었다면 이 공제도 한 번 살펴봐요 🏦",
+   "누가 얼마까지",
+   "공제 전 챙길 것",
+   "청약통장 소득공제",
+   "최대 120만 원"
+  ],
+  "layout": "edition",
+  "hook_angle": "숫자",
+  "critic": 59,
+  "rounds": 4,
+  "media_id": "18149610973517060",
+  "post_url": "https://www.instagram.com/reel/DgyWUX9B_Xt/"
  }
 ]
