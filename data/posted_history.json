@@ -1069,5 +1069,56 @@
   "rounds": 4,
   "media_id": "18106233590456957",
   "post_url": "https://www.instagram.com/reel/DgvvyIeBenz/"
+ },
+ {
+  "uid": "yongin:20261210083752992",
+  "title": "전국철도노동조합 총파업 유보 안내(열차 정상운행)",
+  "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261210083752992",
+  "status": "skipped",
+  "at": "2026-12-10T12:49:04"
+ },
+ {
+  "uid": "yongin:20261210092907467",
+  "title": "반도체 산업동향 (2026. 12. 10.)",
+  "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1287&q_bbscttSn=20261210092907467",
+  "status": "skipped",
+  "at": "2026-12-10T12:49:28"
+ },
+ {
+  "uid": "yongin:20261210080648443",
+  "title": "용인특례시, 현장 중심 행정지원으로 재건축사업 부담 완화 노력",
+  "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261210080648443",
+  "status": "skipped",
+  "at": "2026-12-10T12:50:00"
+ },
+ {
+  "uid": "culture:16802",
+  "title": "[공연·전시] 우주매직쇼 - 상상편",
+  "url": "https://www.yongin.go.kr/partInfo/cultureArt/BD_selectCultureArt.do?q_showIdx=16802&q_year=2026&q_month=12",
+  "status": "uploading",
+  "at": "2026-12-10T12:52:37",
+  "output": "20261210_125215_culture-16802",
+  "theme": "benefit",
+  "forced": false
+ },
+ {
+  "uid": "culture:16802",
+  "title": "[공연·전시] 우주매직쇼 - 상상편",
+  "url": "https://www.yongin.go.kr/partInfo/cultureArt/BD_selectCultureArt.do?q_showIdx=16802&q_year=2026&q_month=12",
+  "status": "posted",
+  "at": "2026-12-10T12:53:25",
+  "phrases": [
+   "아이와 함께 갈 곳을 고민 중이었다면 참고해 봐요 🎈",
+   "일정과 가격만 먼저",
+   "예매 전 확인할 것",
+   "만 24개월부터",
+   "볼 수 있는 마술쇼"
+  ],
+  "layout": "lineup",
+  "hook_angle": "숫자",
+  "critic": 60,
+  "rounds": 4,
+  "media_id": "18099371303668072",
+  "post_url": "https://www.instagram.com/reel/DgwO3fGNXYK/"
  }
 ]
