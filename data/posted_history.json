@@ -1120,5 +1120,42 @@
   "rounds": 4,
   "media_id": "18099371303668072",
   "post_url": "https://www.instagram.com/reel/DgwO3fGNXYK/"
+ },
+ {
+  "uid": "gosi:150227",
+  "title": "용인 용인 반도체 클러스터 복합화력 1~6호기 발전사업 환경·기후변화 영...",
+  "url": "https://eminwon.yongin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=Y&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=150227",
+  "status": "skipped",
+  "at": "2026-12-10T20:55:37"
+ },
+ {
+  "uid": "yongin:20261210080704734",
+  "title": "용인특례시, 바쁜 일상 속 간편한 독서 ‘책(북) 도시락’ 운영",
+  "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261210080704734",
+  "status": "uploading",
+  "at": "2026-12-10T20:58:01",
+  "output": "20261210_205737_yongin-20261210080704734",
+  "theme": "magazine",
+  "forced": false
+ },
+ {
+  "uid": "yongin:20261210080704734",
+  "title": "용인특례시, 바쁜 일상 속 간편한 독서 ‘책(북) 도시락’ 운영",
+  "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261210080704734",
+  "status": "posted",
+  "at": "2026-12-10T20:58:48",
+  "phrases": [
+   "읽고 싶은 책은 쌓이는데 시간이 없던 분들께 반가운 소식이에요 📖",
+   "언제, 어디서, 얼마",
+   "신청 전에 확인",
+   "월요일 아침마다",
+   "책 6권 요약본 무료"
+  ],
+  "layout": "edition",
+  "hook_angle": "숫자",
+  "critic": 61,
+  "rounds": 3,
+  "media_id": "18649362718018721",
+  "post_url": "https://www.instagram.com/reel/DgxGag2MRP5/"
  }
 ]
