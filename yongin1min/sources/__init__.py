@@ -3,6 +3,7 @@ from .eminwon import Gosi
 from .gu import Cheoin, GuHome
 from .living import ApplyHomePage, Culture, LH
 from .money import Money
+from .public_api import Apt, Gov24
 from .tour import Tour
 from .yongin_city import YonginBoard
 
@@ -24,4 +25,6 @@ def all_sources():
         Culture(),
         Tour(),
         Money(),
+        Apt(),
+        Gov24(),
     ]

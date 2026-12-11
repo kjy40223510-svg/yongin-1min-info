@@ -57,10 +57,19 @@ def rank(notices, history, theme=None, max_age=12):
             if any(u.startswith("money:") for u in recent_all):
                 continue
             n.score += 8
+        if n.adapter == "apt":   # 실거래 글은 40시간에 1개 (구·매매/전세를 돌아가며)
+            since40 = (datetime.now() - timedelta(hours=40)).isoformat()
+            if any(r["uid"].startswith("apt:") for r in history.rows if r["status"] == "posted" and r["at"] >= since40):
+                continue
+            n.score += 10
+        if n.adapter == "gov24":   # 용인·경기 혜택은 하루 1개
+            if any(u.startswith("gov24:") for u in recent_all):
+                continue
+            n.score += 7 + (5 if re.search(r"청년|신혼|출산|임신|난임|육아|아동|안전보험|교통|주거|월세|전세", n.title) else 0)
         if last and n.theme == last:   # 같은 분야가 연달아 나오지 않게
             n.score -= 5
         # 맛집·나들이·공연은 늘 쓸 만한 글감이라 점수는 순서에만 반영하고 후보에서 빼지 않음
-        if n.score >= MIN_SCORE or n.adapter in ("tour", "culture", "money") or n.uid.startswith("roundup:"):
+        if n.score >= MIN_SCORE or n.adapter in ("tour", "culture", "money", "apt", "gov24") or n.uid.startswith("roundup:"):
             picked.append(n)
     picked.sort(key=lambda x: (-x.score, -x.posted.toordinal()))
     out = []
