@@ -58,9 +58,9 @@ def grounding(p, source_text):
         miss = nums(text) - nums("\n".join(qs))
         if miss:
             err.append(f"{name}: 인용에 없는 숫자 {sorted(miss)} (그 숫자가 든 원문 줄을 quotes에 추가하거나 숫자를 빼세요)")
-    for t in (p.lead, p.fact_heading, p.point_heading, p.closing):
-        if nums(t):
-            err.append("lead/fact_heading/point_heading/closing에는 숫자를 쓰지 않음")
+    for name, t in (("lead", p.lead), ("fact_heading", p.fact_heading), ("point_heading", p.point_heading), ("closing", p.closing)):
+        if nums(t):   # 어느 칸의 어떤 숫자인지 알려 줘야 재작성 때 고쳐짐 (막연한 반려로 3번 연속 실패한 적 있음)
+            err.append(f"{name}에 숫자 {sorted(nums(t))}가 있어요: {t!r} → 숫자·나이·주수·횟수를 모두 빼고 말로 다시 쓰세요(lead/fact_heading/point_heading/closing은 숫자 금지)")
     return err
 
 
