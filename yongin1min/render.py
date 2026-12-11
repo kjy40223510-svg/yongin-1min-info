@@ -246,8 +246,8 @@ def context(post, notice, out: Path) -> dict:
     label = {"money": "용인 사람 돈 정보", "apt": "용인 집값 실거래", "gov24": "용인 사람 혜택"}.get(notice.adapter) or NAMES[post.topic]
     bg, credit = backdrops(post, notice, photos, out)
     # 장면별 배경: 1장 후킹+상황(0~6초), 나머지는 정보 장면을 나눠 맡음
-    t4 = 6 + 2.3 * len(post.facts)
-    cuts = [0, 6] + ([6 + (t4 - 6) / 2] if len(bg) > 2 else []) + [t4 + 0.5]
+    t4 = 1.8 + 2.0 * len(post.facts)
+    cuts = [0, 1.8] + ([1.8 + (t4 - 1.8) / 2] if len(bg) > 2 else []) + [t4 + 0.5]
     bgs = [dict(src=b["src"], file=b["file"], a=round(cuts[i], 2), b=round(cuts[i + 1], 2)) for i, b in enumerate(bg[:len(cuts) - 1])]
     return dict(post=post, topic=post.topic, layout=layout, names=NAMES, label=label, source=notice.source, handle=HANDLE,
                 bgs=bgs, credit=credit, issue=_issue(), day=f"{date.today():%m.%d}", photos=photos, count=count, unit=unit,
