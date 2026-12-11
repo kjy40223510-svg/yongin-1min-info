@@ -1251,5 +1251,33 @@
   "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2126401&bnefType=all&svcId=405000000689",
   "status": "failed",
   "at": "2026-12-11T20:39:36"
+ },
+ {
+  "uid": "gov24:405000000690",
+  "title": "[용인 혜택] 용인특례시 시민안전보험",
+  "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2128707&bnefType=all&svcId=405000000690",
+  "status": "failed",
+  "at": "2026-12-11T20:44:03"
+ },
+ {
+  "uid": "gov24:405000000645",
+  "title": "[용인 혜택] 산모·신생아 건강관리 지원",
+  "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1004059&bnefType=all&svcId=405000000645",
+  "status": "failed",
+  "at": "2026-12-11T20:45:50"
+ },
+ {
+  "uid": "gov24:641000000725",
+  "title": "[용인 혜택] 다자녀가정 아이돌봄 본인부담금 지원",
+  "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2158316&bnefType=all&svcId=641000000725",
+  "status": "skipped",
+  "at": "2026-12-11T20:46:10"
+ },
+ {
+  "uid": "gov24:641000000144",
+  "title": "[용인 혜택] 누리과정 차액보육료 지원",
+  "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1002226&bnefType=all&svcId=641000000144",
+  "status": "failed",
+  "at": "2026-12-11T20:48:19"
  }
 ]
