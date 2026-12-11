@@ -1,4 +1,5 @@
 """카드 내용으로 20초 안팎 세로 릴스(1080x1920, 30fps, H.264, 무음 AAC)를 만듭니다."""
+import json
 import subprocess
 from pathlib import Path
 
@@ -12,7 +13,10 @@ FPS = 30
 
 
 def make_reel(post, notice, out: Path):
-    html = env().get_template("reel.html").render(**context(post, notice, out))
+    ctx = context(post, notice, out)
+    html = env().get_template("reel.html").render(**ctx)
+    (out / "visual.json").write_text(json.dumps({"style": "photo-v3" if ctx["bgs"] else "type-v3",
+                                                 "photos": [b["file"] for b in ctx["bgs"] if b["file"]]}, ensure_ascii=False), "utf8")
     page_file = out / "reel.html"
     page_file.write_text(html, "utf8")
     mp4, cover = out / "reel.mp4", out / "reel_cover.jpg"

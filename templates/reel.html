@@ -1,72 +1,85 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><style>
 @font-face{font-family:Pretendard;src:url("{{ font }}") format("woff2");font-weight:45 920}
 {{ css|safe }}
-/* 릴스 1080x1920. 위 200px, 아래 420px, 오른쪽 150px은 인스타 화면 요소에 가려지므로 비워둠 */
-html,body{width:1080px;height:1920px;overflow:hidden}
-.reel{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--paper);color:var(--ink)}
-.reel.lineup{background:var(--ink);color:#F4F2EC}
-.reel .photo{height:1920px}
-.reel .top{position:absolute;left:72px;right:72px;top:150px;z-index:3}
-.reel .mast{border-bottom-width:4px}
-.bar{height:8px;margin-top:14px;background:var(--line);border-radius:9px}
-.bar i{display:block;height:100%;width:0;background:var(--ac);border-radius:9px}
-.st{position:absolute;left:72px;right:150px;top:300px;bottom:440px;display:flex;flex-direction:column;justify-content:center;align-items:stretch;z-index:2}
+/* 릴스 v3 (사진형): 조회수 상위 릴스 문법 = 풀블리드 사진 + 하단 1/3 굵은 흰 글씨 + 이모지 스티커 + 한 장면 한 정보
+   1080x1920. 위 200px, 아래 420px, 오른쪽 150px은 인스타 화면 요소에 가려지므로 비워둠 */
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0B0C0E}
+.reel{position:relative;width:1080px;height:1920px;overflow:hidden;background:#0B0C0E;color:#fff;--mute:rgba(255,255,255,.78);--line:rgba(255,255,255,.28)}
+.bgp{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover;opacity:0;will-change:transform,opacity}
+.veil{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(8,9,11,.55) 0%,rgba(8,9,11,.08) 22%,rgba(8,9,11,.10) 40%,rgba(8,9,11,.82) 66%,rgba(8,9,11,.94) 100%)}
+.dim{position:absolute;inset:0;z-index:1;background:rgba(8,9,11,.66);opacity:0}
+.grain{position:absolute;inset:0;z-index:1;opacity:.07;background-image:radial-gradient(rgba(255,255,255,.9) 1px,transparent 1px);background-size:5px 5px;mix-blend-mode:overlay}
+.reel .top{position:absolute;left:72px;right:72px;top:150px;z-index:4;color:#fff}
+.reel .mast{border-bottom:4px solid currentColor}
+.reel .mast span{color:#fff}
+.reel .logo i{color:var(--pop)}
+.bar{height:8px;margin-top:14px;background:rgba(255,255,255,.22);border-radius:9px}
+.bar i{display:block;height:100%;width:0;background:var(--pop);border-radius:9px}
+.st{position:absolute;left:72px;right:150px;top:320px;bottom:440px;display:flex;flex-direction:column;justify-content:center;align-items:stretch;z-index:3}
 .st>*{flex:none}
-.r-h1{font-size:150px;font-weight:900;line-height:1.08;letter-spacing:-.07em;margin-top:28px}
-.r-h1 span{display:block;text-wrap:balance}
-.r-sub{font-size:80px;font-weight:850;line-height:1.28;letter-spacing:-.05em;text-wrap:balance}
-.r-sub small{display:block;font-size:44px;font-weight:700;margin-top:44px;color:var(--mute);letter-spacing:-.03em}
-.r-sub small b{color:var(--ac)}
-.reel .kicker{margin-top:0;font-size:40px}
-.reel .bignum b{font-size:340px}
-.reel h2{font-size:88px;margin:0 0 30px}
-.reel .row dd{font-size:52px}
-.reel .row dt{font-size:34px}
+.st.low{justify-content:flex-end}
+.home{--pop:#8FA2FF}.play{--pop:#FF6B93}.food{--pop:#FF8A3D}.money{--pop:#2EDC93}.move{--pop:#B39BFF}.notice{--pop:#FFB547}
+.reel .kicker{margin-top:0;font-size:40px;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.reel .kicker i{background:var(--pop)}
+/* 이모지 스티커: 살짝 기울여 손으로 붙인 느낌 */
+.sticker{font-size:170px;line-height:1;align-self:flex-start;margin-bottom:22px;filter:drop-shadow(0 10px 22px rgba(0,0,0,.45));transform-origin:30% 80%}
+.r-hook{margin-top:26px;text-shadow:0 4px 26px rgba(0,0,0,.55)}
+.r-hook span{display:block}
+.r-hook .setup{font-size:100px;font-weight:900;line-height:1.12;letter-spacing:-.06em;text-wrap:balance}
+.r-hook .punch{font-size:330px;font-weight:900;line-height:1;letter-spacing:-.075em;color:var(--pop);white-space:nowrap;margin:6px 0 14px}
+.tagchip{align-self:flex-start;margin-top:34px;font-size:44px;font-weight:800;padding:16px 30px;border-radius:99px;background:var(--pop);color:#0B0C0E;letter-spacing:-.02em}
+/* 상황 한 줄: 반투명 판 위에 */
+.panel{background:rgba(8,9,11,.58);border-left:12px solid var(--pop);border-radius:6px 28px 28px 6px;padding:52px 56px}
+.r-sub{font-size:84px;font-weight:850;line-height:1.26;letter-spacing:-.05em;text-wrap:balance}
+.r-sub small{display:block;font-size:46px;font-weight:700;margin-top:40px;color:var(--mute);letter-spacing:-.03em}
+.r-sub small b{color:var(--pop)}
+/* 핵심 정보: 한 장면에 하나, 크게 */
+.fact .fno{font-size:44px;font-weight:900;letter-spacing:.02em;color:var(--pop)}
+.fact .fno em{font-style:normal;color:var(--mute);font-weight:700}
+.fact .flabel{display:inline-block;align-self:flex-start;margin-top:26px;font-size:50px;font-weight:850;padding:12px 28px;border-radius:14px;background:#fff;color:#0B0C0E;letter-spacing:-.03em}
+.fact .fval{margin-top:34px;font-size:104px;font-weight:900;line-height:1.16;letter-spacing:-.06em;text-wrap:balance;text-shadow:0 4px 26px rgba(0,0,0,.55)}
+.fact .fval mark{color:var(--pop)}
+.fact .frame{align-self:flex-start;margin-bottom:34px;background:#fff;padding:14px;border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.fact .frame img{display:block;max-width:560px;max-height:460px;object-fit:contain}
+/* 끝 장 */
+.endbg{position:absolute;inset:0;background:#0B0C0E;z-index:2}
+.end{color:#F4F2EC;--mute:#A5A9B2;--line:rgba(244,242,236,.2);--ac:var(--pop)}
+.reel h2{font-size:88px;margin:0 0 30px;font-weight:900;line-height:1.18;letter-spacing:-.055em}
 .reel .checks h3{font-size:54px}
 .reel .checks p{font-size:38px}
-.endbg{position:absolute;inset:0;background:var(--ink);z-index:1}
-.end{color:#F4F2EC;--mute:#A5A9B2;--line:rgba(244,242,236,.2)}
 .end .cta{margin-top:56px}
 .end .cta b{font-size:60px}
-.reel .onphoto .r-h1 mark,.onphoto mark{color:var(--lime)}
-.r-src{position:absolute;left:72px;bottom:450px;font-size:28px;font-weight:700;color:var(--mute);z-index:3}
-.st.low{padding-bottom:70px}
-.st.low{justify-content:flex-end}
-.hookbg{position:absolute;inset:0;background:var(--ink);z-index:1}
-.st.hook{color:#F4F2EC;--mute:#A5A9B2}
-.home{--pop:#8FA2FF}.play{--pop:#FF6B93}.food{--pop:#FF8A3D}.money{--pop:#2EDC93}.move{--pop:#B39BFF}.notice{--pop:#FFB547}
-.lineup,.hasphoto{--pop:var(--lime)}
-.st.hook .kicker i{background:var(--pop)}
-.r-hook{margin-top:34px}
-.tagchip{align-self:flex-start;margin-top:36px;font-size:44px;font-weight:800;padding:16px 30px;border-radius:99px;border:3px solid var(--pop);color:var(--pop);letter-spacing:-.02em}
-.r-hook span{display:block}
-.r-hook .setup{font-size:96px;font-weight:850;line-height:1.14;letter-spacing:-.06em;text-wrap:balance}
-.r-hook .punch{font-size:330px;font-weight:900;line-height:1.02;letter-spacing:-.075em;color:var(--pop);white-space:nowrap;margin:10px 0 18px}
+.end .cta b em{color:var(--pop)}
+.r-src{position:absolute;left:72px;right:72px;top:262px;font-size:25px;text-shadow:0 1px 8px rgba(0,0,0,.6);font-weight:700;color:rgba(255,255,255,.72);z-index:4}
 </style></head><body>
 {% import "parts.html" as k with context %}
-{% set onphoto = layout == 'guide' and cover_photo %}
-<div class="reel {{ layout }} {{ topic }}{{ ' hasphoto' if onphoto }}">
-  {% if onphoto %}<img class="photo" id="kb" src="{{ cover_photo }}" data-a="0,2.6,fade"><div class="shade" data-a="0,2.6,fade"></div>{% endif %}
+{% set nf = post.facts|length %}{% set t3 = 6 %}{% set fd = 2.3 %}{% set t4 = t3 + fd * nf %}
+<div class="reel {{ layout }} {{ topic }}">
+  {# 배경 사진: 장면마다 바꿔 끼우고 천천히 확대·이동 (data-w=보이는 구간, data-m=움직임 방향) #}
+  {% for b in bgs %}<img class="bgp" src="{{ b.src }}" data-w="{{ b.a }},{{ b.b }}" data-m="{{ loop.index0 % 3 }}">{% endfor %}
+  <div class="veil"></div><div class="dim" id="dim"></div><div class="grain"></div>
 
-  {# 0~2.6초: 썸네일형 후킹. 어두운 바탕 + 핵심어 하나를 화면 폭만큼 (초점 1개, 0~4단어, 고대비). 피드 썸네일도 이 화면 #}
-  {% if not onphoto %}<div class="hookbg" data-a="0,2.6,fade"></div>{% endif %}
-  <div class="st hook{{ ' low' if onphoto }}" data-a="0,2.6,up">
+  {# 0~2.6초: 썸네일형 후킹. 사진 위 하단 1/3에 굵은 흰 글씨 + 핵심어 하나를 화면 폭만큼 #}
+  <div class="st hook low" data-a="0,2.6,up">
+    {% if post.cover_emoji %}<div class="sticker" data-a="0,0,stick">{{ post.cover_emoji }}</div>{% endif %}
     <div data-a="0,0,pop">{{ k.kicker(label) }}</div>
-    <div class="r-hook">{% set hi = post.highlight %}{% for l in post.headline %}{% if hi and hi in l %}{% set pp = l.split(hi, 1) %}{% if pp[0].strip() %}<span class="setup">{{ pp[0].strip() }}</span>{% endif %}<span class="punch">{{ hi }}</span>{% if pp[1].strip() %}<span class="setup">{{ pp[1].strip() }}</span>{% endif %}{% else %}<span class="setup">{{ l }}</span>{% endif %}{% endfor %}</div>
+    <div class="r-hook">{% set hi = post.highlight %}{% for l in post.headline %}{% if hi and hi in l %}{% set pp = l.split(hi, 1) %}{% if pp[0].strip() %}<span class="setup">{{ pp[0].strip() }}</span>{% endif %}<span class="punch" data-count="{{ hi }}">{{ hi }}</span>{% if pp[1].strip() %}<span class="setup">{{ pp[1].strip() }}</span>{% endif %}{% else %}<span class="setup">{{ l }}</span>{% endif %}{% endfor %}</div>
     {% if post.hashtags %}<div class="tagchip" data-a="0,0,pop">{{ post.hashtags[0] if post.hashtags[0].startswith('#') else '#' ~ post.hashtags[0] }}</div>{% endif %}
   </div>
 
   {# 2.6~6초: 상황 #}
-  <div class="st" data-a="2.6,6,up">
-    <div class="r-sub" data-a="2.7,0,up">{{ post.sub }}<small data-a="3.8,0,up"><b>▶</b> {{ post.fact_heading }}</small></div>
+  <div class="st low" data-a="2.6,6,up">
+    <div class="panel"><div class="r-sub" data-a="2.7,0,up">{{ post.sub }}<small data-a="3.8,0,up"><b>▶</b> {{ post.fact_heading }}</small></div></div>
   </div>
 
-  {# 6초~: 핵심 정보 한 줄씩 #}
-  {% set t3 = 6 %}{% set t4 = 6 + 1.9 * post.facts|length %}
-  <div class="st" data-a="{{ t3 }},{{ t4 }},up">
-    <h2>{{ post.fact_heading }}</h2>
-    <dl class="rows">{% for f in post.facts %}<div data-a="{{ t3 + 0.15 + 1.9 * loop.index0 }},0,left">{{ k.row(f, loop.index) }}</div>{% endfor %}</dl>
-  </div>
+  {# 6초~: 핵심 정보 한 장면에 하나 #}
+  {% for f in post.facts %}{% set a = t3 + fd * loop.index0 %}
+  <div class="st fact" data-a="{{ a }},{{ a + fd }},up">
+    {% if layout == 'guide' %}{% for ph in photos if ph.name and (ph.name in f.value or ph.name in f.label or f.label in ph.name) %}{% if loop.first %}<div class="frame" data-a="{{ a + 0.1 }},0,pop"><img src="{{ ph.src }}"></div>{% endif %}{% endfor %}{% endif %}
+    <div class="fno">{{ '%02d'|format(loop.index) }} <em>/ {{ '%02d'|format(nf) }}</em></div>
+    <div class="flabel" data-a="{{ a + 0.1 }},0,pop">{{ f.emoji ~ ' ' if f.emoji }}{{ f.label }}</div>
+    <div class="fval" data-a="{{ a + 0.25 }},0,left">{{ k.hl(f.value) }}</div>
+  </div>{% endfor %}
 
   {# 마지막 3.6초: 어두운 장으로 전환, 체크 + 저장·팔로우 #}
   <div class="endbg" data-a="{{ t4 }},99,fade"></div>
@@ -77,46 +90,56 @@ html,body{width:1080px;height:1920px;overflow:hidden}
     <div class="cta" data-a="{{ t4 + 1.0 }},0,pop"><div><b><em>저장</em>하고 {{ '같이 갈 사람 태그' if topic in ('play', 'food') else '필요할 때 꺼내 보기' }}</b><span>용인 소식, 매일 3개씩 골라 올려요</span></div></div>
   </div>
 
-  <div class="top{{ ' onphoto' if onphoto }}" id="top">{{ k.mast('No.%03d · %s'|format(issue, day)) }}<div class="bar"><i id="bar"></i></div></div>
-  <div class="r-src">출처 {{ source }}{{ ' · 사진 한국관광공사(공공누리)' if photos }} · {{ handle }}</div>
+  <div class="top" id="top">{{ k.mast('No.%03d · %s'|format(issue, day)) }}<div class="bar"><i id="bar"></i></div></div>
+  <div class="r-src">출처 {{ source }}{% if credit %} · {{ credit }}{% endif %} · {{ handle }}</div>
 </div>
 <script>
-const DUR = {{ t4 + 3.6 }}, T4 = {{ t4 }};
+const DUR = {{ t4 + 3.6 }}, T3 = {{ t3 }}, T4 = {{ t4 }};
 const els = [...document.querySelectorAll('[data-a]')].map(e => { const [a, b, k] = e.dataset.a.split(','); return {e, a: +a, b: +b, k}; });
+const bgs = [...document.querySelectorAll('.bgp')].map(e => { const [a, b] = e.dataset.w.split(','); return {e, a: +a, b: +b, m: +e.dataset.m}; });
 const cl = x => Math.max(0, Math.min(1, x)), out = p => 1 - Math.pow(1 - p, 3);
 const back = p => { const s = 1.7; p -= 1; return p * p * ((s + 1) * p + s) + 1; };
+// 숫자 핵심어는 0에서 올라가며 세기 (0.8초). 첫 프레임과 썸네일(t=1.2)은 원래 글자 그대로
+const cnt = document.querySelector('.punch[data-count]');
+// 개수·금액·비율만 (나이·날짜·기간은 중간 숫자가 틀린 정보처럼 보여서 제외)
+const num = cnt && cnt.dataset.count.match(/^()(\d[\d,]*(?:\.\d+)?)((?!개월)(?:세대|가구|개|곳|명|원|만원|억|억원|%|배|가지|평|대|편|종)\S{0,4})$/);
+const bump = e => { e.style.transformOrigin = 'left center'; };
 function setT(t) {
   for (const {e, a, b, k} of els) {
     const p = a === 0 ? 1 : cl((t - a) / 0.45), q = b > 0 ? cl((t - b) / 0.3) : 0;   // 첫 프레임부터 후킹 문구가 완전히 보이게
     e.style.opacity = (k === 'fade' ? (a === 0 ? 1 : out(p)) : out(p)) * (1 - q) * (t >= a || a === 0 ? 1 : 0);
-    if (k === 'pop') { e.style.transform = `scale(${0.55 + 0.45 * back(p)})`; e.style.transformOrigin = 'left center'; }
+    if (k === 'pop') { e.style.transform = `scale(${0.55 + 0.45 * back(p)})`; bump(e); }
     if (k === 'up') e.style.transform = `translateY(${(1 - out(p)) * 70 - q * 40}px)`;
     if (k === 'left') e.style.transform = `translateX(${(1 - out(p)) * -120}px)`;
+    if (k === 'stick') e.style.transform = `rotate(${-8 + 5 * Math.sin(t * 2.4)}deg) scale(${1 + 0.06 * Math.sin(t * 4.8)})`;
   }
-  const kb = document.getElementById('kb');   // 공공누리 1유형 사진만 천천히 확대
-  if (kb) kb.style.transform = `scale(${1 + 0.06 * cl(t / 2.6)})`;
-  const dark = t >= T4 || t < 2.6 || document.querySelector('.reel').classList.contains('lineup');
-  document.getElementById('top').classList.toggle('onphoto', !!dark);
-  document.getElementById('top').style.color = dark ? '#F4F2EC' : '';
-  document.querySelector('.r-src').style.color = dark ? 'rgba(244,242,236,.8)' : '';
+  for (const {e, a, b, m} of bgs) {   // 사진: 0.4초 겹쳐 바꾸고, 구간 동안 확대 + 살짝 이동
+    const vis = (a === 0 ? 1 : cl((t - a) / 0.4)) * (1 - cl((t - b) / 0.4));
+    const p = cl((t - a) / Math.max(1, b - a));
+    e.style.opacity = vis;
+    e.style.transform = `translate(${[0, -40, 40][m] * p}px,${[-30, 20, -10][m] * p}px) scale(${1.02 + 0.12 * p})`;
+  }
+  document.getElementById('dim').style.opacity = t >= T3 ? 1 : cl((t - 2.6) / 0.4) * 0.5;
+  if (num) {
+    const p = t < 0.02 || t >= 0.8 ? 1 : cl(t / 0.8), dec = (num[2].split('.')[1] || '').length;
+    const v = parseFloat(num[2].replace(/,/g, '')) * out(p);
+    cnt.textContent = num[1] + (num[2].includes(',') ? v.toLocaleString('en-US', {minimumFractionDigits: dec, maximumFractionDigits: dec}) : v.toFixed(dec)) + num[3];
+  }
   document.getElementById('bar').style.width = `${cl(t / DUR) * 100}%`;
 }
-// 글자 맞춤: 제목은 한 줄 유지, 각 장면은 안전영역 안에 들어오게 축소
+// 글자 맞춤: 핵심어는 한 줄, 각 장면은 안전영역 안에 들어오게 축소
 function fit() {
-  document.querySelectorAll('.r-hook .punch').forEach(h => {   // 핵심어는 한 줄로 화면 폭에 맞춤
+  setT(99);
+  document.querySelectorAll('.r-hook .punch').forEach(h => {
     let s = 330; const w = h.parentElement.clientWidth;
     while (s > 110 && h.scrollWidth > w) { s -= 6; h.style.fontSize = s + 'px'; }
   });
-  document.querySelectorAll('.r-h1').forEach(h => {   // 줄당 최대 2줄로 감기도록, 넘치면 줄임
-    let s = 150; const lh = () => parseFloat(getComputedStyle(h).fontSize) * 1.08;
-    while (s > 80 && [...h.children].some(x => x.offsetHeight > lh() * 2.2)) { s -= 4; h.style.fontSize = s + 'px'; }
-  });
   document.querySelectorAll('.st').forEach(st => {
-    const els = [...st.querySelectorAll('.r-hook .setup,.r-hook .punch,.r-h1,.r-sub,.r-sub small,h2,.row dt,.row dd,.row .no,.checks h3,.checks p,.cta b,.bignum b,.kicker,.thumb')];
-    const base = els.map(e => e.matches('.thumb') ? e.offsetWidth : parseFloat(getComputedStyle(e).fontSize));
+    const els = [...st.querySelectorAll('.r-hook .setup,.r-hook .punch,.r-sub,.r-sub small,h2,.fval,.flabel,.fno,.checks h3,.checks p,.cta b,.kicker,.sticker,.frame img')];
+    const base = els.map(e => e.matches('.frame img') ? e.offsetHeight : parseFloat(getComputedStyle(e).fontSize));
     let k = 1;
     const over = () => st.scrollHeight > st.clientHeight + 2 || st.scrollWidth > st.clientWidth + 2;
-    while (over() && k > .62) { k -= .03; els.forEach((e, i) => e.matches('.thumb') ? (e.style.width = e.style.height = base[i] * k + 'px') : (e.style.fontSize = base[i] * k + 'px')); }
+    while (over() && k > .55) { k -= .03; els.forEach((e, i) => e.matches('.frame img') ? (e.style.maxHeight = base[i] * k + 'px') : (e.style.fontSize = base[i] * k + 'px')); }
   });
 }
 document.fonts.ready.then(fit); fit();

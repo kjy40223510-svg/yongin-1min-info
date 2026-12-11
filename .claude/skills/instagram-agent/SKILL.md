@@ -82,3 +82,7 @@ The reel hook is the feed thumbnail: dark background with one giant `highlight` 
 - Append each reel to `benchmark/instagram/refs.jsonl` with `{url, account, pattern, hook, note, views}`. Commit it.
 - `copywriter.bench_hooks()` feeds the top 8 hooks to the writer (structure only, never copy wording or facts), and the critic uses the top 5 as its bar.
 - Skip ads and event posts as models for facts. Learn only the grammar, such as region callout, loss aversion, number stacking, and conditional hooks with timing.
+
+## 12. Photo reels v3 (2026-12-11)
+Every reel has photo backdrops: Tour Type1 photos first, else `assets/photo_pool.json` (CC0/PDM only, by topic + season, avoids photos used in the last 12 posts). Credit line says "참고 이미지 CC0". When a topic keeps reusing the same few photos or the season changes (spring/summer have no seasonal photos yet), add more CC0 photos: search Openverse (`license=cc0,pdm`), review a contact sheet visually, reject brand logos, famous foreign landmarks, alcohol, faces up close, then add to assets/photos + photo_pool.json. Compare `visual` styles in bench_report.md once 5+ posts each have insights.
+

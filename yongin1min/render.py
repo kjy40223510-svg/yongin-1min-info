@@ -71,6 +71,37 @@ def _photos(notice, out: Path):
     return got
 
 
+POOL = ROOT / "assets/photo_pool.json"
+SEASON = {12: "winter", 1: "winter", 2: "winter", 9: "autumn", 10: "autumn", 11: "autumn"}
+POOL_TOPIC = {"food": "play"}
+
+
+def _recent_photos(n=12) -> set:
+    try:
+        rows = [r for r in json.loads(HISTORY_FILE.read_text("utf8")) if r.get("status") == "posted"]
+        return {f for r in rows[-n:] for f in r.get("photos", [])}
+    except (OSError, ValueError):
+        return set()
+
+
+def backdrops(post, notice, photos, k=3):
+    """릴스 배경 사진 고르기. 관광공사 1유형 사진이 있으면 먼저, 없으면 주제별 CC0 사진 풀(참고 이미지)에서
+    계절에 맞고 최근에 안 쓴 것. 같은 글은 항상 같은 사진(재시도해도 결과 동일)"""
+    own = [{"src": p["src"], "file": None} for p in photos if not p["keep"]]
+    try:
+        pool = json.loads(POOL.read_text("utf8"))
+    except (OSError, ValueError):
+        pool = []
+    season = SEASON.get(date.today().month, "")
+    t = POOL_TOPIC.get(post.topic, post.topic)
+    cand = [x for x in pool if x["topic"] == t and x.get("season", "") in ("", season) and (ROOT / x["file"]).exists()]
+    fresh = [x for x in cand if x["file"] not in _recent_photos()] or cand
+    import random
+    random.Random(notice.uid).shuffle(fresh)
+    picked = own + [{"src": (ROOT / x["file"]).resolve().as_uri(), "file": x["file"]} for x in fresh]
+    return picked[:k], ("사진 한국관광공사(공공누리)" if own else "") or ("참고 이미지 CC0" if picked else "")
+
+
 def context(post, notice, out: Path) -> dict:
     out.mkdir(parents=True, exist_ok=True)
     layout = layout_of(notice)
@@ -81,8 +112,13 @@ def context(post, notice, out: Path) -> dict:
         if m:
             count, unit = int(m[1]), m[2]
     label = "용인 사람 돈 정보" if notice.adapter == "money" else NAMES[post.topic]
+    bg, credit = backdrops(post, notice, photos)
+    # 장면별 배경: 1장 후킹+상황(0~6초), 나머지는 정보 장면을 나눠 맡음
+    t4 = 6 + 2.3 * len(post.facts)
+    cuts = [0, 6] + ([6 + (t4 - 6) / 2] if len(bg) > 2 else []) + [t4 + 0.5]
+    bgs = [dict(src=b["src"], file=b["file"], a=round(cuts[i], 2), b=round(cuts[i + 1], 2)) for i, b in enumerate(bg[:len(cuts) - 1])]
     return dict(post=post, topic=post.topic, layout=layout, names=NAMES, label=label, source=notice.source, handle=HANDLE,
-                issue=_issue(), day=f"{date.today():%m.%d}", photos=photos, count=count, unit=unit,
+                bgs=bgs, credit=credit, issue=_issue(), day=f"{date.today():%m.%d}", photos=photos, count=count, unit=unit,
                 cover_photo=next((p["src"] for p in photos if not p["keep"]), None),
                 css=(ROOT / "templates/themes.css").read_text("utf8"),
                 font=(ROOT / "assets/fonts/PretendardVariable.woff2").as_uri())

@@ -53,7 +53,7 @@ def own(_):
     insights_ok = True
     for m in media:
         h = by_id.get(m["id"], {})
-        m.update({k: h.get(k) for k in ("layout", "hook_angle", "critic", "theme", "title")})
+        m.update({k: h.get(k) for k in ("layout", "hook_angle", "visual", "critic", "theme", "title")})
         if insights_ok:
             try:
                 metrics = "reach,saved,shares,total_interactions" + (",views" if m.get("media_product_type") == "REELS" else "")
@@ -76,7 +76,7 @@ def _score(m):
 def report(_):
     lines = [f"# 인스타 테마 벤치마크 리포트\n\n생성: {datetime.now():%Y-%m-%d %H:%M}\n"]
     media = json.loads(OWN.read_text("utf8"))["media"] if OWN.exists() else []
-    for key, title in (("layout", "테마(레이아웃)별"), ("hook_angle", "훅 유형별")):
+    for key, title in (("layout", "테마(레이아웃)별"), ("hook_angle", "훅 유형별"), ("visual", "화면 스타일(사진형 v3 vs 이전)별")):
         g = defaultdict(list)
         for m in media:
             g[m.get(key) or "(테마 v1 / 기록 없음)"].append(m)

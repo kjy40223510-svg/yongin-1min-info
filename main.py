@@ -85,8 +85,17 @@ def creative_of(out, p):
         last = c["rounds"][-1] if c["rounds"] else {}
         score = max([r["critic"]["total"] for r in c["rounds"] if r.get("critic")] or [0]) or None
         return {"layout": c["layout"], "hook_angle": (p.get("hook_options") or [{}])[p.get("hook_pick", 0)].get("angle"),
-                "critic": score, "rounds": len(c["rounds"])} if last is not None else {}
+                "critic": score, "rounds": len(c["rounds"]), **visual_of(out)} if last is not None else {}
     except (OSError, ValueError, KeyError, IndexError):
+        return visual_of(out)
+
+
+def visual_of(out):
+    """릴스에 쓴 배경 사진·스타일 (같은 사진 반복 방지 + 스타일별 반응 비교)"""
+    try:
+        v = json.loads((out / "visual.json").read_text("utf8"))
+        return {"visual": v.get("style"), "photos": v.get("photos", [])}
+    except (OSError, ValueError):
         return {}
 
 
