@@ -148,11 +148,39 @@ def _yongin_photos(post, notice, out: Path, k=3):
     return got if len(got) >= 2 or (got and named) else []
 
 
-def backdrops(post, notice, photos, out: Path, k=3):
+def _permitted(post, notice, k=3):
+    """원작자 허락을 받은 인스타 사진(scripts/photo_permission.py). 글에 키워드가 있으면 먼저, 없으면 놀거리·생활 글에 계절 맞는 것"""
+    try:
+        rows = [r for r in json.loads((ROOT / "data/photo_permissions.json").read_text("utf8"))
+                if r.get("status") == "approved" and r.get("file") and (ROOT / r["file"]).exists()]
+    except (OSError, ValueError):
+        return []
+    text = re.sub(r"\s", "", f"{notice.title}{notice.body}")
+    season = next((s for s, ms in MONTHS.items() if date.today().month in ms), "")
+    named = [r for r in rows if any(kw.replace(" ", "") in text for kw in r.get("keywords", []))]
+    scenic = [r for r in rows if r not in named and r.get("season", "") in ("", season)] if post.topic in SCENIC else []
+    recent = _recent_photos()
+    import random
+    rnd = random.Random(notice.uid)
+    pick = []
+    for group in (named, scenic):
+        fresh = [r for r in group if r["file"] not in recent] or group
+        rnd.shuffle(fresh)
+        pick += fresh
+    return [{"src": (ROOT / r["file"]).resolve().as_uri(), "file": r["file"], "account": r["account"]} for r in pick[:k]]
+
+
+def backdrops(post, notice, photos, out: Path, k=3, perm=True):
     """릴스 배경 사진 고르기. ① 관광공사 묶음 글의 1유형 사진 ② 포토코리아 용인 사진(장소 일치 또는 계절 풍경)
     ③ 주제별 CC0 사진 풀(참고 이미지). 최근에 쓴 사진은 피하고, 같은 글은 항상 같은 사진"""
     own = [{"src": p["src"], "file": None} for p in photos if not p["keep"]]
-    if len(own) < 2 and notice.adapter != "money":
+    if perm and notice.adapter not in ("money", "apt"):
+        pm = _permitted(post, notice, k)
+        if pm:   # 허락받은 사진이 첫 장면(썸네일), 모자라면 나머지 장면은 다른 사진으로
+            accs = list(dict.fromkeys("@" + p["account"] for p in pm))
+            rest, rc = backdrops(post, notice, photos, out, k - len(pm), perm=False) if len(pm) < k else ([], "")
+            return (pm + rest)[:k], "사진 " + " ".join(accs[:2]) + "(허락받아 사용)" + (" · " + rc if rc else "")
+    if len(own) < 2 and notice.adapter not in ("money", "apt"):
         yp = _yongin_photos(post, notice, out, k)
         if yp:
             names = list(dict.fromkeys(re.sub(r"^용인\s*|_.*$", "", p["name"]) for p in yp))

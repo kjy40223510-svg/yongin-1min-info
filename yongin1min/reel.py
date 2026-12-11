@@ -16,7 +16,7 @@ def make_reel(post, notice, out: Path):
     ctx = context(post, notice, out)
     html = env().get_template("reel.html").render(**ctx)
     (out / "visual.json").write_text(json.dumps({"style": "photo-v3" if ctx["bgs"] else "type-v3",
-                                                 "photos": [b["file"] for b in ctx["bgs"] if b["file"]]}, ensure_ascii=False), "utf8")
+                                                 "photos": [b["file"] for b in ctx["bgs"] if b["file"]], "credit": ctx["credit"]}, ensure_ascii=False), "utf8")
     page_file = out / "reel.html"
     page_file.write_text(html, "utf8")
     mp4, cover = out / "reel.mp4", out / "reel_cover.jpg"

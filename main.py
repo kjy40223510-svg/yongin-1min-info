@@ -2,6 +2,7 @@ import argparse
 import json
 import os
 import logging
+import re
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
@@ -60,6 +61,13 @@ def prepare(n, src, content, avoid=()):
     if FORMAT == "reels":
         make_reel(post, n, out)
     cap = quality.caption(post)
+    try:   # 허락받은 인스타 사진은 캡션에도 출처 (DM에서 약속한 것)
+        cr = json.loads((out / "visual.json").read_text("utf8")).get("credit", "")
+        accs = re.findall(r"@[\w.]+", cr.split("(허락받아 사용)")[0]) if "(허락받아 사용)" in cr else []
+        if accs:
+            cap = cap.rstrip() + "\n\n📷 " + " ".join(accs) + " 님 사진 (허락받아 사용)"
+    except (OSError, ValueError):
+        pass
     (out / "caption.txt").write_text(cap, "utf8")
     if not content:   # 훅 후보 3개·선택 이유·심사 점수 (A/B 회고용)
         (out / "creative.json").write_text(json.dumps({"layout": layout_of(n), "rounds": copywriter.last_log},
