@@ -1223,5 +1223,33 @@
   ],
   "media_id": "18079921979751191",
   "post_url": "https://www.instagram.com/reel/Dgy56yghMJ7/"
+ },
+ {
+  "uid": "gov24:641000000124",
+  "title": "[용인 혜택] 경기도 부동산 중개보수 지원",
+  "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1002017&bnefType=all&svcId=641000000124",
+  "status": "skipped",
+  "at": "2026-12-11T20:32:52"
+ },
+ {
+  "uid": "gov24:641000000137",
+  "title": "[용인 혜택] 경기도산후조리비지원",
+  "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1002198&bnefType=all&svcId=641000000137",
+  "status": "failed",
+  "at": "2026-12-11T20:34:38"
+ },
+ {
+  "uid": "gov24:641000000737",
+  "title": "[용인 혜택] 경기청년 기회사다리 금융지원",
+  "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2159416&bnefType=all&svcId=641000000737",
+  "status": "failed",
+  "at": "2026-12-11T20:37:18"
+ },
+ {
+  "uid": "gov24:405000000689",
+  "title": "[용인 혜택] 용인시 임신지원금 지급",
+  "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2126401&bnefType=all&svcId=405000000689",
+  "status": "failed",
+  "at": "2026-12-11T20:39:36"
  }
 ]
