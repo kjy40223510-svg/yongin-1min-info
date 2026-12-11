@@ -84,10 +84,79 @@ def _recent_photos(n=12) -> set:
         return set()
 
 
-def backdrops(post, notice, photos, k=3):
-    """릴스 배경 사진 고르기. 관광공사 1유형 사진이 있으면 먼저, 없으면 주제별 CC0 사진 풀(참고 이미지)에서
-    계절에 맞고 최근에 안 쓴 것. 같은 글은 항상 같은 사진(재시도해도 결과 동일)"""
+GALLERY = "https://apis.data.go.kr/B551011/PhotoGalleryService1/gallerySearchList1"
+PLACES = ("민속촌", "한택식물원", "대장금", "그린투모로우", "농촌테마파크", "드라미아", "자연휴양림", "금련사")
+MONTHS = {"winter": (12, 1, 2), "autumn": (9, 10, 11), "spring": (3, 4, 5), "summer": (6, 7, 8)}
+VIEWS = ("민속촌", "한택식물원", "자연휴양림", "농촌테마파크", "대장금")   # 풍경으로 쓸 곳 (종교·문화재 단독 사진 제외)
+NOT_VIEW = ("탈박물관", "대장간", "곡예", "줄타기", "공예", "장승")
+SCENIC = ("play", "food", "notice")   # 실제 용인 풍경을 깔아도 어색하지 않은 주제 (집·교통·돈은 CC0 참고 이미지)
+
+
+def _gallery():
+    """관광공사 포토코리아 '용인' 사진 목록 (전부 공공누리 1유형: 자르기·글씨 얹기 허용). 실패하면 빈 목록"""
+    from urllib.parse import unquote
+    from .config import env
+    key, items = env("DATA_GO_KR_SERVICE_KEY"), []
+    if not key:
+        return items
+    try:
+        for page in range(1, 9):
+            r = requests.get(GALLERY, timeout=(10, 25), params=dict(serviceKey=unquote(key), MobileOS="ETC", MobileApp="yongin1min",
+                                                                     _type="json", keyword="용인", numOfRows=100, pageNo=page))
+            got = (r.json()["response"]["body"]["items"] or {}).get("item", [])
+            items += got
+            if len(got) < 100:
+                break
+    except Exception as e:   # 주소에 키가 들어 있어 원문 오류는 남기지 않음
+        log.warning("포토코리아 조회 실패: %s", type(e).__name__)
+    return items
+
+
+def _yongin_photos(post, notice, out: Path, k=3):
+    """글에 나온 용인 장소 사진을 먼저, 없으면 (놀거리·생활 글만) 지금 계절에 찍힌 용인 풍경"""
+    text = re.sub(r"\s", "", f"{notice.title}{notice.body}")
+    gal = [g for g in _gallery() if g.get("galWebImageUrl")]
+    named = [g for g in gal if any(p in text and p in g["galTitle"].replace(" ", "") for p in PLACES)]
+    season = next((s for s, ms in MONTHS.items() if date.today().month in ms), "")
+    month = lambda g: int((g.get("galPhotographyMonth") or "000000")[4:6] or 0)
+    land = lambda g: any(w in g["galTitle"] for w in VIEWS) and not any(w in g["galTitle"] for w in NOT_VIEW)
+    ok = MONTHS[season] + ((date.today().month - 1 or 12,) if date.today().month in (12, 3, 6, 9) else ())   # 계절 첫 달은 지난달 사진도 (12월 초 늦단풍 등)
+    scenic = [g for g in gal if month(g) in ok and land(g)] if post.topic in SCENIC else []
+    recent = _recent_photos()
+    import random
+    rnd = random.Random(notice.uid)
+    pick = []
+    for group in (named, scenic):
+        fresh = [g for g in group if f"photoko:{g['galContentId']}" not in recent] or group
+        rnd.shuffle(fresh)
+        pick += [g for g in fresh if g not in pick]
+        if len(pick) >= 2:
+            break
+    got = []
+    for i, g in enumerate(pick[:k]):
+        f = out / f"photoko_{i}.jpg"
+        try:
+            if not f.exists():
+                r = requests.get(g["galWebImageUrl"], timeout=(10, 30))
+                r.raise_for_status()
+                f.write_bytes(r.content)
+                Image.open(f).verify()
+            got.append({"src": f.resolve().as_uri(), "file": f"photoko:{g['galContentId']}", "name": g["galTitle"]})
+        except Exception as e:
+            log.warning("포토코리아 사진 받기 실패: %s", type(e).__name__)
+            f.unlink(missing_ok=True)
+    return got if len(got) >= 2 or (got and named) else []
+
+
+def backdrops(post, notice, photos, out: Path, k=3):
+    """릴스 배경 사진 고르기. ① 관광공사 묶음 글의 1유형 사진 ② 포토코리아 용인 사진(장소 일치 또는 계절 풍경)
+    ③ 주제별 CC0 사진 풀(참고 이미지). 최근에 쓴 사진은 피하고, 같은 글은 항상 같은 사진"""
     own = [{"src": p["src"], "file": None} for p in photos if not p["keep"]]
+    if len(own) < 2 and notice.adapter != "money":
+        yp = _yongin_photos(post, notice, out, k)
+        if yp:
+            names = list(dict.fromkeys(re.sub(r"^용인\s*|_.*$", "", p["name"]) for p in yp))
+            return (own + yp)[:k], "사진 한국관광공사 포토코리아(" + "·".join(names[:2]) + ")"
     try:
         pool = json.loads(POOL.read_text("utf8"))
     except (OSError, ValueError):
@@ -112,7 +181,7 @@ def context(post, notice, out: Path) -> dict:
         if m:
             count, unit = int(m[1]), m[2]
     label = "용인 사람 돈 정보" if notice.adapter == "money" else NAMES[post.topic]
-    bg, credit = backdrops(post, notice, photos)
+    bg, credit = backdrops(post, notice, photos, out)
     # 장면별 배경: 1장 후킹+상황(0~6초), 나머지는 정보 장면을 나눠 맡음
     t4 = 6 + 2.3 * len(post.facts)
     cuts = [0, 6] + ([6 + (t4 - 6) / 2] if len(bg) > 2 else []) + [t4 + 0.5]
