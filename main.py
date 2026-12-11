@@ -177,7 +177,7 @@ def run(a):
                else uploader.upload(conn, to_jpeg(pngs), cap))
         p = post_of(out)
         cr = creative_of(out, p)
-        hist.add(n, "posted", phrases=[p.get(k, "") for k in ("lead", "fact_heading", "point_heading")] + p.get("headline", []),
+        hist.add(n, "posted", phrases=[p.get(k, "") for k in ("lead", "fact_heading", "point_heading", "closing")] + p.get("headline", []),
                  **cr, **res)
         log.info("업로드 완료 %s %s", res["media_id"], res["post_url"])
         cross_post(hist, n, out)
