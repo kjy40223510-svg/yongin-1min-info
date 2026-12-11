@@ -1279,5 +1279,63 @@
   "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1002226&bnefType=all&svcId=641000000144",
   "status": "failed",
   "at": "2026-12-11T20:48:19"
+ },
+ {
+  "uid": "gosi:150364",
+  "title": "「용인시 철도기금 설치 및 운용 조례안」입법예고",
+  "url": "https://eminwon.yongin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=Y&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=150364",
+  "status": "skipped",
+  "at": "2026-12-11T20:59:51"
+ },
+ {
+  "uid": "gov24:641000000159",
+  "title": "[용인 혜택] 자립준비청년 자립지원정착금 지원",
+  "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1004391&bnefType=all&svcId=641000000159",
+  "status": "skipped",
+  "at": "2026-12-11T21:00:35"
+ },
+ {
+  "uid": "gov24:641000000175",
+  "title": "[용인 혜택] 한방난임사업 지원",
+  "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1006171&bnefType=all&svcId=641000000175",
+  "status": "skipped",
+  "at": "2026-12-11T21:01:04"
+ },
+ {
+  "uid": "yongin:20261211074935556",
+  "title": "용인특례시, 원소윤 작가 초청 강연에 청년 30명 모집",
+  "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261211074935556",
+  "status": "uploading",
+  "at": "2026-12-11T21:04:35",
+  "output": "20261211_210300_yongin-20261211074935556",
+  "theme": "benefit",
+  "forced": false
+ },
+ {
+  "uid": "yongin:20261211074935556",
+  "title": "용인특례시, 원소윤 작가 초청 강연에 청년 30명 모집",
+  "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261211074935556",
+  "status": "posted",
+  "at": "2026-12-11T21:05:22",
+  "phrases": [
+   "읽고 쓰는 삶이 궁금했던 분이라면 귀가 솔깃할 자리예요 📖",
+   "언제, 어디서, 어떻게",
+   "신청 전에 확인",
+   "같이 듣고 싶은 청년 친구를 댓글로 태그해 주세요. (출처: 용인특례시청)",
+   "14일까지 안 하면",
+   "21일 강연 못 들어요"
+  ],
+  "layout": "edition",
+  "hook_angle": "손해회피",
+  "critic": 79,
+  "rounds": 2,
+  "visual": "photo-v3",
+  "photos": [
+   "https://www.yongin.go.kr/component/file/ND_fileDownload.do?q_fileSn=527331&q_fileId=4be01073-93c9-4114-a969-a5aeab4c7f8e",
+   "https://www.yongin.go.kr/component/file/ND_fileDownload.do?q_fileSn=526559&q_fileId=3fa7dbcd-ef63-48aa-ac8e-24f5e4ccc29c",
+   "https://www.yongin.go.kr/component/file/ND_fileDownload.do?q_fileSn=527331&q_fileId=56e803e1-b68c-4ad0-ab19-f902ab7579bd"
+  ],
+  "media_id": "18021745313994145",
+  "post_url": "https://www.instagram.com/reel/Dgzr9TYsTSU/"
  }
 ]
