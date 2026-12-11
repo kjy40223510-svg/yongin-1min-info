@@ -112,29 +112,30 @@ def _gallery():
     return items
 
 
-def _yongin_photos(post, notice, out: Path, k=3):
-    """글에 나온 용인 장소 사진을 먼저, 없으면 (놀거리·생활 글만) 지금 계절에 찍힌 용인 풍경"""
+_GAL = None
+
+
+def _yongin_photos(post, notice, out: Path, k=3, mode="named"):
+    """포토코리아 용인 사진. mode=named: 글에 나온 장소 사진 / scenic: (놀거리·생활 글만) 지금 계절에 찍힌 용인 풍경"""
+    global _GAL
+    if _GAL is None:
+        _GAL = [g for g in _gallery() if g.get("galWebImageUrl")]
     text = re.sub(r"\s", "", f"{notice.title}{notice.body}")
-    gal = [g for g in _gallery() if g.get("galWebImageUrl")]
-    named = [g for g in gal if any(p in text and p in g["galTitle"].replace(" ", "") for p in PLACES)]
-    season = next((s for s, ms in MONTHS.items() if date.today().month in ms), "")
-    month = lambda g: int((g.get("galPhotographyMonth") or "000000")[4:6] or 0)
-    land = lambda g: any(w in g["galTitle"] for w in VIEWS) and not any(w in g["galTitle"] for w in NOT_VIEW)
-    ok = MONTHS[season] + ((date.today().month - 1 or 12,) if date.today().month in (12, 3, 6, 9) else ())   # 계절 첫 달은 지난달 사진도 (12월 초 늦단풍 등)
-    scenic = [g for g in gal if month(g) in ok and land(g)] if post.topic in SCENIC else []
+    if mode == "named":
+        group = [g for g in _GAL if any(p in text and p in g["galTitle"].replace(" ", "") for p in PLACES)]
+    else:
+        season = next((s for s, ms in MONTHS.items() if date.today().month in ms), "")
+        month = lambda g: int((g.get("galPhotographyMonth") or "000000")[4:6] or 0)
+        land = lambda g: any(w in g["galTitle"] for w in VIEWS) and not any(w in g["galTitle"] for w in NOT_VIEW)
+        ok = MONTHS[season] + ((date.today().month - 1 or 12,) if date.today().month in (12, 3, 6, 9) else ())   # 계절 첫 달은 지난달 사진도 (12월 초 늦단풍 등)
+        group = [g for g in _GAL if month(g) in ok and land(g)] if post.topic in SCENIC else []
     recent = _recent_photos()
     import random
-    rnd = random.Random(notice.uid)
-    pick = []
-    for group in (named, scenic):
-        fresh = [g for g in group if f"photoko:{g['galContentId']}" not in recent] or group
-        rnd.shuffle(fresh)
-        pick += [g for g in fresh if g not in pick]
-        if len(pick) >= 2:
-            break
+    fresh = [g for g in group if f"photoko:{g['galContentId']}" not in recent] or group
+    random.Random(notice.uid + mode).shuffle(fresh)
     got = []
-    for i, g in enumerate(pick[:k]):
-        f = out / f"photoko_{i}.jpg"
+    for i, g in enumerate(fresh[:k]):
+        f = out / f"photoko_{mode}_{i}.jpg"
         try:
             if not f.exists():
                 r = requests.get(g["galWebImageUrl"], timeout=(10, 30))
@@ -145,7 +146,7 @@ def _yongin_photos(post, notice, out: Path, k=3):
         except Exception as e:
             log.warning("포토코리아 사진 받기 실패: %s", type(e).__name__)
             f.unlink(missing_ok=True)
-    return got if len(got) >= 2 or (got and named) else []
+    return got
 
 
 def _permitted(post, notice, k=3):
@@ -170,33 +171,67 @@ def _permitted(post, notice, k=3):
     return [{"src": (ROOT / r["file"]).resolve().as_uri(), "file": r["file"], "account": r["account"]} for r in pick[:k]]
 
 
-def backdrops(post, notice, photos, out: Path, k=3, perm=True):
-    """릴스 배경 사진 고르기. ① 관광공사 묶음 글의 1유형 사진 ② 포토코리아 용인 사진(장소 일치 또는 계절 풍경)
-    ③ 주제별 CC0 사진 풀(참고 이미지). 최근에 쓴 사진은 피하고, 같은 글은 항상 같은 사진"""
-    own = [{"src": p["src"], "file": None} for p in photos if not p["keep"]]
-    if perm and notice.adapter not in ("money", "apt"):
-        pm = _permitted(post, notice, k)
-        if pm:   # 허락받은 사진이 첫 장면(썸네일), 모자라면 나머지 장면은 다른 사진으로
-            accs = list(dict.fromkeys("@" + p["account"] for p in pm))
-            rest, rc = backdrops(post, notice, photos, out, k - len(pm), perm=False) if len(pm) < k else ([], "")
-            return (pm + rest)[:k], "사진 " + " ".join(accs[:2]) + "(허락받아 사용)" + (" · " + rc if rc else "")
-    if len(own) < 2 and notice.adapter not in ("money", "apt"):
-        yp = _yongin_photos(post, notice, out, k)
-        if yp:
-            names = list(dict.fromkeys(re.sub(r"^용인\s*|_.*$", "", p["name"]) for p in yp))
-            return (own + yp)[:k], "사진 한국관광공사 포토코리아(" + "·".join(names[:2]) + ")"
+def _cc0(post, notice, k):
     try:
         pool = json.loads(POOL.read_text("utf8"))
     except (OSError, ValueError):
-        pool = []
+        return []
     season = SEASON.get(date.today().month, "")
     t = POOL_TOPIC.get(post.topic, post.topic)
     cand = [x for x in pool if x["topic"] == t and x.get("season", "") in ("", season) and (ROOT / x["file"]).exists()]
     fresh = [x for x in cand if x["file"] not in _recent_photos()] or cand
     import random
     random.Random(notice.uid).shuffle(fresh)
-    picked = own + [{"src": (ROOT / x["file"]).resolve().as_uri(), "file": x["file"]} for x in fresh]
-    return picked[:k], ("사진 한국관광공사(공공누리)" if own else "") or ("참고 이미지 CC0" if picked else "")
+    return [{"src": (ROOT / x["file"]).resolve().as_uri(), "file": x["file"]} for x in fresh[:k]]
+
+
+def backdrops(post, notice, photos, out: Path, k=3):
+    """릴스 배경 사진 2~3장을 우선순위대로 채움 (최근 12개 게시물에 쓴 사진은 피하고, 같은 글은 항상 같은 사진)
+    ① 원작자 허락받은 인스타 사진 ② 관광공사 묶음 글의 1유형 사진 ③ 용인시 보도자료 사진(이 글 자체 또는 같은 장소)
+    ④ 포토코리아 같은 장소 ⑤ 최근 45일 용인시 풍경·행사 사진 ⑥ 포토코리아 계절 풍경 ⑦ 주제별 CC0 참고 이미지
+    집값·전국 돈 정보 글은 특정 장소처럼 보이면 안 돼서 ⑦만."""
+    import random
+    from . import cityphotos
+    local = notice.adapter not in ("money", "apt")
+    city = ([], False)
+    if local:
+        try:
+            city = cityphotos.pick(notice, post.topic in SCENIC, _recent_photos(), random.Random(notice.uid), k)
+        except Exception as e:
+            log.warning("용인시 보도사진 고르기 실패: %s", type(e).__name__)
+
+    def permitted():
+        pm = _permitted(post, notice, k)
+        return pm, "사진 " + " ".join(dict.fromkeys("@" + p["account"] for p in pm)) + "(허락받아 사용)"
+
+    steps = [
+        permitted if local else None,
+        lambda: ([{"src": p["src"], "file": None} for p in photos if not p["keep"]], "사진 한국관광공사(공공누리)"),
+        (lambda: (cityphotos.fetch(city[0], out, k), "사진 용인특례시(공공누리 1유형)")) if local and city[1] else None,
+        (lambda: (_yongin_photos(post, notice, out, k, "named"), "사진 한국관광공사 포토코리아")) if local else None,
+        # 계절 풍경: 생활 글은 최근 용인시 사진 먼저, 놀거리는 포토코리아(관광지 사진이 더 어울림) 먼저
+        *([(lambda: (cityphotos.fetch(city[0], out, k), "사진 용인특례시(공공누리 1유형)")) if local and city[0] and not city[1] else None,
+           (lambda: (_yongin_photos(post, notice, out, k, "scenic"), "사진 한국관광공사 포토코리아")) if local else None][::1 if post.topic == "notice" else -1]),
+        lambda: (_cc0(post, notice, k), "참고 이미지 CC0"),
+    ]
+    picked, credits = [], []
+    for step in steps:
+        if step is None or len(picked) >= k:
+            continue
+        try:
+            got, label = step()
+        except Exception as e:   # 사진 출처 하나가 실패해도 다음 출처로
+            log.warning("배경 사진 출처 실패: %s", type(e).__name__)
+            continue
+        got = [g for g in got if g["src"] not in {p["src"] for p in picked}][:k - len(picked)]
+        if got:
+            if "포토코리아" in label:
+                names = list(dict.fromkeys(re.sub(r"^용인\s*|_.*$", "", g.get("name", "")) for g in got))
+                label += "(" + "·".join(n for n in names[:2] if n) + ")"
+            picked += got
+            credits.append(label)
+    # 출처는 실제로 쓴 것 전부 (공공누리 1유형·허락 사진은 출처 표시가 조건)
+    return picked[:k], " · ".join(dict.fromkeys(credits))
 
 
 def context(post, notice, out: Path) -> dict:
