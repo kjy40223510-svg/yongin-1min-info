@@ -1187,5 +1187,41 @@
   "rounds": 4,
   "media_id": "18149610973517060",
   "post_url": "https://www.instagram.com/reel/DgyWUX9B_Xt/"
+ },
+ {
+  "uid": "apt:trade:202611:41461",
+  "title": "[실거래] 처인구 11월 아파트 매매 203건 · 최고 7억 700만원",
+  "url": "https://rt.molit.go.kr/",
+  "status": "uploading",
+  "at": "2026-12-11T13:47:19",
+  "output": "20261211_134609_apt-trade-202611-41461",
+  "theme": "estate",
+  "forced": false
+ },
+ {
+  "uid": "apt:trade:202611:41461",
+  "title": "[실거래] 처인구 11월 아파트 매매 203건 · 최고 7억 700만원",
+  "url": "https://rt.molit.go.kr/",
+  "status": "posted",
+  "at": "2026-12-11T13:48:07",
+  "phrases": [
+   "처인구 집값이 궁금했다면 한 번 훑어봐요 🔍",
+   "가장 높았던 거래",
+   "보기 전에 알아둘 것",
+   "처인구 11월 아파트",
+   "최고 7억 700만원"
+  ],
+  "layout": "edition",
+  "hook_angle": "숫자",
+  "critic": 59,
+  "rounds": 4,
+  "visual": "photo-v3",
+  "photos": [
+   "assets/photos/home_08.jpg",
+   "assets/photos/home_25.jpg",
+   "assets/photos/home_05.jpg"
+  ],
+  "media_id": "18079921979751191",
+  "post_url": "https://www.instagram.com/reel/Dgy56yghMJ7/"
  }
 ]
