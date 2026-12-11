@@ -137,6 +137,8 @@ def run(a):
         return 0
     if not ranked:
         log.warning("새로 올릴 소식이 없습니다")
+        if not a.dry_run and not a.list and not a.uid:
+            pass_slot(hist, "새 소식 없음")
         return 0
     conn = None
     if not a.dry_run:   # 설정·간격 문제는 카피 생성 전에 확인
@@ -181,7 +183,17 @@ def run(a):
                  **cr, **res)
         log.info("업로드 완료 %s %s", res["media_id"], res["post_url"])
         cross_post(hist, n, out)
+    if not done and not failed and skipped and not a.dry_run and not a.uid:
+        pass_slot(hist, f"후보 {skipped}개 모두 약해서")
     return 0 if done or not failed else 1
+
+
+def pass_slot(hist, why):
+    """올릴 만한 소식이 없으면 억지로 채우지 않고 이 시간대를 비움 (gate.py가 몫을 채운 것으로 셈)"""
+    from types import SimpleNamespace
+    now = datetime.now()
+    hist.add(SimpleNamespace(uid=f"pass:{now:%Y%m%d%H}", title=f"(이번 시간 게시 안 함: {why})", url=""), "passed")
+    log.info("이번 시간대는 게시하지 않음: %s", why)
 
 
 def threads_cmd(a):

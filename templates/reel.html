@@ -53,13 +53,13 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0B0C0E}
 .r-src{position:absolute;left:72px;right:72px;top:262px;font-size:25px;text-shadow:0 1px 8px rgba(0,0,0,.6);font-weight:700;color:rgba(255,255,255,.72);z-index:4}
 </style></head><body>
 {% import "parts.html" as k with context %}
-{% set nf = post.facts|length %}{% set t3 = 1.8 %}{% set fd = 2.0 %}{% set t4 = t3 + fd * nf %}
+{% set nf = post.facts|length %}{% set t3 = tl.t3 %}{% set t4 = tl.t4 %}
 <div class="reel {{ layout }} {{ topic }}">
   {# 배경 사진: 장면마다 바꿔 끼우고 천천히 확대·이동 (data-w=보이는 구간, data-m=움직임 방향) #}
   {% for b in bgs %}<img class="bgp" src="{{ b.src }}" data-w="{{ b.a }},{{ b.b }}" data-m="{{ loop.index0 % 3 }}">{% endfor %}
   <div class="veil"></div><div class="dim" id="dim"></div><div class="grain"></div>
 
-  {# 0~1.8초: 썸네일형 후킹. 사진 위 하단 1/3에 굵은 흰 글씨 + 핵심어 하나를 화면 폭만큼 #}
+  {# 0~t3(1.8초 이상, 목소리 길이에 맞춤): 썸네일형 후킹. 사진 위 하단 1/3에 굵은 흰 글씨 + 핵심어 하나를 화면 폭만큼 #}
   <div class="st hook low" data-a="0,{{ t3 }},up">
     {% if post.cover_emoji %}<div class="sticker" data-a="0,0,stick">{{ post.cover_emoji }}</div>{% endif %}
     <div data-a="0,0,pop">{{ k.kicker(label) }}</div>
@@ -67,16 +67,16 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0B0C0E}
     {% if post.hashtags %}<div class="tagchip" data-a="0,0,pop">{{ post.hashtags[0] if post.hashtags[0].startswith('#') else '#' ~ post.hashtags[0] }}</div>{% endif %}
   </div>
 
-  {# 1.8초~: 핵심 정보 한 장면에 하나 #}
-  {% for f in post.facts %}{% set a = t3 + fd * loop.index0 %}
-  <div class="st fact" data-a="{{ a }},{{ a + fd }},up">
+  {# t3~t4: 핵심 정보 한 장면에 하나 #}
+  {% for f in post.facts %}{% set a = tl.fs[loop.index0] %}{% set z = tl.fs[loop.index0 + 1] if not loop.last else t4 %}
+  <div class="st fact" data-a="{{ a }},{{ z }},up">
     {% if layout == 'guide' %}{% for ph in photos if ph.name and (ph.name in f.value or ph.name in f.label or f.label in ph.name) %}{% if loop.first %}<div class="frame" data-a="{{ a + 0.1 }},0,pop"><img src="{{ ph.src }}"></div>{% endif %}{% endfor %}{% endif %}
     <div class="fno">{{ '%02d'|format(loop.index) }} <em>/ {{ '%02d'|format(nf) }}</em></div>
     <div class="flabel" data-a="{{ a + 0.1 }},0,pop">{{ f.emoji ~ ' ' if f.emoji }}{{ f.label }}</div>
     <div class="fval" data-a="{{ a + 0.25 }},0,left">{{ k.hl(f.value) }}</div>
   </div>{% endfor %}
 
-  {# 마지막 2.8초: 어두운 장으로 전환, 체크 + 저장·팔로우 #}
+  {# t4~끝(2.8초 이상): 어두운 장으로 전환, 체크 + 저장·팔로우 #}
   <div class="endbg" data-a="{{ t4 }},99,fade"></div>
   <div class="st end" data-a="{{ t4 }},99,up">
     {{ k.kicker('CHECK') }}
@@ -89,7 +89,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0B0C0E}
   <div class="r-src">출처 {{ source }}{% if credit %} · {{ credit }}{% endif %} · {{ handle }}</div>
 </div>
 <script>
-const DUR = {{ t4 + 2.8 }}, T3 = {{ t3 }}, T4 = {{ t4 }};
+const DUR = {{ tl.dur }}, T3 = {{ t3 }}, T4 = {{ t4 }};
 const els = [...document.querySelectorAll('[data-a]')].map(e => { const [a, b, k] = e.dataset.a.split(','); return {e, a: +a, b: +b, k}; });
 const bgs = [...document.querySelectorAll('.bgp')].map(e => { const [a, b] = e.dataset.w.split(','); return {e, a: +a, b: +b, m: +e.dataset.m}; });
 const cl = x => Math.max(0, Math.min(1, x)), out = p => 1 - Math.pow(1 - p, 3);

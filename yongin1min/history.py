@@ -24,7 +24,7 @@ class History:
     def seen(self, n) -> bool:
         today = datetime.now().date().isoformat()
         return any((r["uid"] == n.uid and (r["status"] != "failed" or r["at"].startswith(today)))
-                   or (r["status"] not in ("skipped", "failed") and similar(r["title"], n.title)) for r in self.rows[-300:])
+                   or (r["status"] not in ("skipped", "failed", "passed") and similar(r["title"], n.title)) for r in self.rows[-300:])
 
     def add(self, n, status: str, **extra):
         self.rows.append({"uid": n.uid, "title": n.title, "url": n.url, "status": status,

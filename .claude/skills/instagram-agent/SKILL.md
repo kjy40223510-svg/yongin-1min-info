@@ -5,7 +5,7 @@ description: Operate the @yongin_1min_info Instagram pipeline in this repo — c
 
 # Instagram agent · 용인 1분정보
 
-Reels go out 3 times a day (07:30, 12:00, 20:30 KST) from GitHub Actions (`.github/workflows/post.yml`, `gate.py`). The PC does not need to be on. Don't schedule anything on the PC, because that would post twice.
+Reels go out up to 2 times a day (12:00, 20:30 KST; a slot is left empty and logged as `passed` when every candidate is weak — usefulness < 5 or critic < 72) from GitHub Actions (`.github/workflows/post.yml`, `gate.py`). The PC does not need to be on. Don't schedule anything on the PC, because that would post twice.
 
 ## Hard rules (never relax)
 - **Facts only.** Every field needs verbatim source quotes, and every number must appear in those quotes (`quality.grounding`). A separate LLM check (`copywriter.verify`) must also pass. If it fails, don't post.

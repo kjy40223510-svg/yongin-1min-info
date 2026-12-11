@@ -49,7 +49,8 @@ AI 티 금지(korean-humanizer 원칙): 번역체(~을 통해, ~에 대한, ~에
 
 
 log = logging.getLogger("yongin")
-MIN_USEFULNESS = 4   # 주민에게 실제 도움이 되는 소식만 게시
+FLOOR = 72          # 심사 점수 게시 하한 (PASS 미만이라도 이 점수 이상이면 최고점 초안 게시)
+MIN_USEFULNESS = 5   # 12/11부터 5만: 용인 20~40대 다수가 멈춰 볼 소식만 (4점 소규모 프로그램은 건너뜀)
 
 
 class Skip(Exception):
@@ -155,6 +156,8 @@ def write(n, tries=4, avoid=(), layout="edition"):
         crit_rounds += 1
         feedback = critic.feedback(c)
     if best:
+        if best[0] < FLOOR:   # 하루 2개로 줄였으니 약한 초안은 올리지 않고 다음 소식으로
+            raise Skip(f"심사 {best[0]}점, 게시 하한 {FLOOR}점 미달")
         if best[0] < critic.PASS:
             log.info("심사 %d점으로 %d점 미달이지만 재작성 한도에 도달해 최고점 초안 사용", best[0], critic.PASS)
         return best[1]

@@ -234,7 +234,7 @@ def backdrops(post, notice, photos, out: Path, k=3):
     return picked[:k], " · ".join(dict.fromkeys(credits))
 
 
-def context(post, notice, out: Path) -> dict:
+def context(post, notice, out: Path, tl=None) -> dict:
     out.mkdir(parents=True, exist_ok=True)
     layout = layout_of(notice)
     photos = _photos(notice, out) if layout == "guide" else []
@@ -246,10 +246,12 @@ def context(post, notice, out: Path) -> dict:
     label = {"money": "용인 사람 돈 정보", "apt": "용인 집값 실거래", "gov24": "용인 사람 혜택"}.get(notice.adapter) or NAMES[post.topic]
     bg, credit = backdrops(post, notice, photos, out)
     # 장면별 배경: 1장 후킹+상황(0~6초), 나머지는 정보 장면을 나눠 맡음
-    t4 = 1.8 + 2.0 * len(post.facts)
-    cuts = [0, 1.8] + ([1.8 + (t4 - 1.8) / 2] if len(bg) > 2 else []) + [t4 + 0.5]
+    from .voice import timeline
+    tl = tl or timeline(len(post.facts))
+    t3, t4 = tl["t3"], tl["t4"]
+    cuts = [0, t3] + ([t3 + (t4 - t3) / 2] if len(bg) > 2 else []) + [t4 + 0.5]
     bgs = [dict(src=b["src"], file=b["file"], a=round(cuts[i], 2), b=round(cuts[i + 1], 2)) for i, b in enumerate(bg[:len(cuts) - 1])]
-    return dict(post=post, topic=post.topic, layout=layout, names=NAMES, label=label, source=notice.source, handle=HANDLE,
+    return dict(post=post, tl=tl, topic=post.topic, layout=layout, names=NAMES, label=label, source=notice.source, handle=HANDLE,
                 bgs=bgs, credit=credit, issue=_issue(), day=f"{date.today():%m.%d}", photos=photos, count=count, unit=unit,
                 cover_photo=next((p["src"] for p in photos if not p["keep"]), None),
                 css=(ROOT / "templates/themes.css").read_text("utf8"),

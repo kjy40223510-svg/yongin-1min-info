@@ -56,7 +56,7 @@ class Verdict(BaseModel):
 
 class Post(BaseModel):
     skip_reason: str = Field(default="", description="이미 끝난 일정이거나, 시정 홍보라 주민에게 실익이 없거나, 선착순·인원 제한 모집이 이미 시작되어 마감 여부를 알 수 없거나, 본문만으로 정보가 부족하면 그 이유. 올릴 만하면 빈 문자열")
-    usefulness: int = Field(default=5, description="인스타를 보는 용인의 20~40대에게 얼마나 유용하거나 흥미로운지 1~5. 5: 용인 청약·분양·임대 일정, 교통·개발 변화, 청년·신혼·육아 지원금, 주말에 갈 만한 축제·공연·전시·나들이·맛집. 4: 곧 신청·참여할 수 있는 무료·저가 프로그램. 3: 알아두면 좋은 정도. 2: 일부만 해당하거나 고령층 위주 소식. 1: 시정 홍보·캠페인. 후하게 주지 않기")
+    usefulness: int = Field(default=5, description="인스타를 보는 용인의 20~40대에게 얼마나 유용하거나 흥미로운지 1~5. 5: 용인 청약·분양·임대 일정, 교통·개발 변화, 청년·신혼·육아 지원금, 주말에 갈 만한 축제·공연·전시·나들이·맛집. 4: 곧 신청·참여할 수 있는 무료·저가 프로그램, 정원 수십 명 이하 강좌·모집, 특정 소수(자립준비청년 등)만 해당하는 지원. 3: 알아두면 좋은 정도. 2: 일부만 해당하거나 고령층 위주 소식. 1: 시정 홍보·캠페인. 후하게 주지 않기")
     topic: Literal["home", "play", "food", "money", "move", "notice"] = Field(description="home 집·청약·분양 / play 공연·축제·나들이 / food 맛집·카페·먹거리 / money 지원금·혜택·무료 / move 교통·개발 / notice 그 밖의 생활소식")
     cover_emoji: str = Field(description="표지에 크게 들어갈 이모지 1~2개 (숫자 이모지 금지)")
     hook_options: List[HookOption] = Field(default_factory=list, description="표지 후킹 후보 정확히 3개. 서로 다른 angle로")

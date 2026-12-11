@@ -7,7 +7,7 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-SLOTS = ((7, 30), (12, 0), (20, 30))   # 출근길·점심·밤 피크
+SLOTS = ((12, 0), (20, 30))   # 점심·밤 피크. 12/11부터 하루 2개(98% 건너뛰기 → 양보다 질)
 DAY_START = 6      # 새벽 수동 게시는 하루 몫에서 제외
 MAX_TRIES = 5      # 결과가 불확실한 업로드가 반복될 때의 상한
 HISTORY = Path(__file__).parent / "data/posted_history.json"
@@ -19,7 +19,8 @@ def today(rows, now):
            and datetime.fromisoformat(r["at"]).hour >= DAY_START]
     forced = {r["uid"] for r in rows if r.get("forced")}
     count = lambda s: sum(r["status"] == s and r["uid"] not in forced for r in day)
-    return count("posted"), count("uploading")
+    # passed: 올릴 만한 소재가 없어 그 시간대를 일부러 비운 기록 → 몫을 채운 것으로 셈 (누락 알림 안 함)
+    return count("posted") + count("passed"), count("uploading")
 
 
 def due(rows, now):

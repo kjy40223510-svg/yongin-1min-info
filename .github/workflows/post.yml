@@ -26,6 +26,8 @@ jobs:
       DATA_GO_KR_SERVICE_KEY: ${{ secrets.DATA_GO_KR_SERVICE_KEY }}
       THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}   # 없으면 Threads는 건너뜀
       THREADS_KEY: ${{ secrets.THREADS_KEY }}   # 자동 갱신 토큰 복호화 키
+      TYPECAST_API_KEY: ${{ secrets.TYPECAST_API_KEY }}     # 없으면 내레이션 없이 배경음악만
+      TYPECAST_VOICE_ID: ${{ secrets.TYPECAST_VOICE_ID }}
     steps:
       - uses: actions/checkout@v4
       - id: gate

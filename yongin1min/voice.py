@@ -1,0 +1,96 @@
+"""Typecast 목소리 내레이션 (선택). TYPECAST_API_KEY·TYPECAST_VOICE_ID가 있으면 표지·사실·마무리를 한 줄씩 읽고,
+장면 길이를 목소리 길이에 맞춘다. 키가 없거나 API가 실패하면 None → 기존처럼 배경음악만.
+
+근거: 첫 화면 건너뛰기 98%·평균 시청 1초(12/9 인사이트). 글자만 있는 화면은 공지문처럼 보여 넘기므로
+첫 1초에 말로 대상·이득을 들려 준다."""
+import base64
+import logging
+import os
+import re
+import subprocess
+from pathlib import Path
+
+import imageio_ffmpeg
+import requests
+
+log = logging.getLogger(__name__)
+URL = "https://api.typecast.ai/v1/text-to-speech/with-timestamps"
+MIN_COVER, MIN_FACT, MIN_END = 1.8, 2.0, 2.8
+EMOJI = re.compile("[\U0001F000-\U0001FFFF☀-➿️‍]")
+
+
+def speakable(t: str) -> str:
+    """화면 글자를 읽기 좋은 말로 (뜻은 그대로, 기호만 바꿈)"""
+    t = EMOJI.sub("", t)
+    t = re.sub(r"['\"‘’“”*]", "", t)   # 화면 강조 표시('…')는 읽지 않음
+    t = re.sub(r"(\d{1,2})/(\d{1,2})", r"\1월 \2일", t)
+    t = t.replace("㎡", "제곱미터").replace("%", "퍼센트").replace("~", " 에서 ").replace("→", " ")
+    t = re.sub(r"[()\[\]「」『』]", " ", t).replace("·", ", ").replace("/", ", ")
+    return re.sub(r"\s+", " ", t).strip(" ,")
+
+
+def lines(post) -> list[str]:
+    head = ". ".join(l.strip() for l in post.headline if l.strip())
+    # 사실은 화면 값의 첫 마디만 읽음(쉼표·괄호 뒤 보충은 화면으로). 전체 12~16초 목표
+    # ", "·괄호·" - "에서 자름 (5,000처럼 숫자 속 쉼표는 자르지 않음), 강조 따옴표는 먼저 제거
+    first = lambda v: re.split(r",\s|\(|\s-\s", re.sub(r"['\"‘’“”]", "", v))[0].strip()
+    facts = [f"{f.label}, {first(f.value)}" if f.label and f.label not in f.value else first(f.value) for f in post.facts]
+    return [speakable(x) for x in [head, *facts]]
+
+
+def _dur(path: Path) -> float:
+    err = subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-i", str(path)], capture_output=True, text=True, errors="ignore").stderr
+    h, m, s = re.search(r"Duration: (\d+):(\d+):([\d.]+)", err).groups()
+    return int(h) * 3600 + int(m) * 60 + float(s)
+
+
+def _tts(key, voice, text, out: Path):
+    body = {"voice_id": voice, "text": text, "model": os.getenv("TYPECAST_MODEL", "ssfm-v31"), "language": "kor",
+            "prompt": {"emotion_type": "preset", "emotion_preset": os.getenv("TYPECAST_EMOTION", "toneup"),
+                       "emotion_intensity": float(os.getenv("TYPECAST_INTENSITY", "1.2"))},
+            "output": {"audio_pitch": 0, "audio_tempo": float(os.getenv("TYPECAST_TEMPO", "1.3")), "audio_format": "mp3"}}
+    r = requests.post(URL, params={"granularity": "word"}, headers={"X-API-KEY": key}, json=body, timeout=120)
+    if r.status_code >= 400:
+        raise RuntimeError(f"Typecast {r.status_code}: {r.text[:200]}")
+    out.write_bytes(base64.b64decode(r.json()["audio"]))
+
+
+def timeline(n_facts: int, durs=None) -> dict:
+    """장면 시작 시각. durs(목소리 길이)가 있으면 장면이 목소리보다 짧지 않게 늘림"""
+    d = (durs or [0.0] * (n_facts + 1)) + [0.0]   # 마무리 장면은 목소리 없이 음악만
+    t3 = max(MIN_COVER, d[0] + 0.35)
+    fs, t = [], t3
+    for i in range(n_facts):
+        fs.append(round(t, 2))
+        t += max(MIN_FACT, d[i + 1] + 0.35)
+    t4 = round(t, 2)
+    return {"t3": round(t3, 2), "fs": fs, "t4": t4, "dur": round(t4 + max(MIN_END, d[-1] + 0.9), 2)}
+
+
+def narrate(post, out: Path):
+    """(timeline, 내레이션 wav) 또는 (기본 timeline, None)"""
+    key, voice = os.getenv("TYPECAST_API_KEY"), os.getenv("TYPECAST_VOICE_ID")
+    if not (key and voice):
+        return timeline(len(post.facts)), None
+    try:
+        segs = []
+        for i, text in enumerate(lines(post)):
+            f = out / f"voice_{i}.mp3"
+            _tts(key, voice, text, f)
+            segs.append(f)
+        durs = [_dur(f) for f in segs]
+        tl = timeline(len(post.facts), durs)
+        starts = [0.05] + [a + 0.15 for a in tl["fs"]]
+        ff = [imageio_ffmpeg.get_ffmpeg_exe(), "-y", "-loglevel", "error"]
+        for f in segs:
+            ff += ["-i", str(f)]
+        mix = "".join(f"[{i}:a]adelay={int(s * 1000)}:all=1[v{i}];" for i, s in enumerate(starts))
+        mix += "".join(f"[v{i}]" for i in range(len(segs))) + f"amix=inputs={len(segs)}:normalize=0,apad=whole_dur={tl['dur']}[a]"
+        wav = out / "voice.wav"
+        subprocess.run(ff + ["-filter_complex", mix, "-map", "[a]", "-ar", "48000", "-t", str(tl["dur"]), str(wav)], check=True)
+        (out / "narration.txt").write_text("\n".join(lines(post)), "utf8")
+        log.info("내레이션 %d줄, %.1f초", len(segs), tl["dur"])
+        return tl, wav
+    except Exception as e:   # 목소리가 없어도 게시는 계속
+        log.warning("내레이션 실패, 배경음악만 사용: %s", e)
+        return timeline(len(post.facts)), None
