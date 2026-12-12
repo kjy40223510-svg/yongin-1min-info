@@ -1337,5 +1337,42 @@
   ],
   "media_id": "18021745313994145",
   "post_url": "https://www.instagram.com/reel/Dgzr9TYsTSU/"
+ },
+ {
+  "uid": "gov24:405000000689",
+  "title": "[용인 혜택] 용인시 임신지원금 지급",
+  "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2126401&bnefType=all&svcId=405000000689",
+  "status": "uploading",
+  "at": "2026-12-12T12:37:03",
+  "output": "20261212_123540_gov24-405000000689",
+  "theme": "benefit",
+  "forced": false
+ },
+ {
+  "uid": "gov24:405000000689",
+  "title": "[용인 혜택] 용인시 임신지원금 지급",
+  "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2126401&bnefType=all&svcId=405000000689",
+  "status": "posted",
+  "at": "2026-12-12T12:37:54",
+  "phrases": [
+   "준비할 게 많은 시기라 이런 지원은 알아둘수록 든든하죠 🍀",
+   "누가, 언제, 얼마",
+   "헛걸음 막는 체크",
+   "임신 중인 용인 친구가 있으면 태그하거나 보내 주세요. (출처: 정부24 보조금24)",
+   "출산 전에 안 하면",
+   "30만원 못 받아요"
+  ],
+  "layout": "edition",
+  "hook_angle": "손해회피",
+  "critic": 79,
+  "rounds": 3,
+  "visual": "photo-v3+voice",
+  "photos": [
+   "assets/photos/money_01.jpg",
+   "assets/photos/money_39.jpg",
+   "assets/photos/money_27.jpg"
+  ],
+  "media_id": "18138837784815750",
+  "post_url": "https://www.instagram.com/reel/Dg1WruKA5Jf/"
  }
 ]
