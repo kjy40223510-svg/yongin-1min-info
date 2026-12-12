@@ -1437,5 +1437,54 @@
   "url": "https://www.yongin.go.kr/partInfo/cultureArt/BD_selectCultureArt.do?q_showIdx=16983&q_year=2026&q_month=12",
   "status": "skipped",
   "at": "2026-12-12T21:48:51"
+ },
+ {
+  "uid": "money:hometown-donation",
+  "title": "[돈 정보] 고향사랑기부제 세액공제",
+  "url": "https://news.seoul.go.kr/gov/archives/572559",
+  "status": "skipped",
+  "at": "2026-12-12T22:29:38"
+ },
+ {
+  "uid": "money:eitc",
+  "title": "[돈 정보] 근로장려금 대상·금액",
+  "url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=2452&cntntsId=7783",
+  "status": "skipped",
+  "at": "2026-12-12T22:33:01"
+ },
+ {
+  "uid": "yongin:20261211075024864",
+  "title": "용인특례시, ‘처인구청 이전 이후 기존 부지 활용 아이디어 공모전’ 수상작 선정",
+  "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261211075024864",
+  "status": "skipped",
+  "at": "2026-12-12T22:33:35"
+ },
+ {
+  "uid": "culture:16911",
+  "title": "[공연·전시] 연극 <꽃의 비밀>",
+  "url": "https://www.yongin.go.kr/partInfo/cultureArt/BD_selectCultureArt.do?q_showIdx=16911&q_year=2026&q_month=12",
+  "status": "skipped",
+  "at": "2026-12-12T22:34:00"
+ },
+ {
+  "uid": "culture:16984",
+  "title": "[공연·전시] 제2회 처인묵우회 수묵화, 사군자",
+  "url": "https://www.yongin.go.kr/partInfo/cultureArt/BD_selectCultureArt.do?q_showIdx=16984&q_year=2026&q_month=12",
+  "status": "skipped",
+  "at": "2026-12-12T22:35:26"
+ },
+ {
+  "uid": "culture:16632",
+  "title": "[공연·전시] 시간이 머무는 순간",
+  "url": "https://www.yongin.go.kr/partInfo/cultureArt/BD_selectCultureArt.do?q_showIdx=16632&q_year=2026&q_month=12",
+  "status": "skipped",
+  "at": "2026-12-12T22:35:57"
+ },
+ {
+  "uid": "culture:16876",
+  "title": "[공연·전시] 연극 처인성 전투",
+  "url": "https://www.yongin.go.kr/partInfo/cultureArt/BD_selectCultureArt.do?q_showIdx=16876&q_year=2026&q_month=12",
+  "status": "skipped",
+  "at": "2026-12-12T22:38:19"
  }
 ]
