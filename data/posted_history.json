@@ -1374,5 +1374,68 @@
   ],
   "media_id": "18138837784815750",
   "post_url": "https://www.instagram.com/reel/Dg1WruKA5Jf/"
+ },
+ {
+  "uid": "money:card-cashback-2026-12",
+  "title": "[돈 정보] 12월 카드 발급 캐시백 카드사별 실제 금액 비교",
+  "url": "https://www.card-gorilla.com/event/detail/2 (신한, 심의필 제2026-C1h-14567호)",
+  "status": "skipped",
+  "at": "2026-12-12T21:36:35"
+ },
+ {
+  "uid": "money:pension-irp-credit",
+  "title": "[돈 정보] 연금저축·IRP 세액공제",
+  "url": "https://gonggam.korea.kr/newsContentView.es?mid=a12503000000&news_id=18ef0f6e-14d5-4ee6-bf9e-dab7924323a2&nPage=418&b_list=9",
+  "status": "failed",
+  "at": "2026-12-12T21:39:28"
+ },
+ {
+  "uid": "money:card-deduction",
+  "title": "[돈 정보] 신용카드 vs 체크카드 소득공제",
+  "url": "https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?nttSn=1463&mi=15559",
+  "status": "skipped",
+  "at": "2026-12-12T21:39:55"
+ },
+ {
+  "uid": "money:marriage-tax-credit",
+  "title": "[돈 정보] 결혼세액공제 혼인신고 기한",
+  "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148936697",
+  "status": "skipped",
+  "at": "2026-12-12T21:41:09"
+ },
+ {
+  "uid": "culture:16991",
+  "title": "[공연·전시] 창작뮤지컬 <바둑이와 세리>",
+  "url": "https://www.yongin.go.kr/partInfo/cultureArt/BD_selectCultureArt.do?q_showIdx=16991&q_year=2026&q_month=12",
+  "status": "skipped",
+  "at": "2026-12-12T21:43:22"
+ },
+ {
+  "uid": "suji:NDI2MDgg",
+  "title": "상현1동 2027년 임신지원금 지원 안내(지원금 변경 안내)",
+  "url": "https://www.sujigu.go.kr/lmth/03com02.asp?no=NDI2MDgg",
+  "status": "failed",
+  "at": "2026-12-12T21:46:20"
+ },
+ {
+  "uid": "giheung:MTIwMzQw",
+  "title": "신갈동 ‘26년 2차 매입임대주택 예비입주자 모...",
+  "url": "https://www.giheunggu.go.kr/_lmth/03_board/board_0701.asp?mode=view&board_idx=MTIwMzQw&page=1",
+  "status": "skipped",
+  "at": "2026-12-12T21:46:41"
+ },
+ {
+  "uid": "yongin:20261212090129390",
+  "title": "2027년 용인시기후변화체험교육센터 기후해설사 모집",
+  "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261212090129390",
+  "status": "skipped",
+  "at": "2026-12-12T21:47:11"
+ },
+ {
+  "uid": "culture:16983",
+  "title": "[공연·전시] With You,",
+  "url": "https://www.yongin.go.kr/partInfo/cultureArt/BD_selectCultureArt.do?q_showIdx=16983&q_year=2026&q_month=12",
+  "status": "skipped",
+  "at": "2026-12-12T21:48:51"
  }
 ]
