@@ -34,7 +34,9 @@ def lines(post) -> list[str]:
     # 사실은 화면 값의 첫 마디만 읽음(쉼표·괄호 뒤 보충은 화면으로). 전체 12~16초 목표
     # ", "·괄호·" - "에서 자름 (5,000처럼 숫자 속 쉼표는 자르지 않음), 강조 따옴표는 먼저 제거
     first = lambda v: re.split(r",\s|\(|\s-\s", re.sub(r"['\"‘’“”]", "", v))[0].strip()
-    facts = [f"{f.label}, {first(f.value)}" if f.label and f.label not in f.value else first(f.value) for f in post.facts]
+    # 이름표는 짧을 때만 같이 읽음 (길면 화면 칩으로 충분, 12/13 연금저축 릴스 22초 → 목표 12~18초)
+    say = lambda f: f"{f.label}, {first(f.value)}" if f.label and f.label not in f.value and len(f.label + first(f.value)) <= 20 else first(f.value)
+    facts = [say(f) for f in post.facts]
     return [speakable(x) for x in [head, *facts]]
 
 
@@ -48,7 +50,7 @@ def _tts(key, voice, text, out: Path):
     body = {"voice_id": voice, "text": text, "model": os.getenv("TYPECAST_MODEL", "ssfm-v31"), "language": "kor",
             "prompt": {"emotion_type": "preset", "emotion_preset": os.getenv("TYPECAST_EMOTION", "toneup"),
                        "emotion_intensity": float(os.getenv("TYPECAST_INTENSITY", "1.2"))},
-            "output": {"audio_pitch": 0, "audio_tempo": float(os.getenv("TYPECAST_TEMPO", "1.3")), "audio_format": "mp3"}}
+            "output": {"audio_pitch": 0, "audio_tempo": float(os.getenv("TYPECAST_TEMPO", "1.35")), "audio_format": "mp3"}}
     r = requests.post(URL, params={"granularity": "word"}, headers={"X-API-KEY": key}, json=body, timeout=120)
     if r.status_code >= 400:
         raise RuntimeError(f"Typecast {r.status_code}: {r.text[:200]}")
