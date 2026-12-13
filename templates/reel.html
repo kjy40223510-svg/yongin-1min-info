@@ -25,7 +25,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0B0C0E}
 .sticker{font-size:170px;line-height:1;align-self:flex-start;margin-bottom:22px;filter:drop-shadow(0 10px 22px rgba(0,0,0,.45));transform-origin:30% 80%}
 .r-hook{margin-top:26px;text-shadow:0 4px 26px rgba(0,0,0,.55)}
 .r-hook span{display:block}
-.r-hook .setup{font-size:100px;font-weight:900;line-height:1.12;letter-spacing:-.06em;text-wrap:balance}
+.r-hook .setup{font-size:100px;font-weight:900;line-height:1.12;letter-spacing:-.06em;white-space:nowrap}
 .r-hook .punch{font-size:330px;font-weight:900;line-height:1;letter-spacing:-.075em;color:var(--pop);white-space:nowrap;margin:6px 0 14px}
 .tagchip{align-self:flex-start;margin-top:34px;font-size:44px;font-weight:800;padding:16px 30px;border-radius:99px;background:var(--pop);color:#0B0C0E;letter-spacing:-.02em}
 /* 상황 한 줄: 반투명 판 위에 */
@@ -125,6 +125,11 @@ function setT(t) {
 // 글자 맞춤: 핵심어는 한 줄, 각 장면은 안전영역 안에 들어오게 축소
 function fit() {
   setT(99);
+  document.querySelectorAll('.r-hook .setup').forEach(h => {
+    let s = 100; const w = h.parentElement.clientWidth;
+    while (s > 56 && h.scrollWidth > w) { s -= 4; h.style.fontSize = s + 'px'; }
+    if (h.scrollWidth > w) { h.style.whiteSpace = 'normal'; }
+  });
   document.querySelectorAll('.r-hook .punch').forEach(h => {
     let s = 330; const w = h.parentElement.clientWidth;
     while (s > 110 && h.scrollWidth > w) { s -= 6; h.style.fontSize = s + 'px'; }

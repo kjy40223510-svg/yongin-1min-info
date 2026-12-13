@@ -57,7 +57,7 @@ def _tts(key, voice, text, out: Path):
     out.write_bytes(base64.b64decode(r.json()["audio"]))
 
 
-def timeline(n_facts: int, durs=None) -> dict:
+def timeline(n_facts: int, durs=None, end=None) -> dict:
     """장면 시작 시각. durs(목소리 길이)가 있으면 장면이 목소리보다 짧지 않게 늘림"""
     d = (durs or [0.0] * (n_facts + 1)) + [0.0]   # 마무리 장면은 목소리 없이 음악만
     t3 = max(MIN_COVER, d[0] + 0.35)
@@ -66,14 +66,14 @@ def timeline(n_facts: int, durs=None) -> dict:
         fs.append(round(t, 2))
         t += max(MIN_FACT, d[i + 1] + 0.35)
     t4 = round(t, 2)
-    return {"t3": round(t3, 2), "fs": fs, "t4": t4, "dur": round(t4 + max(MIN_END, d[-1] + 0.9), 2)}
+    return {"t3": round(t3, 2), "fs": fs, "t4": t4, "dur": round(t4 + max(end or MIN_END, d[-1] + 0.9), 2)}
 
 
-def narrate(post, out: Path):
+def narrate(post, out: Path, end=None):
     """(timeline, 내레이션 wav) 또는 (기본 timeline, None)"""
     key, voice = os.getenv("TYPECAST_API_KEY"), os.getenv("TYPECAST_VOICE_ID")
     if not (key and voice):
-        return timeline(len(post.facts)), None
+        return timeline(len(post.facts), end=end), None
     try:
         segs = []
         for i, text in enumerate(lines(post)):
@@ -81,7 +81,7 @@ def narrate(post, out: Path):
             _tts(key, voice, text, f)
             segs.append(f)
         durs = [_dur(f) for f in segs]
-        tl = timeline(len(post.facts), durs)
+        tl = timeline(len(post.facts), durs, end)
         starts = [0.05] + [a + 0.15 for a in tl["fs"]]
         ff = [imageio_ffmpeg.get_ffmpeg_exe(), "-y", "-loglevel", "error"]
         for f in segs:
@@ -95,4 +95,4 @@ def narrate(post, out: Path):
         return tl, wav
     except Exception as e:   # 목소리가 없어도 게시는 계속
         log.warning("내레이션 실패, 배경음악만 사용: %s", e)
-        return timeline(len(post.facts)), None
+        return timeline(len(post.facts), end=end), None
