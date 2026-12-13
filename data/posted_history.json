@@ -1486,5 +1486,42 @@
   "url": "https://www.yongin.go.kr/partInfo/cultureArt/BD_selectCultureArt.do?q_showIdx=16876&q_year=2026&q_month=12",
   "status": "skipped",
   "at": "2026-12-12T22:38:19"
+ },
+ {
+  "uid": "money:pension-irp-credit",
+  "title": "[돈 정보] 연금저축·IRP 세액공제",
+  "url": "https://gonggam.korea.kr/newsContentView.es?mid=a12503000000&news_id=18ef0f6e-14d5-4ee6-bf9e-dab7924323a2&nPage=418&b_list=9",
+  "status": "uploading",
+  "at": "2026-12-13T12:37:54",
+  "output": "20261213_123635_money-pension-irp-credit",
+  "theme": "benefit",
+  "forced": false
+ },
+ {
+  "uid": "money:pension-irp-credit",
+  "title": "[돈 정보] 연금저축·IRP 세액공제",
+  "url": "https://gonggam.korea.kr/newsContentView.es?mid=a12503000000&news_id=18ef0f6e-14d5-4ee6-bf9e-dab7924323a2&nPage=418&b_list=9",
+  "status": "posted",
+  "at": "2026-12-13T12:38:44",
+  "phrases": [
+   "연말이 다가오면 슬슬 따져보게 되죠 🤔",
+   "한도와 공제율",
+   "넣기 전에 확인",
+   "연금저축이나 IRP를 넣고 있는 용인 친구에게 보내 주세요. (출처: 대한민국 정책브리핑·금융감독원)",
+   "연금저축+IRP 합치면",
+   "연 900만 원까지"
+  ],
+  "layout": "edition",
+  "hook_angle": "숫자",
+  "critic": 70,
+  "rounds": 3,
+  "visual": "photo-v3+voice",
+  "photos": [
+   "assets/photos/money_16.jpg",
+   "assets/photos/money_38.jpg",
+   "assets/photos/money_19.jpg"
+  ],
+  "media_id": "18147436081721172",
+  "post_url": "https://www.instagram.com/reel/Dg37kpKTo9M/"
  }
 ]
