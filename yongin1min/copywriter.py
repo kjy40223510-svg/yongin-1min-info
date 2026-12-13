@@ -8,6 +8,8 @@ import tempfile
 from datetime import date
 from pathlib import Path
 
+from pydantic import ValidationError
+
 from . import critic, quality
 from .config import MODEL, env
 from .models import Post, Verdict
@@ -49,8 +51,8 @@ AI 티 금지(korean-humanizer 원칙): 번역체(~을 통해, ~에 대한, ~에
 
 
 log = logging.getLogger("yongin")
-FLOOR = 72          # 심사 점수 게시 하한 (PASS 미만이라도 이 점수 이상이면 최고점 초안 게시)
-MIN_USEFULNESS = 5   # 12/11부터 5만: 용인 20~40대 다수가 멈춰 볼 소식만 (4점 소규모 프로그램은 건너뜀)
+FLOOR = 65          # 심사 점수 게시 하한 (PASS 미만이라도 이 점수 이상이면 최고점 초안 게시)
+MIN_USEFULNESS = 4   # 12/11 하루 5로 올렸다가 12/12 밤 후보가 전부 걸러져 누락 → 4로 되돌림 (편집장 순위가 5점짜리를 먼저 고름)
 
 
 class Skip(Exception):
@@ -73,6 +75,16 @@ def _ask(system, prompt, model_cls):
     exe = shutil.which("claude")
     if not exe:
         raise RuntimeError("ANTHROPIC_API_KEY도 claude CLI도 없어 카피를 만들 수 없습니다")
+    for attempt in range(3):   # 가끔 JSON이 깨져 옴(12/12 밤 2건) → 같은 요청을 다시
+        try:
+            return _ask_cli(exe, system, prompt, model_cls)
+        except ValidationError as e:
+            if attempt == 2:
+                raise
+            log.warning("응답 JSON 오류, 다시 요청 (%d/2): %s", attempt + 1, str(e)[:120])
+
+
+def _ask_cli(exe, system, prompt, model_cls):
     full = (f"{system}\n\n아래 JSON Schema를 만족하는 JSON 객체 하나만 출력하세요.\n"
             f"{json.dumps(model_cls.model_json_schema(), ensure_ascii=False)}\n\n{prompt}")
     r = subprocess.run([exe, "-p", "--tools", "", "--output-format", "text"], input=full,
