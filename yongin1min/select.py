@@ -61,7 +61,7 @@ def rank(notices, history, theme=None, max_age=12):
             since40 = (datetime.now() - timedelta(hours=40)).isoformat()
             if any(r["uid"].startswith("apt:") for r in history.rows if r["status"] == "posted" and r["at"] >= since40):
                 continue
-            n.score += 10
+            n.score += 10 + (12 if n.uid.startswith("apt:week:") else 0)   # 주간 단지별 연재(공유용)를 그 주 실거래 글 중 먼저
         if n.adapter == "gov24":   # 용인·경기 혜택은 하루 1개
             if any(u.startswith("gov24:") for u in recent_all):
                 continue

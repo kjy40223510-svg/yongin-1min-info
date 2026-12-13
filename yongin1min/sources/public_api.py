@@ -52,7 +52,38 @@ class Apt(Source):
             rent = [x for x in self._items("RTMSDataSvcAptRent/getRTMSDataSvcAptRent", gu, ym) if x.get("monthlyRent", "0") in ("0", "")]
             if len(rent) >= 10:
                 out.append(self._rent(gu, gname, ym, m, rent, today))
+        try:
+            wk = self._week(today)
+            if wk:
+                out.append(wk)
+        except Exception:
+            pass
         return out
+
+    def _week(self, today):
+        """주간 연재: 이번 달 지금까지 신고된 용인 국민평형(84㎡대) 매매를 단지별로 — '우리 단지 얼마'에 답하는 공유용 글"""
+        ym = f"{today:%Y%m}"
+        rows = []
+        for gu, gname in GU.items():
+            rows += [dict(x, gname=gname) for x in self._items("RTMSDataSvcAptTrade/getRTMSDataSvcAptTrade", gu, ym)
+                     if not x.get("cdealType") and 84 <= float(x["excluUseAr"]) < 86]
+        if len(rows) < 8:
+            return None
+        amt = lambda x: int(x["dealAmount"].replace(",", ""))
+        by = {}
+        for x in rows:
+            by.setdefault((x["aptNm"], x["umdNm"], x["gname"]), []).append(x)
+        ranked = sorted(by.items(), key=lambda kv: (-len(kv[1]), -max(int(v["dealDay"]) for v in kv[1])))[:8]
+        lines = []
+        for i, ((apt, dong, gname), xs) in enumerate(ranked, 1):
+            last = max(xs, key=lambda v: int(v["dealDay"]))
+            lines.append(f"{i}. {apt}({gname} {dong}) 전용 84㎡대 {len(xs)}건 · 가장 최근 {int(last['dealMonth'])}월 {int(last['dealDay'])}일 "
+                         f"{last['floor']}층 {won(amt(last))}" + (f" · 이번 달 범위 {won(min(map(amt, xs)))}~{won(max(map(amt, xs)))}" if len(xs) > 1 else ""))
+        wk = today.isocalendar()
+        body = "\n".join([f"용인 아파트 전용 84㎡대 매매 실거래: {today.month}월 1일부터 계약되고 {today.month}월 {today.day}일까지 신고된 {len(rows)}건 (처인구·기흥구·수지구)", "",
+                          "[거래가 많았던 단지 순]", *lines, "", NOTE])
+        return Notice(f"apt:week:{wk[0]}-{wk[1]:02d}", f"[실거래 주간] 용인 84㎡ {today.month}월 단지별 실거래 {len(rows)}건",
+                      "https://rt.molit.go.kr/", today, self.label, self.name, body=body, theme="estate")
 
     @staticmethod
     def _row(x, amt):
