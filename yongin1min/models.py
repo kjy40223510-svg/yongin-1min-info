@@ -71,7 +71,7 @@ class Post(BaseModel):
     point_heading: str = Field(description="3번 카드 제목. 12자 이내의 추임새 있는 말. 예: 이건 알고 가세요")
     points: List[Point] = Field(description="1~3개. 가거나 신청할 사람에게 실제로 쓸모 있는 것만. 없으면 1개만")
     hook: str = Field(description="캡션 첫 문장. 이모지 1~2개")
-    lead: str = Field(description="캡션 둘째 줄. 사실 정보 없이 추임새·공감 한두 문장, 숫자 금지. 이모지 1개")
+    lead: str = Field(default="", description="캡션 둘째 줄. 보통 빈 문자열. 꼭 필요할 때만 이 글 대상이 실제로 겪는 구체 상황 한 문장(숫자 금지, 이모지 없음). '연말이 다가오면 슬슬 따져보게 되죠 🤔'처럼 아무 글에나 붙는 공감 문장은 금지")
     caption_body: List[str] = Field(description="2~5줄. '📍 어디서? 내용' 처럼 이모지로 시작")
     closing: str
     hashtags: List[str] = Field(description="3~5개, # 포함. 지역+주제 검색어 위주. 첫 번째는 사람들이 인스타 검색창에 가장 많이 칠 '지역+주제' 키워드(예: #용인청약 #수지카페 #K패스환급)로, 릴스 썸네일에도 표시됨")
