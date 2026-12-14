@@ -61,6 +61,8 @@ python scripts/update_ig_theme_bench.py report  # by layout / hook angle → ben
 ```
 Without the `instagram_business_manage_insights` permission, only likes and comments are available. Adding that permission in the Meta app (29398263993191815) unlocks reach, saves and views.
 
+Views per post (API lacks insights permission): open `instagram.com/accounts/insights/content/?metric=views&timeframe=30` in Chrome (read-only), collect `{thumbnail id (_\d{15,}_ in img src): views}` while scrolling, match to `GET /{ig-user}/media?fields=thumbnail_url,caption` by the same id. Append findings + one change to `benchmark/instagram/views.md`. Do this about weekly; change one weight at a time.
+
 ## 8. Engagement list (promotion, manual)
 - Use Chrome **read-only** on Yongin hashtags (`#용인맛집`, `#용인가볼만한곳`, `#용인아이랑` …).
 - Pick 4–5 recent posts with few comments and write a genuine 1-line comment for each.
