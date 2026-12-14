@@ -22,6 +22,9 @@ from yongin1min.sources import all_sources
 log = logging.getLogger("yongin")
 
 
+FOLLOW_ASK = "도움이 됐다면 좋아요·팔로우 부탁해요. 용인 정보 매일 올려요."
+
+
 def collect(only=None):
     srcs = [s for s in all_sources() if not only or s.name in only]
     out, by_name = [], {s.name: s for s in srcs}
@@ -61,6 +64,9 @@ def prepare(n, src, content, avoid=()):
     if FORMAT == "reels":
         make_reel(post, n, out)
     cap = quality.caption(post)
+    # 12/13 사용자 요청: 좋아요·팔로우 부탁을 해시태그 바로 위에 (검수 뒤 고정 문구라 사실 검수 대상 아님)
+    body, sep, tags = cap.rstrip().rpartition("\n\n")
+    cap = f"{body}\n\n{FOLLOW_ASK}\n\n{tags}" if sep and tags.lstrip().startswith("#") else cap.rstrip() + f"\n\n{FOLLOW_ASK}"
     try:   # 허락받은 인스타 사진은 캡션에도 출처 (DM에서 약속한 것)
         cr = json.loads((out / "visual.json").read_text("utf8")).get("credit", "")
         accs = re.findall(r"@[\w.]+", cr.split("(허락받아 사용)")[0]) if "(허락받아 사용)" in cr else []
