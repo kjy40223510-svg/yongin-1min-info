@@ -52,13 +52,56 @@ class Apt(Source):
             rent = [x for x in self._items("RTMSDataSvcAptRent/getRTMSDataSvcAptRent", gu, ym) if x.get("monthlyRent", "0") in ("0", "")]
             if len(rent) >= 10:
                 out.append(self._rent(gu, gname, ym, m, rent, today))
-        try:
-            wk = self._week(today)
-            if wk:
-                out.append(wk)
-        except Exception:
-            pass
+        for f in (self._week, self._jump):
+            try:
+                n = f(today)
+                if n:
+                    out.append(n)
+            except Exception:
+                pass
         return out
+
+    def _jump(self, today):
+        """단지 하나 집중(12/14, sons.note 벤치: 단지 하나 + '1년 새 N억' 표지가 1~3만 조회).
+        최근 3개월 vs 1년 전 같은 3개월, 전용 84㎡대 매매 중간값 차이가 가장 큰 단지 (양쪽 각 3건 이상)"""
+        def months(back):
+            d, out = today.replace(day=1), []
+            for _ in range(3):
+                d = (d - timedelta(days=1)).replace(day=1)
+                out.append(d)
+            return [x.replace(year=x.year - back) for x in out]
+        amt = lambda x: int(x["dealAmount"].replace(",", ""))
+        def collect(ms):
+            by = {}
+            for gu, gname in GU.items():
+                for m in ms:
+                    for x in self._items("RTMSDataSvcAptTrade/getRTMSDataSvcAptTrade", gu, f"{m:%Y%m}"):
+                        if not x.get("cdealType") and 84 <= float(x["excluUseAr"]) < 86:
+                            by.setdefault((x["aptNm"], x["umdNm"], gname), []).append(x)
+            return by
+        now, ago = months(0), months(1)
+        a, b = collect(now), collect(ago)
+        rows = []
+        for k, xs in a.items():
+            ys = b.get(k, [])
+            if len(xs) >= 3 and len(ys) >= 3:
+                m1, m0 = int(statistics.median(map(amt, xs))), int(statistics.median(map(amt, ys)))
+                rows.append((m1 - m0, k, xs, ys, m1, m0))
+        if not rows:
+            return None
+        diff, (apt, dong, gname), xs, ys, m1, m0 = max(rows, key=lambda r: r[0])
+        p = lambda ms: f"{ms[-1].year}년 {ms[-1].month}~{ms[0].month}월"
+        top = max(xs, key=amt)
+        body = "\n".join([f"{apt}({gname} {dong}) 전용 84㎡대 매매 실거래 중간값 비교 (국토교통부 실거래가, 해제 거래 제외)", "",
+                          f"{p(ago)}: {len(ys)}건, 중간값 {won(m0)}",
+                          f"{p(now)}: {len(xs)}건, 중간값 {won(m1)}",
+                          f"차이: {'+' if diff >= 0 else '-'}{won(abs(diff))}", "",
+                          f"최근 3개월 가장 높은 거래: {int(top['dealMonth'])}월 {int(top['dealDay'])}일 {top['floor']}층 {won(amt(top))}",
+                          f"준공: {top.get('buildYear', '')}년", "",
+                          f"용인 처인·기흥·수지에서 두 기간 모두 84㎡대 거래가 3건 이상인 단지 {len(rows)}곳 중 중간값 차이가 가장 큰 단지예요. 거래 몇 건의 중간값이라 시세 전체를 대표하지는 않아요.", "", NOTE])
+        wk = today.isocalendar()
+        return Notice(f"apt:jump:{wk[0]}-{wk[1]:02d}", f"[실거래 단지] {apt} 84㎡ 1년 새 중간값 {'+' if diff >= 0 else '-'}{won(abs(diff))}",
+                      "https://rt.molit.go.kr/", today, self.label, self.name, body=body, theme="estate")
 
     def _week(self, today):
         """주간 연재: 이번 달 지금까지 신고된 용인 국민평형(84㎡대) 매매를 단지별로 — '우리 단지 얼마'에 답하는 공유용 글"""
