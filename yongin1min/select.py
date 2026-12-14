@@ -48,6 +48,7 @@ def rank(notices, history, theme=None, max_age=12):
         if n.adapter == "culture":   # 공연은 많으니 최근에 올렸으면 뒤로, 인기 장르는 앞으로
             n.score += (4 if re.search(r"뮤지컬|연극|콘서트|발레|호두까기|만원|크리스마스|매직|마술|전시", n.title) else 0)
             n.score -= 6 if recent[-1:] and recent[-1].startswith(("culture:", "roundup:")) else 0
+            n.score -= 6   # 12/14 조회수: 단일 공연 24~44 vs 돈·혜택 91~152 (benchmark/instagram/views.md)
         if n.uid.startswith("roundup:"):
             n.score += 12
         if n.adapter == "tour":
@@ -56,7 +57,7 @@ def rank(notices, history, theme=None, max_age=12):
         if n.adapter == "money":   # 전국 돈 정보는 하루 1개까지: 20시간 안에 올렸으면 후보에서 아예 뺌 (12/8 2건 게시 버그)
             if any(u.startswith("money:") for u in recent_all):
                 continue
-            n.score += 8
+            n.score += 12   # 12/14 조회수 상위(연금저축 114, 연말정산 91)라 8 → 12
         if n.adapter == "apt":   # 실거래 글은 40시간에 1개 (구·매매/전세를 돌아가며)
             since40 = (datetime.now() - timedelta(hours=40)).isoformat()
             if any(r["uid"].startswith("apt:") for r in history.rows if r["status"] == "posted" and r["at"] >= since40):
