@@ -1523,5 +1523,42 @@
   ],
   "media_id": "18147436081721172",
   "post_url": "https://www.instagram.com/reel/Dg37kpKTo9M/"
+ },
+ {
+  "uid": "apt:week:2026-51",
+  "title": "[실거래 주간] 용인 84㎡ 12월 단지별 실거래 74건",
+  "url": "https://rt.molit.go.kr/",
+  "status": "uploading",
+  "at": "2026-12-14T12:48:50",
+  "output": "20261214_124743_apt-week-2026-51",
+  "theme": "estate",
+  "forced": false
+ },
+ {
+  "uid": "apt:week:2026-51",
+  "title": "[실거래 주간] 용인 84㎡ 12월 단지별 실거래 74건",
+  "url": "https://rt.molit.go.kr/",
+  "status": "posted",
+  "at": "2026-12-14T12:49:58",
+  "phrases": [
+   "",
+   "단지별 최근 거래",
+   "보기 전에 확인",
+   "거래가 많았던 단지만 골랐어요. 사는 단지 이름을 댓글로 남겨 주세요. (출처: 국토교통부 실거래가)",
+   "우리 단지 있나요?",
+   "용인 84㎡ 실거래"
+  ],
+  "layout": "edition",
+  "hook_angle": "질문",
+  "critic": 65,
+  "rounds": 4,
+  "visual": "photo-v3+voice",
+  "photos": [
+   "assets/photos/home_00.jpg",
+   "assets/photos/home_26.jpg",
+   "assets/photos/home_28.jpg"
+  ],
+  "media_id": "17895353004687719",
+  "post_url": "https://www.instagram.com/reel/Dg6hpDmhL9w/"
  }
 ]
