@@ -1560,5 +1560,56 @@
   ],
   "media_id": "17895353004687719",
   "post_url": "https://www.instagram.com/reel/Dg6hpDmhL9w/"
+ },
+ {
+  "uid": "money:rent-tax-credit",
+  "title": "[돈 정보] 월세 세액공제 안 받으면 손해",
+  "url": "https://www.bokjiro.go.kr/ssis-tbu/cms/pc/news/promotion/1310205_1118.html",
+  "status": "failed",
+  "at": "2026-12-14T21:52:55"
+ },
+ {
+  "uid": "gov24:641000000737",
+  "title": "[용인 혜택] 경기청년 기회사다리 금융지원",
+  "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2159416&bnefType=all&svcId=641000000737",
+  "status": "failed",
+  "at": "2026-12-14T21:55:51"
+ },
+ {
+  "uid": "yongin:20261214082731619",
+  "title": "용인특례시, 내년 임신 지원금 30→50만 원으로 확대",
+  "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261214082731619",
+  "status": "uploading",
+  "at": "2026-12-14T22:00:53",
+  "output": "20261214_215833_yongin-20261214082731619",
+  "theme": "benefit",
+  "forced": false
+ },
+ {
+  "uid": "yongin:20261214082731619",
+  "title": "용인특례시, 내년 임신 지원금 30→50만 원으로 확대",
+  "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261214082731619",
+  "status": "posted",
+  "at": "2026-12-14T22:01:40",
+  "phrases": [
+   "",
+   "누가, 얼마, 언제부터",
+   "신청 전에 확인",
+   "임신 중인 친구에게 보내 주세요. (출처: 용인특례시청)",
+   "올해 태아당 30만 원",
+   "내년엔 50만 원"
+  ],
+  "layout": "edition",
+  "hook_angle": "반전",
+  "critic": 70,
+  "rounds": 4,
+  "visual": "photo-v3+voice+short",
+  "photos": [
+   "assets/photos/money_14.jpg",
+   "assets/photos/money_36.jpg",
+   "assets/photos/money_24.jpg"
+  ],
+  "media_id": "17913389091324734",
+  "post_url": "https://www.instagram.com/reel/Dg7gybjhisE/"
  }
 ]
