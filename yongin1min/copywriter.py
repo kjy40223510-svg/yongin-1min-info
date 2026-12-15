@@ -75,25 +75,58 @@ def _ask(system, prompt, model_cls):
             raise RuntimeError(f"응답 실패: {r.stop_reason}")
         return r.parsed_output
     exe = shutil.which("claude")
-    if not exe:
-        raise RuntimeError("ANTHROPIC_API_KEY도 claude CLI도 없어 카피를 만들 수 없습니다")
+    if not exe and not env("GEMINI_API_KEY"):
+        raise RuntimeError("ANTHROPIC_API_KEY도 claude CLI도 GEMINI_API_KEY도 없어 카피를 만들 수 없습니다")
     for attempt in range(3):   # 가끔 JSON이 깨져 옴(12/12 밤 2건) → 같은 요청을 다시
         try:
-            return _ask_cli(exe, system, prompt, model_cls)
+            if exe:
+                try:
+                    return _ask_cli(exe, system, prompt, model_cls)
+                except (RuntimeError, subprocess.TimeoutExpired) as e:
+                    # Claude 구독 한도(5시간) 등으로 막히면 제미나이 무료 API로 대신 씀
+                    if not env("GEMINI_API_KEY"):
+                        raise
+                    log.warning("claude 실패 → 제미나이로 대체: %s", str(e)[:120])
+            return _ask_gemini(system, prompt, model_cls)
         except ValidationError as e:
             if attempt == 2:
                 raise
             log.warning("응답 JSON 오류, 다시 요청 (%d/2): %s", attempt + 1, str(e)[:120])
 
 
-def _ask_cli(exe, system, prompt, model_cls):
-    full = (f"{system}\n\n아래 JSON Schema를 만족하는 JSON 객체 하나만 출력하세요.\n"
+def _full(system, prompt, model_cls):
+    return (f"{system}\n\n아래 JSON Schema를 만족하는 JSON 객체 하나만 출력하세요.\n"
             f"{json.dumps(model_cls.model_json_schema(), ensure_ascii=False)}\n\n{prompt}")
-    r = subprocess.run([exe, "-p", "--tools", "", "--output-format", "text"], input=full,
+
+
+def _ask_cli(exe, system, prompt, model_cls):
+    r = subprocess.run([exe, "-p", "--tools", "", "--output-format", "text"], input=_full(system, prompt, model_cls),
                        capture_output=True, text=True, encoding="utf8", timeout=300, cwd=tempfile.gettempdir())
     m = re.search(r"\{.*\}", r.stdout or "", re.S)
     if r.returncode or not m:
         raise RuntimeError(f"claude CLI 실패: {(r.stderr or r.stdout)[:200]}")
+    return model_cls.model_validate_json(m[0])
+
+
+def _ask_gemini(system, prompt, model_cls):
+    """Google AI Studio 무료 등급 키(GEMINI_API_KEY). 사실 검증(verify)도 같은 경로라 fail-closed는 그대로."""
+    import urllib.request
+    model = env("GEMINI_MODEL") or "gemini-2.5-flash"
+    body = {"contents": [{"role": "user", "parts": [{"text": _full(system, prompt, model_cls)}]}],
+            "generationConfig": {"responseMimeType": "application/json"}}
+    req = urllib.request.Request(
+        f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+        data=json.dumps(body).encode(), method="POST",
+        headers={"Content-Type": "application/json", "x-goog-api-key": env("GEMINI_API_KEY")})
+    try:
+        with urllib.request.urlopen(req, timeout=300) as r:
+            out = json.load(r)
+        text = "".join(p.get("text", "") for p in out["candidates"][0]["content"]["parts"])
+    except Exception as e:   # 키 오류·무료 한도 초과·차단 응답 → 게시 안 함
+        raise RuntimeError(f"제미나이 실패: {str(e)[:200]}") from None
+    m = re.search(r"\{.*\}", text, re.S)
+    if not m:
+        raise RuntimeError(f"제미나이 응답에 JSON 없음: {text[:200]}")
     return model_cls.model_validate_json(m[0])
 
 

@@ -5,7 +5,7 @@
 - 12/15 게시 2건 정상: 월세 세액공제(Dg9Go8mBiPF), 마을버스 요금(Dg99f4vzBjN).
 - 적용 중: Typecast 내레이션, 짝수 회차 짧은 릴스 A/B(`+short`), 아파트 주간(apt:week)·단지 1년 상승(apt:jump) 시리즈, 약한 후보면 slot을 `passed`로 비움(유용성<4 또는 critic<65).
 - Threads 일시정지(data/THREADS_PAUSED.txt) — 사용자 셀카 인증 끝나면 삭제.
-- 마지막 코드 커밋: 1d8d3f3.
+- Claude 한도로 막히면 제미나이 무료 API(gemini-2.5-flash)로 대체 — 사용자가 GitHub Secret `GEMINI_API_KEY`를 넣어야 작동.
 
 ## 다음 할 일
 1. 주 1회: 웹 대시보드(instagram.com/accounts/insights/content/?metric=views&timeframe=30)에서 게시물별 조회수 읽기(읽기 전용) → benchmark/instagram/views.md에 추가 → 가중치·형식 하나만 바꾸기 → CHANGELOG_IG_THEME.md 기록.

@@ -28,6 +28,7 @@ jobs:
       THREADS_KEY: ${{ secrets.THREADS_KEY }}   # 자동 갱신 토큰 복호화 키
       TYPECAST_API_KEY: ${{ secrets.TYPECAST_API_KEY }}     # 없으면 내레이션 없이 배경음악만
       TYPECAST_VOICE_ID: ${{ secrets.TYPECAST_VOICE_ID }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}        # Claude 한도 초과 시 대체(무료 키, 없으면 대체 안 함)
     steps:
       - uses: actions/checkout@v4
       - id: gate
