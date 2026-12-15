@@ -7,6 +7,8 @@
 - Threads 일시정지(data/THREADS_PAUSED.txt) — 사용자 셀카 인증 끝나면 삭제.
 - Claude 한도로 막히면 제미나이 무료 API(gemini-2.5-flash)로 대체 — GitHub Secret `GEMINI_API_KEY` 등록 완료(12/15 23:16). 실제 대체는 아직 한 번도 안 일어남. 커밋 50f518d.
 
+- 12/16부터 캡션 끝이 저장 유도 문구(v4.1). 저장 수 변화는 주간 조회수 점검 때 같이 볼 것.
+
 ## 다음 할 일
 1. 주 1회: 웹 대시보드(instagram.com/accounts/insights/content/?metric=views&timeframe=30)에서 게시물별 조회수 읽기(읽기 전용) → benchmark/instagram/views.md에 추가 → 가중치·형식 하나만 바꾸기 → CHANGELOG_IG_THEME.md 기록.
 2. 짧은/긴 릴스 각각 3편 이상 쌓이면 비교(평균 시청시간·건너뛰기율은 사용자에게 앱 화면 받기).

@@ -22,7 +22,7 @@ from yongin1min.sources import all_sources
 log = logging.getLogger("yongin")
 
 
-FOLLOW_ASK = "도움이 됐다면 좋아요·팔로우 부탁해요. 용인 정보 매일 올려요."
+FOLLOW_ASK = "나중에 다시 보려면 저장해 두세요. 용인 소식 매일 올리니 팔로우도 해 주세요."   # 저장·공유가 릴스 추천 신호(12/15)
 
 
 def collect(only=None):
