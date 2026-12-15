@@ -161,13 +161,27 @@ def bench_hooks(k=8) -> str:
             + "\n".join(lines))
 
 
+def own_trend() -> str:
+    """우리 계정 최근 조회수 상·하위(benchmark/instagram/views.md 최신 기록). 주간 점검이 곧 다음 글 방향이 되게 함"""
+    try:
+        text = (BENCH.parent / "views.md").read_text("utf8")
+    except OSError:
+        return ""
+    top = [l for l in text.splitlines() if l.startswith("- 상위:")]
+    low = [l for l in text.splitlines() if l.startswith("- 하위:")]
+    if not top:
+        return ""
+    return ("\n\n우리 계정에서 조회수가 높았던 글과 낮았던 글(소재·첫 화면 방향만 참고, 사실은 이번 공지에서만):\n"
+            + top[-1] + ("\n" + low[-1] if low else ""))
+
+
 def write(n, tries=4, avoid=(), layout="edition"):
     """초안 → 사실 검수(실패 시 재작성) → 크리에이티브 심사(88점 미만 재작성).
     사실 검수는 끝까지 엄격(fail closed), 심사는 미달이어도 가장 높은 초안을 사용해 게시가 끊기지 않게 함"""
     last_log.clear()
     feedback, best, crit_rounds = "", None, 0
     recent = ("\n\n최근 글에 쓴 표현(다시 쓰지 말 것): " + " / ".join(avoid)) if avoid else ""
-    recent += bench_hooks()
+    recent += bench_hooks() + own_trend()
     for rnd in range(1, tries + 1):
         fb = f"\n\n이전 초안의 문제를 고쳐 주세요: {feedback}" if feedback else ""
         post = _ask(SYSTEM, f"오늘: {date.today()}\n레이아웃: {layout}\n테마: {n.theme}\n출처명: {n.source}\n제목: {n.title}\n게시일: {n.posted}\n"
