@@ -1647,5 +1647,42 @@
   ],
   "media_id": "18000425841113383",
   "post_url": "https://www.instagram.com/reel/Dg9Go8mBiPF/"
+ },
+ {
+  "uid": "yongin:20261215142728259",
+  "title": "용인시 마을버스 요금 조정 안내",
+  "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261215142728259",
+  "status": "uploading",
+  "at": "2026-12-15T20:50:13",
+  "output": "20261215_204829_yongin-20261215142728259",
+  "theme": "magazine",
+  "forced": false
+ },
+ {
+  "uid": "yongin:20261215142728259",
+  "title": "용인시 마을버스 요금 조정 안내",
+  "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261215142728259",
+  "status": "posted",
+  "at": "2026-12-15T20:51:02",
+  "phrases": [
+   "",
+   "언제부터 얼마나",
+   "타기 전에 확인",
+   "마을버스로 출퇴근하는 친구에게 보내 주세요. (출처: 용인특례시청)",
+   "용인 마을버스 타는 분",
+   "1월 1일부터 100원 인상"
+  ],
+  "layout": "edition",
+  "hook_angle": "지역호명",
+  "critic": 76,
+  "rounds": 3,
+  "visual": "photo-v3+voice+short",
+  "photos": [
+   "assets/photos/move_00.jpg",
+   "assets/photos/move_08.jpg",
+   "assets/photos/move_28.jpg"
+  ],
+  "media_id": "18157907593546869",
+  "post_url": "https://www.instagram.com/reel/Dg99f4vzBjN/"
  }
 ]
