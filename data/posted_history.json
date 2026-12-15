@@ -1611,5 +1611,41 @@
   ],
   "media_id": "17913389091324734",
   "post_url": "https://www.instagram.com/reel/Dg7gybjhisE/"
+ },
+ {
+  "uid": "money:rent-tax-credit",
+  "title": "[돈 정보] 월세 세액공제 안 받으면 손해",
+  "url": "https://www.bokjiro.go.kr/ssis-tbu/cms/pc/news/promotion/1310205_1118.html",
+  "status": "uploading",
+  "at": "2026-12-15T12:50:09",
+  "output": "20261215_124914_money-rent-tax-credit",
+  "theme": "benefit",
+  "forced": false
+ },
+ {
+  "uid": "money:rent-tax-credit",
+  "title": "[돈 정보] 월세 세액공제 안 받으면 손해",
+  "url": "https://www.bokjiro.go.kr/ssis-tbu/cms/pc/news/promotion/1310205_1118.html",
+  "status": "posted",
+  "at": "2026-12-15T12:51:41",
+  "phrases": [
+   "",
+   "누가 얼마 받나",
+   "서류와 주택 조건",
+   "월세 사는 동료나 친구에게 보내 주세요. (출처: 복지로)",
+   "용인 월세 사는 분,",
+   "최대 170만 원 공제"
+  ],
+  "layout": "edition",
+  "hook_angle": "지역호명",
+  "critic": 71,
+  "rounds": 4,
+  "visual": "photo-v3+voice",
+  "photos": [
+   "assets/photos/money_02.jpg",
+   "assets/photos/money_17.jpg"
+  ],
+  "media_id": "18000425841113383",
+  "post_url": "https://www.instagram.com/reel/Dg9Go8mBiPF/"
  }
 ]
