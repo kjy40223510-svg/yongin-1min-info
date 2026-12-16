@@ -1728,5 +1728,42 @@
   ],
   "media_id": "17918925468663620",
   "post_url": "https://www.instagram.com/reel/Dg_oZp3PKKJ/"
+ },
+ {
+  "uid": "apt:rent:202611:41461",
+  "title": "[실거래] 처인구 11월 아파트 전세 177건",
+  "url": "https://rt.molit.go.kr/",
+  "status": "uploading",
+  "at": "2026-12-16T23:03:40",
+  "output": "20261216_230316_apt-rent-202611-41461",
+  "theme": "estate",
+  "forced": false
+ },
+ {
+  "uid": "apt:rent:202611:41461",
+  "title": "[실거래] 처인구 11월 아파트 전세 177건",
+  "url": "https://rt.molit.go.kr/",
+  "status": "posted",
+  "at": "2026-12-16T23:04:31",
+  "phrases": [
+   "",
+   "지난달 전세, 얼마였나",
+   "숫자 읽을 때 주의",
+   "처인구에서 전세 알아보는 친구를 댓글로 불러 주세요. (출처: 국토교통부 실거래가)",
+   "처인구 전세 구하세요?",
+   "84㎡대 중간값 얼마?"
+  ],
+  "layout": "edition",
+  "hook_angle": "질문",
+  "critic": 67,
+  "rounds": 4,
+  "visual": "photo-v3+short",
+  "photos": [
+   "assets/photos/home_28.jpg",
+   "assets/photos/home_08.jpg",
+   "assets/photos/home_00.jpg"
+  ],
+  "media_id": "18137274556690778",
+  "post_url": "https://www.instagram.com/reel/DhAxkCkhT3X/"
  }
 ]
