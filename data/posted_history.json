@@ -1684,5 +1684,49 @@
   ],
   "media_id": "18157907593546869",
   "post_url": "https://www.instagram.com/reel/Dg99f4vzBjN/"
+ },
+ {
+  "uid": "apt:jump:2026-51",
+  "title": "[실거래 단지] 광교경남아너스빌 84㎡ 1년 새 중간값 +4억 3,500만원",
+  "url": "https://rt.molit.go.kr/",
+  "status": "skipped",
+  "at": "2026-12-16T12:20:51"
+ },
+ {
+  "uid": "gov24:641000000737",
+  "title": "[용인 혜택] 경기청년 기회사다리 금융지원",
+  "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2159416&bnefType=all&svcId=641000000737",
+  "status": "uploading",
+  "at": "2026-12-16T12:23:47",
+  "output": "20261216_122222_gov24-641000000737",
+  "theme": "benefit",
+  "forced": false
+ },
+ {
+  "uid": "gov24:641000000737",
+  "title": "[용인 혜택] 경기청년 기회사다리 금융지원",
+  "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2159416&bnefType=all&svcId=641000000737",
+  "status": "posted",
+  "at": "2026-12-16T12:25:05",
+  "phrases": [
+   "",
+   "대상과 한도부터",
+   "헛걸음 막는 조건",
+   "마이너스통장 알아보는 청년 친구를 댓글로 불러 주세요. (출처: 정부24 보조금24)",
+   "용인 25~39세라면",
+   "최초 3백만원 한도"
+  ],
+  "layout": "edition",
+  "hook_angle": "지역호명",
+  "critic": 74,
+  "rounds": 2,
+  "visual": "photo-v3",
+  "photos": [
+   "assets/photos/money_24.jpg",
+   "assets/photos/money_02.jpg",
+   "assets/photos/money_38.jpg"
+  ],
+  "media_id": "17918925468663620",
+  "post_url": "https://www.instagram.com/reel/Dg_oZp3PKKJ/"
  }
 ]
