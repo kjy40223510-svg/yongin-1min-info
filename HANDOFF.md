@@ -9,7 +9,10 @@
 
 - 12/16부터 캡션 끝이 저장 유도 문구(v4.1). 저장 수 변화는 주간 조회수 점검 때 같이 볼 것.
 
+- 12/17 v4.2: 릴스 사실 장면 숫자 크게(150px)·숫자+단위 줄바꿈 방지.
+
 ## 다음 할 일
+0. benchmark/instagram/refs.jsonl이 오래됨(14개) → Chrome 읽기 전용으로 용인 상위 릴스 새로 모으기(SKILL.md 11번).
 1. 주 1회: 웹 대시보드(instagram.com/accounts/insights/content/?metric=views&timeframe=30)에서 게시물별 조회수 읽기(읽기 전용) → benchmark/instagram/views.md에 `- 상위:`/`- 하위:` 줄로 추가(카피 프롬프트가 최신 줄을 자동으로 읽음) → 가중치·형식 하나만 바꾸기 → CHANGELOG_IG_THEME.md 기록.
 2. 짧은/긴 릴스 각각 3편 이상 쌓이면 비교(평균 시청시간·건너뛰기율은 사용자에게 앱 화면 받기).
 3. 첫 apt:jump 릴스 렌더·게시 확인.

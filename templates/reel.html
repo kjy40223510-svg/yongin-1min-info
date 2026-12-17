@@ -37,7 +37,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0B0C0E}
 .fact .fno{font-size:44px;font-weight:900;letter-spacing:.02em;color:var(--pop)}
 .fact .fno em{font-style:normal;color:var(--mute);font-weight:700}
 .fact .flabel{display:inline-block;align-self:flex-start;margin-top:26px;font-size:50px;font-weight:850;padding:12px 28px;border-radius:14px;background:#fff;color:#0B0C0E;letter-spacing:-.03em}
-.fact .fval{margin-top:34px;font-size:104px;font-weight:900;line-height:1.16;letter-spacing:-.06em;text-wrap:balance;text-shadow:0 4px 26px rgba(0,0,0,.55)}
+.fact .fval{margin-top:34px;font-size:150px;font-weight:900;line-height:1.1;letter-spacing:-.06em;word-break:keep-all;text-wrap:balance;text-shadow:0 4px 26px rgba(0,0,0,.55)}
 .fact .fval mark{color:var(--pop)}
 .fact .frame{align-self:flex-start;margin-bottom:34px;background:#fff;padding:14px;border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
 .fact .frame img{display:block;max-width:560px;max-height:460px;object-fit:contain}
@@ -73,7 +73,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0B0C0E}
     {% if layout == 'guide' %}{% for ph in photos if ph.name and (ph.name in f.value or ph.name in f.label or f.label in ph.name) %}{% if loop.first %}<div class="frame" data-a="{{ a + 0.1 }},0,pop"><img src="{{ ph.src }}"></div>{% endif %}{% endfor %}{% endif %}
     <div class="fno">{{ '%02d'|format(loop.index) }} <em>/ {{ '%02d'|format(nf) }}</em></div>
     <div class="flabel" data-a="{{ a + 0.1 }},0,pop">{{ f.emoji ~ ' ' if f.emoji }}{{ f.label }}</div>
-    <div class="fval" data-a="{{ a + 0.25 }},0,left">{{ k.hl(f.value) }}</div>
+    <div class="fval" data-a="{{ a + 0.25 }},0,left">{{ k.hl(f.value|replace('만 원','만 원')|replace('억 원','억 원')) }}</div>
   </div>{% endfor %}
 
   {# t4~끝(2.8초 이상): 어두운 장으로 전환, 체크 + 저장·팔로우 #}
