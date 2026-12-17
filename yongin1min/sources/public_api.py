@@ -46,13 +46,19 @@ class Apt(Source):
         first = today.replace(day=1) - timedelta(days=1)   # 지난달 (신고가 거의 다 들어온 달)
         ym, m = f"{first:%Y%m}", first.month
         out = []
+        fails = 0
         for gu, gname in GU.items():
-            tr = [x for x in self._items("RTMSDataSvcAptTrade/getRTMSDataSvcAptTrade", gu, ym) if not x.get("cdealType")]
-            if len(tr) >= 10:
-                out.append(self._trade(gu, gname, ym, m, tr, today))
-            rent = [x for x in self._items("RTMSDataSvcAptRent/getRTMSDataSvcAptRent", gu, ym) if x.get("monthlyRent", "0") in ("0", "")]
-            if len(rent) >= 10:
-                out.append(self._rent(gu, gname, ym, m, rent, today))
+            try:   # 25개 구 중 하나가 시간 초과돼도 나머지는 살림
+                tr = [x for x in self._items("RTMSDataSvcAptTrade/getRTMSDataSvcAptTrade", gu, ym) if not x.get("cdealType")]
+                if len(tr) >= 10:
+                    out.append(self._trade(gu, gname, ym, m, tr, today))
+                rent = [x for x in self._items("RTMSDataSvcAptRent/getRTMSDataSvcAptRent", gu, ym) if x.get("monthlyRent", "0") in ("0", "")]
+                if len(rent) >= 10:
+                    out.append(self._rent(gu, gname, ym, m, rent, today))
+            except RuntimeError:
+                fails += 1
+                if fails >= 3 and not out:   # 서버가 아예 안 되면 25번 기다리지 않음
+                    raise
         # 서울 25개 구라 호출이 많음(단지 상승은 6개월×25구=150회) → 요일을 나눠 하루 호출 한도(1,000회) 안에서
         for f in [f for f, d in ((self._week, 3), (self._jump, 0)) if today.weekday() == d]:
             try:
