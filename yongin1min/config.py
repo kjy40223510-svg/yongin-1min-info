@@ -9,7 +9,7 @@ OUTPUT, LOGS, DATA = ROOT / "output", ROOT / "logs", ROOT / "data"
 for _d in (OUTPUT, LOGS, DATA):
     _d.mkdir(exist_ok=True)
 HISTORY_FILE = DATA / "posted_history.json"
-HANDLE = "@seoul_apt_1min"   # 사용자가 계정 만들면 실제 아이디로
+HANDLE = "@seoul_apt_today"
 MODEL = "claude-opus-5-5"
 
 
