@@ -1765,5 +1765,49 @@
   ],
   "media_id": "18137274556690778",
   "post_url": "https://www.instagram.com/reel/DhAxkCkhT3X/"
+ },
+ {
+  "uid": "money:spouse-income-limit",
+  "title": "[돈 정보] 배우자·부양가족 기본공제 소득요건 상향",
+  "url": "https://hankyung.com/article/202612049551H",
+  "status": "failed",
+  "at": "2026-12-17T12:22:55"
+ },
+ {
+  "uid": "gov24:405000000690",
+  "title": "[용인 혜택] 용인특례시 시민안전보험",
+  "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2128707&bnefType=all&svcId=405000000690",
+  "status": "uploading",
+  "at": "2026-12-17T12:26:57",
+  "output": "20261217_122520_gov24-405000000690",
+  "theme": "benefit",
+  "forced": false
+ },
+ {
+  "uid": "gov24:405000000690",
+  "title": "[용인 혜택] 용인특례시 시민안전보험",
+  "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2128707&bnefType=all&svcId=405000000690",
+  "status": "posted",
+  "at": "2026-12-17T12:27:46",
+  "phrases": [
+   "",
+   "어떤 사고에 얼마",
+   "받기 전에 체크",
+   "아이 키우는 친구나 부모님과 사는 분을 댓글로 불러 주세요. (출처: 정부24 보조금24)",
+   "용인 사는 분 모두",
+   "한도 2000만원"
+  ],
+  "layout": "edition",
+  "hook_angle": "숫자",
+  "critic": 66,
+  "rounds": 3,
+  "visual": "photo-v3+voice",
+  "photos": [
+   "assets/photos/money_27.jpg",
+   "assets/photos/money_01.jpg",
+   "assets/photos/money_36.jpg"
+  ],
+  "media_id": "18027883748712411",
+  "post_url": "https://www.instagram.com/reel/DhCNfwehwCh/"
  }
 ]
