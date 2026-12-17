@@ -82,7 +82,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0B0C0E}
     {{ k.kicker('CHECK') }}
     <h2 style="margin-top:24px">{{ post.point_heading }}</h2>
     <ol class="checks">{% for p in post.points[:2] %}<div data-a="{{ t4 + 0.2 + 0.5 * loop.index0 }},0,left">{{ k.check(p, loop.index) }}</div>{% endfor %}</ol>
-    <div class="cta" data-a="{{ t4 + 1.0 }},0,pop"><div><b>도움 됐다면 <em>좋아요·팔로우</em></b><span>용인 정보, 매일 골라 올려요</span></div></div>
+    <div class="cta" data-a="{{ t4 + 1.0 }},0,pop"><div><b>도움 됐다면 <em>좋아요·팔로우</em></b><span>서울 아파트 실거래, 매일 올려요</span></div></div>
   </div>
 
   <div class="top" id="top">{{ k.mast('No.%03d · %s'|format(issue, day)) }}<div class="bar"><i id="bar"></i></div></div>

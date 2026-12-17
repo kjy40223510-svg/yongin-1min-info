@@ -1,6 +1,6 @@
 {# 카드·릴스 공용 조각 #}
 {% macro hl(line) %}{% if post.highlight and post.highlight in line %}{% set parts = line.split(post.highlight, 1) %}{{ parts[0] }}<mark>{{ post.highlight }}</mark>{{ parts[1] }}{% else %}{{ line }}{% endif %}{% endmacro %}
-{% macro mast(right) %}<header class="mast"><b class="logo">YONGIN<i>1MIN</i></b><span>{{ right }}</span></header>{% endmacro %}
+{% macro mast(right) %}<header class="mast"><b class="logo">SEOUL APT<i>1MIN</i></b><span>{{ right }}</span></header>{% endmacro %}
 {% macro kicker(text) %}<div class="kicker"><i></i>{{ text }}</div>{% endmacro %}
 {% macro bignum() %}{% if count %}<div class="bignum"><b>{{ count }}</b><small>{{ unit }}</small></div>{% endif %}{% endmacro %}
 {% macro photo_of(f) %}{% for ph in photos if ph.name and (ph.name in f.label or f.label in ph.name) %}{% if loop.first %}<img class="thumb{{ ' keep' if ph.keep }}" src="{{ ph.src }}">{% endif %}{% endfor %}{% endmacro %}

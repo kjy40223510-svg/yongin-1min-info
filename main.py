@@ -22,7 +22,7 @@ from yongin1min.sources import all_sources
 log = logging.getLogger("yongin")
 
 
-FOLLOW_ASK = "나중에 다시 보려면 저장해 두세요. 용인 소식 매일 올리니 팔로우도 해 주세요."   # 저장·공유가 릴스 추천 신호(12/15)
+FOLLOW_ASK = "우리 단지 시세 궁금하면 저장해 두세요. 서울 실거래 매일 올리니 팔로우도 해 주세요."   # 저장·공유가 릴스 추천 신호(12/15)
 
 
 def collect(only=None):
@@ -236,7 +236,7 @@ def main():
         logging.FileHandler(LOGS / f"{datetime.now():%Y%m%d}.log", encoding="utf8")])
     for q in ("httpx",):
         logging.getLogger(q).setLevel(logging.WARNING)
-    p = argparse.ArgumentParser(description="용인시1분정보 인스타그램 파이프라인")
+    p = argparse.ArgumentParser(description="서울 아파트 실거래 인스타그램 파이프라인")
     sub = p.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run", help="수집 -> 카드 생성 -> 업로드")
     r.add_argument("--dry-run", action="store_true", help="업로드 없이 생성까지만")
