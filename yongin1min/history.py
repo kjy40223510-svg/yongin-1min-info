@@ -24,7 +24,8 @@ class History:
     def seen(self, n) -> bool:
         today = datetime.now().date().isoformat()
         return any((r["uid"] == n.uid and (r["status"] != "failed" or r["at"].startswith(today)))
-                   or (r["status"] not in ("skipped", "failed", "passed") and similar(r["title"], n.title)) for r in self.rows[-300:])
+                   or (not n.uid.startswith("apt:") and r["status"] not in ("skipped", "failed", "passed") and similar(r["title"], n.title))
+                   for r in self.rows[-300:])   # 실거래 제목은 구 이름만 달라 비슷해 보임 → uid로만
 
     def add(self, n, status: str, **extra):
         self.rows.append({"uid": n.uid, "title": n.title, "url": n.url, "status": status,

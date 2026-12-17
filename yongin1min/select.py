@@ -72,6 +72,6 @@ def rank(notices, history, theme=None, max_age=12):
     picked.sort(key=lambda x: (-x.score, -x.posted.toordinal()))
     out = []
     for n in picked:
-        if not any(similar(n.title, o.title) for o in out):
+        if n.uid.startswith("apt:") or not any(similar(n.title, o.title) for o in out):   # 실거래는 구마다 다른 글
             out.append(n)
     return out

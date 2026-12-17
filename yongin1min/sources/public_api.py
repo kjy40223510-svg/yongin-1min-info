@@ -53,7 +53,8 @@ class Apt(Source):
             rent = [x for x in self._items("RTMSDataSvcAptRent/getRTMSDataSvcAptRent", gu, ym) if x.get("monthlyRent", "0") in ("0", "")]
             if len(rent) >= 10:
                 out.append(self._rent(gu, gname, ym, m, rent, today))
-        for f in (self._week, self._jump):
+        # 서울 25개 구라 호출이 많음(단지 상승은 6개월×25구=150회) → 요일을 나눠 하루 호출 한도(1,000회) 안에서
+        for f in [f for f, d in ((self._week, 3), (self._jump, 0)) if today.weekday() == d]:
             try:
                 n = f(today)
                 if n:
