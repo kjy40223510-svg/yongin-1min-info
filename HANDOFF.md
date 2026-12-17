@@ -19,6 +19,8 @@
 4. 게시 로그에 '제미나이로 대체'가 처음 찍힌 회차가 정상 게시됐는지 확인(`gh run view <id> --log | grep 제미나이`).
 5. 나중: 댓글 키워드 → 공식 private replies API로 자료 보내기(instagram_manage_messages 권한 필요).
 
+- 서울 실거래 새 계정 시도(12/17)는 사용자가 취소함. 코드는 로컬 ../seoul-apt-1min에만 있음(원격·게시 없음). 다시 하자고 할 때만 이어서.
+
 ## 절대 깨면 안 되는 것
 - .env, GitHub Secrets(IG 토큰, CLAUDE_CODE_OAUTH_TOKEN, TYPECAST_*) — 커밋·수정 금지, 비밀번호·키 입력 금지.
 - 공식 Graph API만(graph.facebook.com v27). 남의 계정 자동 좋아요·댓글·팔로우·DM 금지, 스크래핑 금지.
