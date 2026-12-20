@@ -12,3 +12,4 @@ data/*
 output/
 logs/
 __pycache__/
+!data/source_cache.json

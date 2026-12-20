@@ -11,7 +11,7 @@ from pathlib import Path
 from yongin1min import copywriter, editor, quality, threads, uploader
 from yongin1min.config import LOGS, OUTPUT
 from yongin1min.history import History
-from yongin1min.models import Post
+from yongin1min.models import Notice, Post
 from yongin1min.reel import make_reel
 from yongin1min.render import layout_of, render, to_jpeg
 
@@ -41,7 +41,57 @@ def collect(only=None):
     with ThreadPoolExecutor(5) as ex:
         for rows in ex.map(one, srcs):
             out += rows
-    return list({n.uid: n for n in out}.values()), by_name, failed
+    cached = load_cache(failed)   # 막힌 소스는 PC가 국내 IP로 모아 둔 목록으로 대신
+    for name in {n.adapter for n in cached}:
+        log.info("캐시 사용 %-10s %d건 (PC 수집분)", name, sum(n.adapter == name for n in cached))
+    failed -= {n.adapter for n in cached}
+    return list({n.uid: n for n in out + cached}.values()), by_name, failed
+
+
+CACHE = Path(__file__).parent / "data/source_cache.json"
+CACHED = {"news", "press", "health", "semicon", "gosi", "cheoin", "giheung", "suji", "yuc", "culture", "tour", "apt"}
+CACHE_HOURS = 36
+
+
+def load_cache(names):
+    """PC가 저장한 소식(본문 포함) 중 names 소스분. 오래됐거나 없으면 []"""
+    from dataclasses import fields
+    from datetime import date
+    if not names or not CACHE.exists():
+        return []
+    c = json.loads(CACHE.read_text("utf8"))
+    if (datetime.now() - datetime.fromisoformat(c["at"])).total_seconds() > CACHE_HOURS * 3600:
+        return []
+    keys = {f.name for f in fields(Notice)}
+    rows = []
+    for r in c["rows"]:
+        if r["adapter"] in names:
+            r = {k: v for k, v in r.items() if k in keys}
+            for k in ("posted", "start", "end"):
+                r[k] = r.get(k) and date.fromisoformat(r[k])
+            rows.append(Notice(**r))
+    return rows
+
+
+def save_cache(per_source=10):
+    """PC 전용: 막히기 쉬운 소스를 국내 IP로 수집, 아직 안 올린 소식은 본문까지 받아 data/source_cache.json에 저장"""
+    from dataclasses import asdict
+    hist = History()
+    notices, src, failed = collect(CACHED)
+    keep = []
+    for name in CACHED - failed:
+        new = sorted((n for n in notices if n.adapter == name and not hist.seen(n)), key=lambda n: n.posted, reverse=True)
+        for n in new[:per_source]:
+            try:
+                n.body = n.body or src[name].detail(n)
+            except Exception as e:
+                log.warning("본문 실패 %s: %s", n.title[:40], str(e)[:100])
+            if n.body:
+                keep.append(n)
+    CACHE.write_text(json.dumps({"at": datetime.now().isoformat(timespec="seconds"), "rows": [asdict(n) for n in keep]},
+                                ensure_ascii=False, default=str), "utf8")
+    log.info("캐시 저장 %d건 (실패 소스: %s)", len(keep), ",".join(sorted(failed)) or "없음")
+    return 0
 
 
 # 시청·구청 사이트는 해외(GitHub) IP 일부를 막음. 러너마다 IP가 달라 다음 실행에선 열리는 경우가 많음
@@ -61,7 +111,7 @@ def should_defer(failed, now):
 
 def prepare(n, src, content, avoid=()):
     """본문 수집 → 카피 → 검수 → 렌더링. 본문이 부족하면 None"""
-    n.body = src[n.adapter].detail(n)
+    n.body = n.body or src[n.adapter].detail(n)   # 캐시분은 본문이 이미 있음
     if len(n.body) < (60 if n.adapter == "culture" else 120):
         log.info("본문이 짧아 건너뜀: %s", n.title)
         return None
@@ -266,6 +316,7 @@ def main():
     r.add_argument("--force", action="store_true", help="간격·횟수 제한 1회 무시 (수동 시험용)")
     r.add_argument("--uid", help="특정 소식 지정")
     r.add_argument("--content", help="카피 JSON 직접 지정 (--uid와 함께)")
+    sub.add_parser("cache", help="PC 전용: 용인 소스 수집해 data/source_cache.json 저장")
     t = sub.add_parser("threads", help="Threads 도구")
     t.add_argument("action", choices=["check", "refresh", "post", "stats"])
     t.add_argument("--out", help="post: 이미 인스타에 올린 output 폴더 (수동 시험)")
@@ -274,6 +325,8 @@ def main():
     a = p.parse_args()
     if a.cmd == "threads":
         return threads_cmd(a)
+    if a.cmd == "cache":
+        return save_cache()
     if a.content and not a.uid:
         p.error("--content는 --uid와 함께 사용하세요")
     try:
