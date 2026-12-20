@@ -1881,5 +1881,63 @@
   "url": "",
   "status": "passed",
   "at": "2026-12-20T18:41:20"
+ },
+ {
+  "uid": "money:spouse-income-limit",
+  "title": "[돈 정보] 배우자·부양가족 기본공제 소득요건 상향",
+  "url": "https://hankyung.com/article/202612049551H",
+  "status": "skipped",
+  "at": "2026-12-20T22:21:13"
+ },
+ {
+  "uid": "money:card-cashback-118",
+  "title": "[돈 정보] 카드 발급 캐시백 최대 금액의 진짜 조건",
+  "url": "https://www.card-gorilla.com/event/detail/1 (삼성카드 회원모집 위탁 중개업자 게시 이벤트 약관, 여신금융협회 심의필 제2026-C1h-08897호)",
+  "status": "skipped",
+  "at": "2026-12-20T22:21:51"
+ },
+ {
+  "uid": "money:medical-expense-credit",
+  "title": "[돈 정보] 의료비 세액공제",
+  "url": "https://help.jobis.co/hc/ko/articles/115005019473-세액공제-4-의료비",
+  "status": "skipped",
+  "at": "2026-12-20T22:22:47"
+ },
+ {
+  "uid": "gov24:641000000137",
+  "title": "[용인 혜택] 경기도산후조리비지원",
+  "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1002198&bnefType=all&svcId=641000000137",
+  "status": "uploading",
+  "at": "2026-12-20T22:26:23",
+  "output": "20261220_222512_gov24-641000000137",
+  "theme": "benefit",
+  "forced": true
+ },
+ {
+  "uid": "gov24:641000000137",
+  "title": "[용인 혜택] 경기도산후조리비지원",
+  "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1002198&bnefType=all&svcId=641000000137",
+  "status": "posted",
+  "at": "2026-12-20T22:27:13",
+  "phrases": [
+   "",
+   "얼마, 누가, 어떻게",
+   "신청 전에 확인",
+   "갓 아기를 낳은 친구가 있다면 댓글로 태그해 주세요 👶 (출처: 정부24 보조금24)",
+   "용인 아기 낳았다면",
+   "50만원 지역화폐"
+  ],
+  "layout": "edition",
+  "hook_angle": "지역호명",
+  "critic": 70,
+  "rounds": 4,
+  "visual": "photo-v3+voice",
+  "photos": [
+   "assets/photos/money_36.jpg",
+   "assets/photos/money_17.jpg",
+   "assets/photos/money_24.jpg"
+  ],
+  "media_id": "18117501575146316",
+  "post_url": "https://www.instagram.com/reel/DhLAepPsXqu/"
  }
 ]
