@@ -11,7 +11,7 @@
 - 토큰·IG_USER_ID·Secrets는 그대로(같은 계정이라 그대로 작동). Claude 막히면 제미나이 대체.
 
 ## 다음 할 일
-1. 용인 글 다시 정상 게시되는지 확인: `gh run list --workflow post.yml -L 5`.
+1. 12/20 22:27 복귀 첫 글 게시 OK: https://www.instagram.com/reel/DhLAepPsXqu/ (출산 지역화폐). 단, 이 실행에서 suji·giheung·yuc·yongin.go.kr·apis.data.go.kr 전부 Actions에서 접속 시간 초과 → 남은 소스는 돈 정보뿐. 다음 2~3회 실행 로그에서 `수집 실패` 계속되면 국내 IP 수집(PC에서 수집→커밋) 검토.
 4. 1~2주 뒤 조회수 점검 → benchmark/instagram/views.md 맨 아래 '전환' 섹션에 상위/하위 줄 추가.
 5. 나중: 매일 '이번 주 신고가' 소스(12개월 최고가 비교, 캐시 필요).
 
