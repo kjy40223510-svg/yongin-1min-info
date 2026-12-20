@@ -27,7 +27,7 @@ FOLLOW_ASK = "나중에 다시 보려면 저장해 두세요. 용인 소식 매�
 
 def collect(only=None):
     srcs = [s for s in all_sources() if not only or s.name in only]
-    out, by_name = [], {s.name: s for s in srcs}
+    out, by_name, failed = [], {s.name: s for s in srcs}, set()
 
     def one(s):
         try:
@@ -36,11 +36,27 @@ def collect(only=None):
             return rows
         except Exception as e:   # 한 사이트가 막혀도 나머지는 계속
             log.error("수집 실패 %s: %s", s.name, str(e)[:160])
+            failed.add(s.name)
             return []
     with ThreadPoolExecutor(5) as ex:
         for rows in ex.map(one, srcs):
             out += rows
-    return list({n.uid: n for n in out}.values()), by_name
+    return list({n.uid: n for n in out}.values()), by_name, failed
+
+
+# 시청·구청 사이트는 해외(GitHub) IP 일부를 막음. 러너마다 IP가 달라 다음 실행에선 열리는 경우가 많음
+LOCAL = {"news", "press", "health", "semicon", "giheung", "suji", "culture"}
+DEFER_MIN = 45   # 시간대 시작 후 이 시간 안이면 미룸 (gate final 알림은 +90분)
+
+
+def should_defer(failed, now):
+    """용인 소스 절반 넘게 막혔고 아직 시간대 초반이면 이번 실행은 건너뛰고 다음 정시 실행에 맡김"""
+    from gate import SLOTS
+    if len(LOCAL & failed) * 2 <= len(LOCAL):
+        return False
+    mins = now.hour * 60 + now.minute
+    started = [mins - (h * 60 + m) for h, m in SLOTS if mins >= h * 60 + m]
+    return bool(started) and min(started) < DEFER_MIN
 
 
 def prepare(n, src, content, avoid=()):
@@ -127,7 +143,10 @@ def cross_post(hist, n, out):
 
 def run(a):
     hist = History()
-    notices, src = collect(a.source)
+    notices, src, failed = collect(a.source)
+    if not (a.dry_run or a.uid or a.source or a.force) and should_defer(failed, datetime.now()):
+        log.warning("용인 소스 접속 막힘(%s): 다음 정시 실행에서 다시 시도", ",".join(sorted(LOCAL & failed)))
+        return 0
     if a.uid:
         ranked = [n for n in notices if n.uid == a.uid]
         for n in ranked:

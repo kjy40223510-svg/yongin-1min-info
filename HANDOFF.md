@@ -11,7 +11,7 @@
 - 토큰·IG_USER_ID·Secrets는 그대로(같은 계정이라 그대로 작동). Claude 막히면 제미나이 대체.
 
 ## 다음 할 일
-1. 12/20 22:27 복귀 첫 글 게시 OK: https://www.instagram.com/reel/DhLAepPsXqu/ (출산 지역화폐). 단, 이 실행에서 suji·giheung·yuc·yongin.go.kr·apis.data.go.kr 전부 Actions에서 접속 시간 초과 → 남은 소스는 돈 정보뿐. 다음 2~3회 실행 로그에서 `수집 실패` 계속되면 국내 IP 수집(PC에서 수집→커밋) 검토.
+1. 12/20 22:27 복귀 첫 글 게시 OK: https://www.instagram.com/reel/DhLAepPsXqu/ (출산 지역화폐). 단, 이 실행에서 suji·giheung·yuc·yongin.go.kr·apis.data.go.kr 전부 Actions에서 접속 시간 초과 → 남은 소스는 돈 정보뿐. 원인: 시청·구청·data.go.kr가 일부 해외(GitHub) IP를 연결 단계에서 막음(PC에선 정상). 대책: main.should_defer — 용인 소스 절반 넘게 막히면 시간대 시작 45분 안에는 미루고 다음 정시 실행(새 IP)에서 재시도. 로그 `용인 소스 접속 막힘` 이 자주 보이면 다음 단계: 마지막 성공 수집 캐시 또는 PC 수집.
 4. 1~2주 뒤 조회수 점검 → benchmark/instagram/views.md 맨 아래 '전환' 섹션에 상위/하위 줄 추가.
 5. 나중: 매일 '이번 주 신고가' 소스(12개월 최고가 비교, 캐시 필요).
 
