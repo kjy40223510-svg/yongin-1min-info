@@ -7,7 +7,7 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-SLOTS = ((7, 30), (18, 0))   # 출근길·퇴근길. 용인 계정(12:00·20:30)과 겹치지 않게
+SLOTS = ((12, 0), (20, 30))   # 점심·밤 피크. 12/11부터 하루 2개(98% 건너뛰기 → 양보다 질)
 DAY_START = 6      # 새벽 수동 게시는 하루 몫에서 제외
 MAX_TRIES = 5      # 결과가 불확실한 업로드가 반복될 때의 상한
 HISTORY = Path(__file__).parent / "data/posted_history.json"

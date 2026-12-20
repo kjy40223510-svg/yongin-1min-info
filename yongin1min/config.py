@@ -9,7 +9,7 @@ OUTPUT, LOGS, DATA = ROOT / "output", ROOT / "logs", ROOT / "data"
 for _d in (OUTPUT, LOGS, DATA):
     _d.mkdir(exist_ok=True)
 HISTORY_FILE = DATA / "posted_history.json"
-HANDLE = "@seoul_apt_today"
+HANDLE = "@yongin_1min_info"
 MODEL = "claude-opus-5-5"
 
 

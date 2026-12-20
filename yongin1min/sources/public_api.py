@@ -12,8 +12,7 @@ from ..config import env
 from ..models import Notice
 from .base import Source
 
-GU = {"11110": "종로구", "11140": "중구", "11170": "용산구", "11200": "성동구", "11215": "광진구", "11230": "동대문구", "11260": "중랑구", "11290": "성북구", "11305": "강북구", "11320": "도봉구", "11350": "노원구", "11380": "은평구", "11410": "서대문구", "11440": "마포구", "11470": "양천구", "11500": "강서구", "11530": "구로구", "11545": "금천구", "11560": "영등포구", "11590": "동작구", "11620": "관악구", "11650": "서초구", "11680": "강남구", "11710": "송파구", "11740": "강동구"}
-REGION = "서울"
+GU = {"41461": "처인구", "41463": "기흥구", "41465": "수지구"}
 RTMS = "https://apis.data.go.kr/1613000/"
 NOTE = ("※ 실거래 신고 기한이 계약 후 30일이라 이후 신고분이 더 늘 수 있어요. 해제(취소)된 거래는 뺐어요. "
         "출처: 국토교통부 실거래가 공개시스템(공공데이터포털 API).")
@@ -46,21 +45,14 @@ class Apt(Source):
         first = today.replace(day=1) - timedelta(days=1)   # 지난달 (신고가 거의 다 들어온 달)
         ym, m = f"{first:%Y%m}", first.month
         out = []
-        fails = 0
         for gu, gname in GU.items():
-            try:   # 25개 구 중 하나가 시간 초과돼도 나머지는 살림
-                tr = [x for x in self._items("RTMSDataSvcAptTrade/getRTMSDataSvcAptTrade", gu, ym) if not x.get("cdealType")]
-                if len(tr) >= 10:
-                    out.append(self._trade(gu, gname, ym, m, tr, today))
-                rent = [x for x in self._items("RTMSDataSvcAptRent/getRTMSDataSvcAptRent", gu, ym) if x.get("monthlyRent", "0") in ("0", "")]
-                if len(rent) >= 10:
-                    out.append(self._rent(gu, gname, ym, m, rent, today))
-            except RuntimeError:
-                fails += 1
-                if fails >= 3 and not out:   # 서버가 아예 안 되면 25번 기다리지 않음
-                    raise
-        # 서울 25개 구라 호출이 많음(단지 상승은 6개월×25구=150회) → 요일을 나눠 하루 호출 한도(1,000회) 안에서
-        for f in [f for f, d in ((self._week, 3), (self._jump, 0)) if today.weekday() == d]:
+            tr = [x for x in self._items("RTMSDataSvcAptTrade/getRTMSDataSvcAptTrade", gu, ym) if not x.get("cdealType")]
+            if len(tr) >= 10:
+                out.append(self._trade(gu, gname, ym, m, tr, today))
+            rent = [x for x in self._items("RTMSDataSvcAptRent/getRTMSDataSvcAptRent", gu, ym) if x.get("monthlyRent", "0") in ("0", "")]
+            if len(rent) >= 10:
+                out.append(self._rent(gu, gname, ym, m, rent, today))
+        for f in (self._week, self._jump):
             try:
                 n = f(today)
                 if n:
@@ -106,13 +98,13 @@ class Apt(Source):
                           f"차이: {'+' if diff >= 0 else '-'}{won(abs(diff))}", "",
                           f"최근 3개월 가장 높은 거래: {int(top['dealMonth'])}월 {int(top['dealDay'])}일 {top['floor']}층 {won(amt(top))}",
                           f"준공: {top.get('buildYear', '')}년", "",
-                          f"서울 25개 구에서 두 기간 모두 84㎡대 거래가 3건 이상인 단지 {len(rows)}곳 중 중간값 차이가 가장 큰 단지예요. 거래 몇 건의 중간값이라 시세 전체를 대표하지는 않아요.", "", NOTE])
+                          f"용인 처인·기흥·수지에서 두 기간 모두 84㎡대 거래가 3건 이상인 단지 {len(rows)}곳 중 중간값 차이가 가장 큰 단지예요. 거래 몇 건의 중간값이라 시세 전체를 대표하지는 않아요.", "", NOTE])
         wk = today.isocalendar()
         return Notice(f"apt:jump:{wk[0]}-{wk[1]:02d}", f"[실거래 단지] {apt} 84㎡ 1년 새 중간값 {'+' if diff >= 0 else '-'}{won(abs(diff))}",
                       "https://rt.molit.go.kr/", today, self.label, self.name, body=body, theme="estate")
 
     def _week(self, today):
-        """주간 연재: 이번 달 지금까지 신고된 서울 국민평형(84㎡대) 매매를 단지별로 — '우리 단지 얼마'에 답하는 공유용 글"""
+        """주간 연재: 이번 달 지금까지 신고된 용인 국민평형(84㎡대) 매매를 단지별로 — '우리 단지 얼마'에 답하는 공유용 글"""
         ym = f"{today:%Y%m}"
         rows = []
         for gu, gname in GU.items():
@@ -131,9 +123,9 @@ class Apt(Source):
             lines.append(f"{i}. {apt}({gname} {dong}) 전용 84㎡대 {len(xs)}건 · 가장 최근 {int(last['dealMonth'])}월 {int(last['dealDay'])}일 "
                          f"{last['floor']}층 {won(amt(last))}" + (f" · 이번 달 범위 {won(min(map(amt, xs)))}~{won(max(map(amt, xs)))}" if len(xs) > 1 else ""))
         wk = today.isocalendar()
-        body = "\n".join([f"서울 아파트 전용 84㎡대 매매 실거래: {today.month}월 1일부터 계약되고 {today.month}월 {today.day}일까지 신고된 {len(rows)}건 (25개 구)", "",
+        body = "\n".join([f"용인 아파트 전용 84㎡대 매매 실거래: {today.month}월 1일부터 계약되고 {today.month}월 {today.day}일까지 신고된 {len(rows)}건 (처인구·기흥구·수지구)", "",
                           "[거래가 많았던 단지 순]", *lines, "", NOTE])
-        return Notice(f"apt:week:{wk[0]}-{wk[1]:02d}", f"[실거래 주간] 서울 84㎡ {today.month}월 단지별 실거래 {len(rows)}건",
+        return Notice(f"apt:week:{wk[0]}-{wk[1]:02d}", f"[실거래 주간] 용인 84㎡ {today.month}월 단지별 실거래 {len(rows)}건",
                       "https://rt.molit.go.kr/", today, self.label, self.name, body=body, theme="estate")
 
     @staticmethod

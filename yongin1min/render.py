@@ -243,7 +243,7 @@ def context(post, notice, out: Path, tl=None) -> dict:
         m = re.search(r"(\d+)\s*(곳|개)", notice.title)
         if m:
             count, unit = int(m[1]), m[2]
-    label = {"apt": "서울 아파트 실거래"}.get(notice.adapter) or NAMES[post.topic]
+    label = {"money": "용인 사람 돈 정보", "apt": "용인 집값 실거래", "gov24": "용인 사람 혜택"}.get(notice.adapter) or NAMES[post.topic]
     bg, credit = backdrops(post, notice, photos, out)
     # 장면별 배경: 1장 후킹+상황(0~6초), 나머지는 정보 장면을 나눠 맡음
     from .voice import timeline

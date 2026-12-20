@@ -58,8 +58,11 @@ def rank(notices, history, theme=None, max_age=12):
             if any(u.startswith("money:") for u in recent_all):
                 continue
             n.score += 12   # 12/14 조회수 상위(연금저축 114, 연말정산 91)라 8 → 12
-        if n.adapter == "apt":   # 12/18 서울 실거래 전용 계정이 돼서 40시간 간격 제한 없앰. 매매를 전세보다 먼저
-            n.score += 10 + (4 if n.uid.startswith("apt:trade:") else 0) + (12 if n.uid.startswith(("apt:week:", "apt:jump:")) else 0)   # 주간 단지별 연재(공유용)를 그 주 실거래 글 중 먼저
+        if n.adapter == "apt":   # 실거래 글은 40시간에 1개 (구·매매/전세를 돌아가며)
+            since40 = (datetime.now() - timedelta(hours=40)).isoformat()
+            if any(r["uid"].startswith("apt:") for r in history.rows if r["status"] == "posted" and r["at"] >= since40):
+                continue
+            n.score += 10 + (12 if n.uid.startswith(("apt:week:", "apt:jump:")) else 0)   # 주간 단지별 연재(공유용)를 그 주 실거래 글 중 먼저
         if n.adapter == "gov24":   # 용인·경기 혜택은 하루 1개
             if any(u.startswith("gov24:") for u in recent_all):
                 continue
@@ -72,6 +75,6 @@ def rank(notices, history, theme=None, max_age=12):
     picked.sort(key=lambda x: (-x.score, -x.posted.toordinal()))
     out = []
     for n in picked:
-        if n.uid.startswith("apt:") or not any(similar(n.title, o.title) for o in out):   # 실거래는 구마다 다른 글
+        if not any(similar(n.title, o.title) for o in out):
             out.append(n)
     return out
