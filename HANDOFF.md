@@ -2,7 +2,7 @@
 
 ## 지금 상태 (2026-12-20)
 - 12/20 사용자 결정: 서울 실거래 전환 취소, 용인 정보로 복귀. 코드는 56e69ab 상태로 되돌림. 12/18~20 서울 시도 중 게시 0건(국토부 API가 Actions에서 시간 초과).
-- 프로필(아이디 seoul_apt_today·이름·소개·사진)은 용인으로 되돌려야 함 — 아래 다음 할 일 1.
+- 프로필 복구 확인 완료(12/20): 아이디 yongin_1min_info, 이름 용인시1분정보, 용인 소개·사진. post.yml 다시 켜짐(active).
 
 ## (지난 기록) 12/18
 - 사용자 결정(12/18): 용인 계정을 서울 아파트 실거래 계정으로 바꿈. 기존 게시물은 삭제 말고 **보관**(사용자가 앱에서 직접). 아이디도 사용자가 바꿈.
@@ -11,10 +11,7 @@
 - 토큰·IG_USER_ID·Secrets는 그대로(같은 계정이라 그대로 작동). Claude 막히면 제미나이 대체.
 
 ## 다음 할 일
-0. 프로필 복구 확인: 아이디 yongin_1min_info, 이름 용인시1분정보, 소개·사진 용인. config.py HANDLE은 이미 @yongin_1min_info.
-1. 사용자가 새 아이디 알려 주면: yongin1min/config.py HANDLE 변경 → 커밋.
-2. `gh workflow enable post.yml` → `gh workflow run post.yml`(dry run) → 로그·화면 확인 → `gh workflow run post.yml -f dry_run=false`로 첫 글.
-3. 프로필 이름·소개를 서울 실거래로 바꾸라고 사용자에게 안내(초안 제공).
+1. 용인 글 다시 정상 게시되는지 확인: `gh run list --workflow post.yml -L 5`.
 4. 1~2주 뒤 조회수 점검 → benchmark/instagram/views.md 맨 아래 '전환' 섹션에 상위/하위 줄 추가.
 5. 나중: 매일 '이번 주 신고가' 소스(12개월 최고가 비교, 캐시 필요).
 
