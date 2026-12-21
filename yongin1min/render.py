@@ -179,6 +179,8 @@ def _cc0(post, notice, k):
     season = SEASON.get(date.today().month, "")
     t = POOL_TOPIC.get(post.topic, post.topic)
     cand = [x for x in pool if x["topic"] == t and x.get("season", "") in ("", season) and (ROOT / x["file"]).exists()]
+    if notice.adapter == "culture" and re.search(r"콘서트|음악회|밴드|투어", notice.title):
+        cand = [x for x in cand if x["query"] == "concert crowd"] or cand
     fresh = [x for x in cand if x["file"] not in _recent_photos()] or cand
     import random
     random.Random(notice.uid).shuffle(fresh)
@@ -191,12 +193,14 @@ def backdrops(post, notice, photos, out: Path, k=3):
     ④ 포토코리아 같은 장소 ⑤ 최근 45일 용인시 풍경·행사 사진 ⑥ 포토코리아 계절 풍경 ⑦ 주제별 CC0 참고 이미지
     집값·전국 돈 정보 글은 특정 장소처럼 보이면 안 돼서 ⑦만."""
     import random
-    from . import cityphotos
+    from . import cityphotos, performer
     local = notice.adapter not in ("money", "apt")
+    show = notice.adapter == "culture"   # 공연 글에 고궁·풍경 사진을 깔면 무슨 글인지 알 수 없음 (12/21 거미 콘서트)
+    scenic = post.topic in SCENIC and not show
     city = ([], False)
     if local:
         try:
-            city = cityphotos.pick(notice, post.topic in SCENIC, _recent_photos(), random.Random(notice.uid), k)
+            city = cityphotos.pick(notice, scenic, _recent_photos(), random.Random(notice.uid), k)
         except Exception as e:
             log.warning("용인시 보도사진 고르기 실패: %s", type(e).__name__)
 
@@ -205,13 +209,14 @@ def backdrops(post, notice, photos, out: Path, k=3):
         return pm, "사진 " + " ".join(dict.fromkeys("@" + p["account"] for p in pm)) + "(허락받아 사용)"
 
     steps = [
-        permitted if local else None,
+        lambda: performer.backdrop(notice, out),
+        permitted if local and not show else None,
         lambda: ([{"src": p["src"], "file": None} for p in photos if not p["keep"]], "사진 한국관광공사(공공누리)"),
         (lambda: (cityphotos.fetch(city[0], out, k), "사진 용인특례시(공공누리 1유형)")) if local and city[1] else None,
-        (lambda: (_yongin_photos(post, notice, out, k, "named"), "사진 한국관광공사 포토코리아")) if local else None,
+        (lambda: (_yongin_photos(post, notice, out, k, "named"), "사진 한국관광공사 포토코리아")) if local and not show else None,
         # 계절 풍경: 생활 글은 최근 용인시 사진 먼저, 놀거리는 포토코리아(관광지 사진이 더 어울림) 먼저
         *([(lambda: (cityphotos.fetch(city[0], out, k), "사진 용인특례시(공공누리 1유형)")) if local and city[0] and not city[1] else None,
-           (lambda: (_yongin_photos(post, notice, out, k, "scenic"), "사진 한국관광공사 포토코리아")) if local else None][::1 if post.topic == "notice" else -1]),
+           (lambda: (_yongin_photos(post, notice, out, k, "scenic"), "사진 한국관광공사 포토코리아")) if local and not show else None][::1 if post.topic == "notice" else -1]),
         lambda: (_cc0(post, notice, k), "참고 이미지 CC0"),
     ]
     picked, credits = [], []
@@ -251,7 +256,8 @@ def context(post, notice, out: Path, tl=None) -> dict:
     t3, t4 = tl["t3"], tl["t4"]
     cuts = [0, t3] + ([t3 + (t4 - t3) / 2] if len(bg) > 2 else []) + [t4 + 0.5]
     bgs = [dict(src=b["src"], file=b["file"], a=round(cuts[i], 2), b=round(cuts[i + 1], 2)) for i, b in enumerate(bg[:len(cuts) - 1])]
-    return dict(post=post, tl=tl, topic=post.topic, layout=layout, names=NAMES, label=label, source=notice.source, handle=HANDLE,
+    ask = re.sub(r"\s*\(출처:.*?\)\s*|[^\w\s가-힣.,?!~·%]", "", post.closing).strip()   # 끝 장에 댓글 질문을 크게
+    return dict(ask=ask, performer=notice.performer, post=post, tl=tl, topic=post.topic, layout=layout, names=NAMES, label=label, source=notice.source, handle=HANDLE,
                 bgs=bgs, credit=credit, issue=_issue(), day=f"{date.today():%m.%d}", photos=photos, count=count, unit=unit,
                 cover_photo=next((p["src"] for p in photos if not p["keep"]), None),
                 css=(ROOT / "templates/themes.css").read_text("utf8"),

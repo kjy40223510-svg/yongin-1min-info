@@ -15,12 +15,12 @@ FPS = 30
 
 def make_reel(post, notice, out: Path):
     out.mkdir(parents=True, exist_ok=True)
-    # A/B (12/13~): 짝수 회차는 짧은 버전(사실 2개, 마무리 1.6초). 평균 시청 시간이 1~2초라 끝까지 보는 비율·반복 재생을 노림.
+    # A/B (12/13~): 짝수 회차는 짧은 버전(사실 2개, 마무리 3초). 평균 시청 시간이 1~2초라 끝까지 보는 비율·반복 재생을 노림.
     # visual.json의 style에 +short로 남겨 인사이트와 비교
     short = _issue() % 2 == 0 and len(post.facts) > 2
     if short:
         post = post.model_copy(update={"facts": post.facts[:2]})
-    tl, voice = narrate(post, out, end=1.6 if short else None)
+    tl, voice = narrate(post, out, end=3.0 if short else None)
     ctx = context(post, notice, out, tl)
     html = env().get_template("reel.html").render(**ctx)
     (out / "visual.json").write_text(json.dumps({"style": ("photo-v3" if ctx["bgs"] else "type-v3") + ("+voice" if voice else "") + ("+short" if short else ""),

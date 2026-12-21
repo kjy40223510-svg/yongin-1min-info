@@ -7,7 +7,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0B0C0E}
 .reel{position:relative;width:1080px;height:1920px;overflow:hidden;background:#0B0C0E;color:#fff;--mute:rgba(255,255,255,.78);--line:rgba(255,255,255,.28)}
 .bgp{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover;opacity:0;will-change:transform,opacity}
 .veil{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(8,9,11,.55) 0%,rgba(8,9,11,.08) 22%,rgba(8,9,11,.10) 40%,rgba(8,9,11,.82) 66%,rgba(8,9,11,.94) 100%)}
-.dim{position:absolute;inset:0;z-index:1;background:rgba(8,9,11,.66);opacity:0}
+.dim{position:absolute;inset:0;z-index:1;background:rgba(8,9,11,.40);opacity:0}
 .grain{position:absolute;inset:0;z-index:1;opacity:.07;background-image:radial-gradient(rgba(255,255,255,.9) 1px,transparent 1px);background-size:5px 5px;mix-blend-mode:overlay}
 .reel .top{position:absolute;left:72px;right:72px;top:150px;z-index:4;color:#fff}
 .reel .mast{border-bottom:4px solid currentColor}
@@ -50,6 +50,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0B0C0E}
 .end .cta{margin-top:56px}
 .end .cta b{font-size:60px}
 .end .cta b em{color:var(--pop)}
+.end .cta .ask{font-size:50px;font-weight:800;line-height:1.35;letter-spacing:-.04em;margin:0 0 40px;padding:30px 36px;border-radius:28px 28px 28px 6px;background:var(--pop);color:#0B0C0E;word-break:keep-all}
 .r-src{position:absolute;left:72px;right:72px;top:262px;font-size:25px;text-shadow:0 1px 8px rgba(0,0,0,.6);font-weight:700;color:rgba(255,255,255,.72);z-index:4}
 </style></head><body>
 {% import "parts.html" as k with context %}
@@ -61,7 +62,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0B0C0E}
 
   {# 0~t3(1.8초 이상, 목소리 길이에 맞춤): 썸네일형 후킹. 사진 위 하단 1/3에 굵은 흰 글씨 + 핵심어 하나를 화면 폭만큼 #}
   <div class="st hook low" data-a="0,{{ t3 }},up">
-    {% if post.cover_emoji %}<div class="sticker" data-a="0,0,stick">{{ post.cover_emoji }}</div>{% endif %}
+    {% if post.cover_emoji and not performer %}<div class="sticker" data-a="0,0,stick">{{ post.cover_emoji }}</div>{% endif %}
     <div data-a="0,0,pop">{{ k.kicker(label) }}</div>
     <div class="r-hook">{% set hi = post.highlight %}{% for l in post.headline %}{% if hi and hi in l %}{% set pp = l.split(hi, 1) %}{% if pp[0].strip() %}<span class="setup">{{ pp[0].strip() }}</span>{% endif %}<span class="punch" data-count="{{ hi }}">{{ hi }}</span>{% if pp[1].strip() %}<span class="setup">{{ pp[1].strip() }}</span>{% endif %}{% else %}<span class="setup">{{ l }}</span>{% endif %}{% endfor %}</div>
     {% if post.hashtags %}<div class="tagchip" data-a="0,0,pop">{{ post.hashtags[0] if post.hashtags[0].startswith('#') else '#' ~ post.hashtags[0] }}</div>{% endif %}
@@ -82,7 +83,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0B0C0E}
     {{ k.kicker('CHECK') }}
     <h2 style="margin-top:24px">{{ post.point_heading }}</h2>
     <ol class="checks">{% for p in post.points[:2] %}<div data-a="{{ t4 + 0.2 + 0.5 * loop.index0 }},0,left">{{ k.check(p, loop.index) }}</div>{% endfor %}</ol>
-    <div class="cta" data-a="{{ t4 + 1.0 }},0,pop"><div><b>도움 됐다면 <em>좋아요·팔로우</em></b><span>용인 정보, 매일 골라 올려요</span></div></div>
+    <div class="cta" data-a="{{ t4 + 0.6 }},0,pop"><div>{% if ask %}<p class="ask">💬 {{ ask }}</p>{% endif %}<b>용인 살면 <em>팔로우</em></b><span>지원금·요금·갈 곳, 매일 골라 올려요</span></div></div>
   </div>
 
   <div class="top" id="top">{{ k.mast('No.%03d · %s'|format(issue, day)) }}<div class="bar"><i id="bar"></i></div></div>
@@ -135,7 +136,7 @@ function fit() {
     while (s > 110 && h.scrollWidth > w) { s -= 6; h.style.fontSize = s + 'px'; }
   });
   document.querySelectorAll('.st').forEach(st => {
-    const els = [...st.querySelectorAll('.r-hook .setup,.r-hook .punch,.r-sub,.r-sub small,h2,.fval,.flabel,.fno,.checks h3,.checks p,.cta b,.kicker,.sticker,.frame img')];
+    const els = [...st.querySelectorAll('.r-hook .setup,.r-hook .punch,.r-sub,.r-sub small,h2,.fval,.flabel,.fno,.checks h3,.checks p,.cta b,.ask,.kicker,.sticker,.frame img')];
     const base = els.map(e => e.matches('.frame img') ? e.offsetHeight : parseFloat(getComputedStyle(e).fontSize));
     let k = 1;
     const over = () => st.scrollHeight > st.clientHeight + 2 || st.scrollWidth > st.clientWidth + 2;

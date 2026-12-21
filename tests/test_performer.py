@@ -1,0 +1,33 @@
+from types import SimpleNamespace as N
+from unittest.mock import patch
+
+from yongin1min import performer as p
+from yongin1min.select import rank
+
+PAGES = [{"title": "거미", "extract": "거미는 거미목에 속하는 절지동물의 총칭이다."},
+         {"title": "거미 (가수)", "extract": "거미(본명: 박지연, 1981년 ~ )는 대한민국의 가수이다.", "pageimage": "g.jpg"}]
+
+
+def info(lic, w=651):
+    return [{"imageinfo": [{"width": w, "height": 822, "thumburl": "u",
+                            "extmetadata": {"LicenseShortName": {"value": lic}, "Artist": {"value": "<b>합창단</b>"}}}]}]
+
+
+def look(title, lic="CC BY 3.0", pages=PAGES):
+    with patch.object(p, "_api", lambda host, **k: pages if host.startswith("ko.") else info(lic)):
+        return p.lookup(title)
+
+
+def test_performer():
+    got = look("[공연·전시] 거미 전국투어 콘서트 GUMMY Tour 2026-27")
+    assert (got["name"], got["role"], got["photo"]["by"]) == ("거미", "가수", "합창단")
+    assert look("[공연·전시] 거미 콘서트", "CC BY-SA 4.0")["photo"] is None      # 동일조건 라이선스는 사진 안 씀
+    assert look("[공연·전시] 거미 콘서트", pages=PAGES[:1]) is None             # 곤충 문서뿐이면 아무것도 안 함
+    assert look("[공연·전시] 키즈클래식 연말 특별 공연") is None
+
+
+def test_single_complex_below_district():
+    from datetime import date
+    mk = lambda uid, t: __import__("yongin1min.models", fromlist=["Notice"]).Notice(uid, t, "", date.today(), "s", "apt", theme="estate")
+    out = rank([mk("apt:jump:1", "[실거래 단지] 가나아파트 84㎡"), mk("apt:trade:1", "[실거래] 처인구 11월 전세 177건")], N(rows=[], seen=lambda n: False))
+    assert [n.uid for n in out] == ["apt:trade:1", "apt:jump:1"]

@@ -19,6 +19,8 @@ class Notice:
     theme: Optional[str] = None
     start: Optional[date] = None
     end: Optional[date] = None   # magazine / benefit / estate
+    performer: str = ''                  # "가수 거미" (performer.py가 확인한 공연 출연자)
+    performer_photo: Optional[dict] = None
     images: list = field(default_factory=list)   # [{name, url, license}] 한국관광공사 사진 (공공누리 유형 포함)
 
 

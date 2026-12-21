@@ -8,7 +8,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
 
-from yongin1min import copywriter, editor, quality, threads, uploader
+from yongin1min import copywriter, editor, performer, quality, threads, uploader
 from yongin1min.config import LOGS, OUTPUT
 from yongin1min.history import History
 from yongin1min.models import Notice, Post
@@ -118,6 +118,7 @@ def prepare(n, src, content, avoid=()):
     if len(n.body) > 40000:   # 일부만 읽고 쓰면 조건을 빠뜨릴 수 있어 게시하지 않음
         log.info("본문이 너무 길어 건너뜀: %s", n.title)
         return None
+    performer.enrich(n)
     if content:
         post = Post.model_validate_json(Path(content).read_text("utf8"))
         err = copywriter.verify(post, n)
@@ -138,6 +139,9 @@ def prepare(n, src, content, avoid=()):
         accs = re.findall(r"@[\w.]+", cr.split("(허락받아 사용)")[0]) if "(허락받아 사용)" in cr else []
         if accs:
             cap = cap.rstrip() + "\n\n📷 " + " ".join(accs) + " 님 사진 (허락받아 사용)"
+        if n.performer_photo and "위키미디어" in cr:   # CC BY 조건: 저작자·라이선스·편집 표시
+            ph = n.performer_photo
+            cap = cap.rstrip() + f"\n\n📷 {n.performer} 사진: {ph['by']}, {ph['license']}, Wikimedia Commons (잘라서 사용)"
     except (OSError, ValueError):
         pass
     (out / "caption.txt").write_text(cap, "utf8")

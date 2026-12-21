@@ -48,7 +48,7 @@ def rank(notices, history, theme=None, max_age=12):
         if n.adapter == "culture":   # 공연은 많으니 최근에 올렸으면 뒤로, 인기 장르는 앞으로
             n.score += (4 if re.search(r"뮤지컬|연극|콘서트|발레|호두까기|만원|크리스마스|매직|마술|전시", n.title) else 0)
             n.score -= 6 if recent[-1:] and recent[-1].startswith(("culture:", "roundup:")) else 0
-            n.score -= 6   # 12/14 조회수: 단일 공연 24~44 vs 돈·혜택 91~152 (benchmark/instagram/views.md)
+            n.score -= 12   # 조회수: 단일 공연 24~57 vs 돈·혜택 91~152 (benchmark/instagram/views.md)
         if n.uid.startswith("roundup:"):
             n.score += 12
         if n.adapter == "tour":
@@ -62,7 +62,7 @@ def rank(notices, history, theme=None, max_age=12):
             since40 = (datetime.now() - timedelta(hours=40)).isoformat()
             if any(r["uid"].startswith("apt:") for r in history.rows if r["status"] == "posted" and r["at"] >= since40):
                 continue
-            n.score += 10 + (12 if n.uid.startswith(("apt:week:", "apt:jump:")) else 0)   # 주간 단지별 연재(공유용)를 그 주 실거래 글 중 먼저
+            n.score += 10 - (12 if n.uid.startswith(("apt:week:", "apt:jump:")) else 0)   # 12/21 조회수: 단지별 19·19 vs 구 전체 63·108 → 가산점을 감점으로
         if n.adapter == "gov24":   # 용인·경기 혜택은 하루 1개
             if any(u.startswith("gov24:") for u in recent_all):
                 continue

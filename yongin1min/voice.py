@@ -15,7 +15,7 @@ import requests
 
 log = logging.getLogger(__name__)
 URL = "https://api.typecast.ai/v1/text-to-speech/with-timestamps"
-MIN_COVER, MIN_FACT, MIN_END = 1.8, 2.0, 2.8
+MIN_COVER, MIN_FACT, MIN_END = 1.8, 2.0, 4.0   # 끝 장 4초: 댓글 질문을 읽을 시간
 EMOJI = re.compile("[\U0001F000-\U0001FFFF☀-➿️‍]")
 
 
