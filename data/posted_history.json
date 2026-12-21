@@ -1975,5 +1975,42 @@
   ],
   "media_id": "17918171001575082",
   "post_url": "https://www.instagram.com/reel/DhMhNXnome8/"
+ },
+ {
+  "uid": "culture:16869",
+  "title": "[공연·전시] 거미 전국투어 콘서트 GUMMY Tour Concert 2026-27 < LOVE >-용인",
+  "url": "https://www.yongin.go.kr/partInfo/cultureArt/BD_selectCultureArt.do?q_showIdx=16869&q_year=2027&q_month=01",
+  "status": "uploading",
+  "at": "2026-12-21T20:58:06",
+  "output": "20261221_205517_culture-16869",
+  "theme": "benefit",
+  "forced": false
+ },
+ {
+  "uid": "culture:16869",
+  "title": "[공연·전시] 거미 전국투어 콘서트 GUMMY Tour Concert 2026-27 < LOVE >-용인",
+  "url": "https://www.yongin.go.kr/partInfo/cultureArt/BD_selectCultureArt.do?q_showIdx=16869&q_year=2027&q_month=01",
+  "status": "posted",
+  "at": "2026-12-21T20:58:57",
+  "phrases": [
+   "",
+   "일시와 가격",
+   "예매 전에 챙길 것",
+   "같이 갈 친구를 태그해 주세요 👯 (출처: 용인특례시청)",
+   "거미 용인 콘서트",
+   "121,000원부터"
+  ],
+  "layout": "lineup",
+  "hook_angle": "숫자",
+  "critic": 71,
+  "rounds": 4,
+  "visual": "photo-v3+voice",
+  "photos": [
+   "photoko:1569335",
+   "photoko:1569327",
+   "photoko:2587843"
+  ],
+  "media_id": "18043930802846230",
+  "post_url": "https://www.instagram.com/reel/DhNbLAtzgfX/"
  }
 ]
