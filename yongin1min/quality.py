@@ -95,8 +95,8 @@ def check(p, source_text, source_label):
         err.append("hook_options는 3개, headline은 hook_pick 번 후보와 똑같아야 함")
     if not p.highlight or not any(p.highlight in h for h in p.headline):
         err.append("highlight가 헤드라인 안에 없음")
-    if not 2 <= len(p.facts) <= 4 or not 1 <= len(p.points) <= 3:
-        err.append("facts 2~4개, points 1~3개여야 함")
+    if not 2 <= len(p.facts) <= 6 or not 1 <= len(p.points) <= 3:
+        err.append("facts 2~6개, points 1~3개여야 함")
     if any(not x.emoji for x in p.facts + p.points) or not p.cover_emoji:
         err.append("facts/points/cover 이모지 누락")
     if len(p.stats) > 3 or not 2 <= len(p.caption_body) <= 5:

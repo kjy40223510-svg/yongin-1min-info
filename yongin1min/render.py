@@ -28,7 +28,7 @@ FIT = """() => [...document.querySelectorAll('.card')].map(c => {
                      : e.matches('.frames figure') ? (e.style.height = v + 'px') : (e.style.fontSize = v + 'px');
   let k = 1;
   const over = () => c.scrollHeight > c.clientHeight + 1 || c.scrollWidth > c.clientWidth + 1;
-  while (over() && k > .78) { k -= .02; els.forEach((e, i) => set(e, base[i] * k)); }
+  while (over() && k > .60) { k -= .02; els.forEach((e, i) => set(e, base[i] * k)); }
   return {name: c.dataset.name, scale: k, ok: !over()};
 })"""
 
