@@ -1939,5 +1939,41 @@
   ],
   "media_id": "18117501575146316",
   "post_url": "https://www.instagram.com/reel/DhLAepPsXqu/"
+ },
+ {
+  "uid": "apt:jump:2026-52",
+  "title": "[실거래 단지] 광교경남아너스빌 84㎡ 1년 새 중간값 +4억 3,500만원",
+  "url": "https://rt.molit.go.kr/",
+  "status": "uploading",
+  "at": "2026-12-21T12:31:34",
+  "output": "20261221_123047_apt-jump-2026-52",
+  "theme": "estate",
+  "forced": false
+ },
+ {
+  "uid": "apt:jump:2026-52",
+  "title": "[실거래 단지] 광교경남아너스빌 84㎡ 1년 새 중간값 +4억 3,500만원",
+  "url": "https://rt.molit.go.kr/",
+  "status": "posted",
+  "at": "2026-12-21T12:32:24",
+  "phrases": [
+   "",
+   "작년과 지금 비교",
+   "보기 전에 체크",
+   "사는 단지나 눈여겨보는 단지 있으면 댓글로 남겨 주세요 💬🏠 (출처: 국토교통부 실거래가)",
+   "상현동 84㎡ 1년 새",
+   "4억 3,500만원 차이?"
+  ],
+  "layout": "edition",
+  "hook_angle": "질문",
+  "critic": 68,
+  "rounds": 4,
+  "visual": "photo-v3+voice+short",
+  "photos": [
+   "assets/photos/home_05.jpg",
+   "assets/photos/home_25.jpg"
+  ],
+  "media_id": "17918171001575082",
+  "post_url": "https://www.instagram.com/reel/DhMhNXnome8/"
  }
 ]
