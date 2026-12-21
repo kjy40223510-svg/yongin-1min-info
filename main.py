@@ -202,6 +202,7 @@ def run(a):
         log.warning("용인 소스 접속 막힘(%s): 다음 정시 실행에서 다시 시도", ",".join(sorted(LOCAL & failed)))
         return 0
     if a.uid:
+        copywriter.MIN_USEFULNESS = 1   # 사람이 지정한 글은 실익 점수로 건너뛰지 않음 (사실 검수·심사 하한은 그대로)
         ranked = [n for n in notices if n.uid == a.uid]
         for n in ranked:
             n.theme = a.theme or theme_for(n)
