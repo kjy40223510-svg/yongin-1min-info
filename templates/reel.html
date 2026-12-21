@@ -7,7 +7,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0B0C0E}
 .reel{position:relative;width:1080px;height:1920px;overflow:hidden;background:#0B0C0E;color:#fff;--mute:rgba(255,255,255,.78);--line:rgba(255,255,255,.28)}
 .bgp{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover;opacity:0;will-change:transform,opacity}
 .veil{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(8,9,11,.55) 0%,rgba(8,9,11,.08) 22%,rgba(8,9,11,.10) 40%,rgba(8,9,11,.82) 66%,rgba(8,9,11,.94) 100%)}
-.dim{position:absolute;inset:0;z-index:1;background:rgba(8,9,11,.40);opacity:0}
+.dim{position:absolute;inset:0;z-index:1;background:rgba(8,9,11,.50);opacity:0}
 .grain{position:absolute;inset:0;z-index:1;opacity:.07;background-image:radial-gradient(rgba(255,255,255,.9) 1px,transparent 1px);background-size:5px 5px;mix-blend-mode:overlay}
 .reel .top{position:absolute;left:72px;right:72px;top:150px;z-index:4;color:#fff}
 .reel .mast{border-bottom:4px solid currentColor}
@@ -41,6 +41,11 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0B0C0E}
 .fact .fval mark{color:var(--pop)}
 .fact .frame{align-self:flex-start;margin-bottom:34px;background:#fff;padding:14px;border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
 .fact .frame img{display:block;max-width:560px;max-height:460px;object-fit:contain}
+/* 표: 줄이 하나씩 쌓이고 끝까지 남음 */
+.table .trow{padding:24px 0;border-top:3px solid var(--line)}
+.table .flabel{display:block;font-size:48px;font-weight:800;color:var(--pop);letter-spacing:-.03em;text-shadow:0 2px 12px rgba(0,0,0,.7)}
+.table .fval{font-size:88px;font-weight:900;line-height:1.14;letter-spacing:-.055em;margin-top:6px;word-break:keep-all;text-wrap:balance;text-shadow:0 4px 26px rgba(0,0,0,.55)}
+.table .fval mark{color:#fff}
 /* 끝 장 */
 .endbg{position:absolute;inset:0;background:#0B0C0E;z-index:2}
 .end{color:#F4F2EC;--mute:#A5A9B2;--line:rgba(244,242,236,.2);--ac:var(--pop)}
@@ -68,8 +73,12 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0B0C0E}
     {% if post.hashtags %}<div class="tagchip" data-a="0,0,pop">{{ post.hashtags[0] if post.hashtags[0].startswith('#') else '#' ~ post.hashtags[0] }}</div>{% endif %}
   </div>
 
-  {# t3~t4: 핵심 정보 한 장면에 하나 #}
-  {% for f in post.facts %}{% set a = tl.fs[loop.index0] %}{% set z = tl.fs[loop.index0 + 1] if not loop.last else t4 %}
+  {# t3~t4: 항목 3개 이상은 한 화면에 쌓이는 표(유튜브 1위 형식 '내 칸 찾기'), 아니면 한 장면에 하나 #}
+  {% if table %}<div class="st table" data-a="{{ t3 }},{{ t4 }},up">
+    <h2>{{ post.fact_heading }}</h2>
+    {% for f in post.facts %}<div class="trow" data-a="{{ tl.fs[loop.index0] }},0,left"><div class="flabel">{{ f.emoji ~ ' ' if f.emoji }}{{ f.label }}</div><div class="fval">{{ k.hl(f.value) }}</div></div>{% endfor %}
+  </div>{% endif %}
+  {% for f in post.facts if not table %}{% set a = tl.fs[loop.index0] %}{% set z = tl.fs[loop.index0 + 1] if not loop.last else t4 %}
   <div class="st fact" data-a="{{ a }},{{ z }},up">
     {% if layout == 'guide' %}{% for ph in photos if ph.name and (ph.name in f.value or ph.name in f.label or f.label in ph.name) %}{% if loop.first %}<div class="frame" data-a="{{ a + 0.1 }},0,pop"><img src="{{ ph.src }}"></div>{% endif %}{% endfor %}{% endif %}
     <div class="fno">{{ '%02d'|format(loop.index) }} <em>/ {{ '%02d'|format(nf) }}</em></div>

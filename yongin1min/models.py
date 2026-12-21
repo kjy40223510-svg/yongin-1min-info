@@ -68,7 +68,7 @@ class Post(BaseModel):
     highlight: str = Field(description="릴스 썸네일에 화면 폭만큼 크게 들어갈 핵심어. 공백 빼고 8자 이내(0~4단어), 숫자·금액·개수·날짜 우선(예: 661세대, 30% 환급, 4개). headline 한 줄 안에 글자 그대로 들어 있어야 함")
     sub: str = Field(description="커버 보조 문장. 해요체 45자 이내")
     fact_heading: str = Field(description="2번 카드 제목. 12자 이내의 추임새 있는 말. 예: 그래서 언제 어디서?")
-    facts: List[Pair] = Field(description="2~4개. 당장 필요한 것만: 언제/어디서/누가/얼마/어떻게")
+    facts: List[Pair] = Field(description="2~4개(구간표는 최대 6개). 당장 필요한 것만: 언제/어디서/누가/얼마/어떻게")
     stats: List[Stat] = Field(description="핵심 수치 0~3개. 원문에 있는 값만")
     point_heading: str = Field(description="3번 카드 제목. 12자 이내의 추임새 있는 말. 예: 이건 알고 가세요")
     points: List[Point] = Field(description="1~3개. 가거나 신청할 사람에게 실제로 쓸모 있는 것만. 없으면 1개만")

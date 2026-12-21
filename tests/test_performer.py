@@ -31,3 +31,10 @@ def test_single_complex_below_district():
     mk = lambda uid, t: __import__("yongin1min.models", fromlist=["Notice"]).Notice(uid, t, "", date.today(), "s", "apt", theme="estate")
     out = rank([mk("apt:jump:1", "[실거래 단지] 가나아파트 84㎡"), mk("apt:trade:1", "[실거래] 처인구 11월 전세 177건")], N(rows=[], seen=lambda n: False))
     assert [n.uid for n in out] == ["apt:trade:1", "apt:jump:1"]
+
+
+def test_backdrop_never_empty(tmp_path):
+    from yongin1min import render
+    files = {x["file"] for x in __import__("json").loads(render.POOL.read_text("utf8"))}
+    with patch.object(render, "_recent_photos", lambda n=12: files):   # 전부 최근에 쓴 사진이어도 3장
+        assert len(render._cc0(N(topic="money"), N(uid="u", adapter="money", title="t"), 3)) == 3

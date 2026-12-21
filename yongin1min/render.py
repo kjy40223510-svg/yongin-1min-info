@@ -181,10 +181,11 @@ def _cc0(post, notice, k):
     cand = [x for x in pool if x["topic"] == t and x.get("season", "") in ("", season) and (ROOT / x["file"]).exists()]
     if notice.adapter == "culture" and re.search(r"콘서트|음악회|밴드|투어", notice.title):
         cand = [x for x in cand if x["query"] == "concert crowd"] or cand
-    fresh = [x for x in cand if x["file"] not in _recent_photos()] or cand
     import random
-    random.Random(notice.uid).shuffle(fresh)
-    return [{"src": (ROOT / x["file"]).resolve().as_uri(), "file": x["file"]} for x in fresh[:k]]
+    random.Random(notice.uid).shuffle(cand)
+    recent = _recent_photos()
+    cand.sort(key=lambda x: x["file"] in recent)   # 안 쓴 사진 먼저, 모자라면 썼던 사진으로 k장 채움 (12/21 배경이 까맣게 빈 문제)
+    return [{"src": (ROOT / x["file"]).resolve().as_uri(), "file": x["file"]} for x in cand[:k]]
 
 
 def backdrops(post, notice, photos, out: Path, k=3):
@@ -256,8 +257,10 @@ def context(post, notice, out: Path, tl=None) -> dict:
     t3, t4 = tl["t3"], tl["t4"]
     cuts = [0, t3] + ([t3 + (t4 - t3) / 2] if len(bg) > 2 else []) + [t4 + 0.5]
     bgs = [dict(src=b["src"], file=b["file"], a=round(cuts[i], 2), b=round(cuts[i + 1], 2)) for i, b in enumerate(bg[:len(cuts) - 1])]
+    if bgs:
+        bgs[-1]["b"] = round(t4 + 0.5, 2)   # 사진이 모자라도 끝 장 전까지 배경이 비지 않게
     ask = re.sub(r"\s*\(출처:.*?\)\s*|[^\w\s가-힣.,?!~·%]", "", post.closing).strip()   # 끝 장에 댓글 질문을 크게
-    return dict(ask=ask, performer=notice.performer, post=post, tl=tl, topic=post.topic, layout=layout, names=NAMES, label=label, source=notice.source, handle=HANDLE,
+    return dict(ask=ask, table=len(post.facts) >= 3 and layout != "guide", performer=notice.performer, post=post, tl=tl, topic=post.topic, layout=layout, names=NAMES, label=label, source=notice.source, handle=HANDLE,
                 bgs=bgs, credit=credit, issue=_issue(), day=f"{date.today():%m.%d}", photos=photos, count=count, unit=unit,
                 cover_photo=next((p["src"] for p in photos if not p["keep"]), None),
                 css=(ROOT / "templates/themes.css").read_text("utf8"),
