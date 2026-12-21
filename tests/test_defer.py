@@ -18,3 +18,16 @@ def test_cache_roundtrip(tmp_path, monkeypatch):
     main.CACHE.write_text(json.dumps({"at": D.now().isoformat(), "rows": [row]}), "utf8")
     got = main.load_cache({"suji"})
     assert got[0].body == "b" and got[0].posted.year == 2026 and main.load_cache({"news"}) == []
+
+
+def test_failed_source_not_restamped(monkeypatch):
+    import main
+    from types import SimpleNamespace
+
+    def boom():
+        raise OSError("blocked")
+    monkeypatch.setattr(main, "all_sources", lambda: [SimpleNamespace(name="gosi", list=boom)])
+    monkeypatch.setattr(main, "load_cache", lambda names: [SimpleNamespace(uid="old", adapter="gosi")])
+    assert len(main.collect()[0]) == 1
+    rows, _, failed = main.collect(fallback=False)
+    assert rows == [] and failed == {"gosi"}

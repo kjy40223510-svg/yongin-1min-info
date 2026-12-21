@@ -25,7 +25,7 @@ log = logging.getLogger("yongin")
 FOLLOW_ASK = "나중에 다시 보려면 저장해 두세요. 용인 소식 매일 올리니 팔로우도 해 주세요."   # 저장·공유가 릴스 추천 신호(12/15)
 
 
-def collect(only=None):
+def collect(only=None, fallback=True):
     srcs = [s for s in all_sources() if not only or s.name in only]
     out, by_name, failed = [], {s.name: s for s in srcs}, set()
 
@@ -41,7 +41,7 @@ def collect(only=None):
     with ThreadPoolExecutor(5) as ex:
         for rows in ex.map(one, srcs):
             out += rows
-    cached = load_cache(failed)   # 막힌 소스는 PC가 국내 IP로 모아 둔 목록으로 대신
+    cached = load_cache(failed) if fallback else []   # 막힌 소스는 PC가 국내 IP로 모아 둔 목록으로 대신
     for name in {n.adapter for n in cached}:
         log.info("캐시 사용 %-10s %d건 (PC 수집분)", name, sum(n.adapter == name for n in cached))
     failed -= {n.adapter for n in cached}
@@ -77,7 +77,7 @@ def save_cache(per_source=10):
     """PC 전용: 막히기 쉬운 소스를 국내 IP로 수집, 아직 안 올린 소식은 본문까지 받아 data/source_cache.json에 저장"""
     from dataclasses import asdict
     hist = History()
-    notices, src, failed = collect(CACHED)
+    notices, src, failed = collect(CACHED, fallback=False)   # 옛 캐시를 새 시각으로 다시 저장하지 않게
     keep = []
     for name in CACHED - failed:
         new = sorted((n for n in notices if n.adapter == name and not hist.seen(n)), key=lambda n: n.posted, reverse=True)
