@@ -43,3 +43,12 @@ def test_backdrop_never_empty(tmp_path):
 def test_pick_gemini():
     from yongin1min.copywriter import pick_gemini
     assert pick_gemini(["gemini-2.5-flash-lite", "gemini-3-flash", "gemini-3-flash-preview-tts", "gemini-2.5-flash", "gemini-3-pro"]) == "gemini-3-flash"
+
+
+def test_events_without_money_dropped():
+    from datetime import date
+    from yongin1min.models import Notice
+    mk = lambda uid, t: Notice(uid, t, "", date.today(), "s", "news")
+    out = rank([mk("yongin:1", "용인특례시, 내달 2일 ‘2027년 독서마라톤 대회’ 시작"), mk("yongin:2", "용인시 마을버스 요금 조정 안내"),
+                mk("yongin:3", "청년 강연 참가자 모집, 참가비 무료")], N(rows=[], seen=lambda n: False))
+    assert [n.uid for n in out][:1] == ["yongin:2"] and "yongin:1" not in [n.uid for n in out]
