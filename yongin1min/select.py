@@ -33,6 +33,15 @@ def theme_for(n) -> str:
     return "benefit" if BENEFIT.search(n.title) else "magazine"
 
 
+def remind(n, history):
+    """유명 가수 공연은 한 번 올렸어도, 7일 넘게 지났고 공연이 7일 안이면 한 번 더 (12/22: 이은미 12/4 게시 → 12/25 공연)"""
+    if n.adapter != "culture" or not n.start or not 0 <= (n.start - date.today()).days <= 7:
+        return False
+    rows = [r for r in history.rows if r["uid"] == n.uid and r["status"] == "posted"]
+    week = (datetime.now() - timedelta(days=7)).isoformat()
+    return len(rows) == 1 and rows[0]["at"] < week and bool(performer.find(n))
+
+
 def rank(notices, history, theme=None, max_age=12):
     picked = []
     # 연속 감점은 최근 20시간 안에 올린 글만 기준 (못 올린 날 같은 감점이 계속 남아 후보가 바닥나는 것 방지)
@@ -42,7 +51,7 @@ def rank(notices, history, theme=None, max_age=12):
     last = next((r.get("theme") for r in reversed(history.rows) if r["status"] == "uploading"), None)
     for n in notices:
         age = (date.today() - n.posted).days
-        if not 0 <= age <= max_age or DROP.search(n.title) or OUTSIDE.search(n.title) or history.seen(n):
+        if not 0 <= age <= max_age or DROP.search(n.title) or OUTSIDE.search(n.title) or (history.seen(n) and not remind(n, history)):
             continue
         n.theme = theme_for(n)
         if theme and n.theme != theme:

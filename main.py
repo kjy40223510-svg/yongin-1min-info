@@ -16,7 +16,7 @@ from yongin1min.reel import make_reel
 from yongin1min.render import layout_of, render, to_jpeg
 
 FORMAT = os.getenv("POST_FORMAT", "reels")   # reels | carousel
-from yongin1min.select import rank, theme_for
+from yongin1min.select import rank, remind, theme_for
 from yongin1min.sources import all_sources
 
 log = logging.getLogger("yongin")
@@ -80,7 +80,7 @@ def save_cache(per_source=10):
     notices, src, failed = collect(CACHED, fallback=False)   # 옛 캐시를 새 시각으로 다시 저장하지 않게
     keep = []
     for name in CACHED - failed:
-        new = sorted((n for n in notices if n.adapter == name and not hist.seen(n)), key=lambda n: n.posted, reverse=True)
+        new = sorted((n for n in notices if n.adapter == name and (not hist.seen(n) or remind(n, hist))), key=lambda n: n.posted, reverse=True)
         for n in new[:per_source]:
             try:
                 n.body = n.body or src[name].detail(n)

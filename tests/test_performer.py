@@ -65,3 +65,17 @@ def test_star_concert_first():
         out = rank([money, star], N(rows=[], seen=lambda n: False))
     p.lookup.cache_clear()
     assert out[0].uid == "culture:1" and out[0].performer == "가수 거미"
+
+
+def test_star_reminder_once():
+    from datetime import date, timedelta
+    from yongin1min.models import Notice
+    from yongin1min.select import remind
+    n = Notice("culture:9", "[공연·전시] 거미 콘서트", "", date.today(), "s", "culture")
+    n.start = date.today() + timedelta(3)
+    old = [{"uid": "culture:9", "status": "posted", "at": "2026-01-01T12:00:00"}]
+    with patch.object(p, "find", lambda n: {"name": "거미"}):
+        assert remind(n, N(rows=old))
+        assert not remind(n, N(rows=old * 2))                     # 두 번째 알림은 없음
+        n.start = date.today() + timedelta(20)
+        assert not remind(n, N(rows=old))                         # 공연이 아직 멀면 없음
