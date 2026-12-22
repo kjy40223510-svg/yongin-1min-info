@@ -14,7 +14,8 @@ def info(lic, w=651):
 
 
 def look(title, lic="CC BY 3.0", pages=PAGES):
-    with patch.object(p, "_api", lambda host, **k: pages if host.startswith("ko.") else info(lic)):
+    p.lookup.cache_clear()
+    with patch.object(p, "_api", lambda host, **k: (pages if "links" not in k.get("prop", "") else []) if host.startswith("ko.") else info(lic)):
         return p.lookup(title)
 
 
@@ -52,3 +53,15 @@ def test_events_without_money_dropped():
     out = rank([mk("yongin:1", "용인특례시, 내달 2일 ‘2027년 독서마라톤 대회’ 시작"), mk("yongin:2", "용인시 마을버스 요금 조정 안내"),
                 mk("yongin:3", "청년 강연 참가자 모집, 참가비 무료")], N(rows=[], seen=lambda n: False))
     assert [n.uid for n in out][:1] == ["yongin:2"] and "yongin:1" not in [n.uid for n in out]
+
+
+def test_star_concert_first():
+    from datetime import date
+    from yongin1min.models import Notice
+    star = Notice("culture:1", "[공연·전시] 거미 전국투어 콘서트", "", date.today(), "s", "culture")
+    money = Notice("yongin:2", "용인시 마을버스 요금 조정 안내", "", date.today(), "s", "news")
+    with patch.object(p, "_api", lambda host, **k: PAGES if host.startswith("ko.") else info("CC BY 3.0")):
+        p.lookup.cache_clear()
+        out = rank([money, star], N(rows=[], seen=lambda n: False))
+    p.lookup.cache_clear()
+    assert out[0].uid == "culture:1" and out[0].performer == "가수 거미"

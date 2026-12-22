@@ -2,6 +2,7 @@
 import re
 from datetime import date, datetime, timedelta
 
+from . import performer
 from .history import similar
 
 DROP = re.compile(r"공시송달|입찰|용역|식단표|당첨자|표창|감사패|회의록|임원|사칭|반송|과태료|낙찰|수의계약|간담회|유공자|"
@@ -53,7 +54,11 @@ def rank(notices, history, theme=None, max_age=12):
         n.score += 6 if money else 0
         if EVENT.search(n.title) and not money:
             continue   # 돈 얘기 없는 참여형 행사는 후보에서 뺌
-        if n.adapter == "culture":   # 공연은 많으니 최근에 올렸으면 뒤로, 인기 장르는 앞으로
+        star = n.adapter == "culture" and performer.find(n)
+        if star:   # 12/22 사용자: 유명 가수 공연은 꼭 올려 줘 → 위키백과에 문서 있는 가수·배우면 최우선
+            n.performer = f"{star['role']} {star['name']}"
+            n.score += 40
+        elif n.adapter == "culture":   # 공연은 많으니 최근에 올렸으면 뒤로, 인기 장르는 앞으로
             n.score += (4 if re.search(r"뮤지컬|연극|콘서트|발레|호두까기|만원|크리스마스|매직|마술|전시", n.title) else 0)
             n.score -= 6 if recent[-1:] and recent[-1].startswith(("culture:", "roundup:")) else 0
             n.score -= 12   # 조회수: 단일 공연 24~57 vs 돈·혜택 91~152 (benchmark/instagram/views.md)

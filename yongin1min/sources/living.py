@@ -96,7 +96,9 @@ class Culture(Source):
 
     def list(self):
         out, today = {}, date.today()
-        for q in {(today.year, today.month), ((today + timedelta(21)).year, (today + timedelta(21)).month)}:
+        from ..performer import NAME
+        far = lambda t: bool(NAME.match(t))   # 가수 이름 + 콘서트·투어: 표가 일찍 팔리니 60일 앞까지
+        for q in {((today + timedelta(d)).year, (today + timedelta(d)).month) for d in (0, 21, 40, 60)}:
             s = self.soup(f"{self.BASE}BD_selectCultureArtCalList.do?q_year={q[0]}&q_month={q[1]:02d}")
             for a in s.select('a[href*="q_showIdx="]'):
                 idx = re.search(r"q_showIdx=(\d+)", a["href"])[1]
@@ -106,17 +108,17 @@ class Culture(Source):
                     m = re.search(r"(20\d\d-\d\d-\d\d)\s*~\s*(20\d\d-\d\d-\d\d)", box.get_text(" "))
                     if m:
                         break
-                if not m or idx in out or to_date(m[2]) < today or (to_date(m[1]) - today).days > 21:
+                if not m or idx in out or to_date(m[2]) < today:
                     continue
                 lines = [x.strip() for x in box.get_text("\n").split("\n") if x.strip()]
                 k = next((i for i, x in enumerate(lines) if "팝업 닫기" in x), -1)
                 title = lines[k + 1] if k + 1 < len(lines) else lines[0]
-                if len(title) > 4 and not SKIP.search(title):
+                if len(title) > 4 and not SKIP.search(title) and (to_date(m[1]) - today).days <= (60 if far(title) else 21):
                     out[idx] = Notice(f"culture:{idx}", f"[공연·전시] {title}", self.abs(self.BASE, a["href"]),
                                       today, self.label, self.name, theme="benefit")
                     out[idx].start, out[idx].end = to_date(m[1]), to_date(m[2])
         items = list(out.values())
-        single = [n for n in items if 2 <= (n.start - today).days <= 21]
+        single = [n for n in items if 2 <= (n.start - today).days <= (60 if far(n.title.split("] ", 1)[-1]) else 21)]
         return single + self._roundup(items, today)
 
     def _roundup(self, items, today):
