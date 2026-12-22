@@ -110,18 +110,42 @@ def _ask_cli(exe, system, prompt, model_cls):
     return model_cls.model_validate_json(m[0])
 
 
+def _gemini_fallback(base, head):
+    import urllib.request
+    with urllib.request.urlopen(urllib.request.Request(f"{base}?pageSize=200", headers=head), timeout=30) as r:
+        names = [m["name"].split("/")[-1] for m in json.load(r).get("models", []) if "generateContent" in m.get("supportedGenerationMethods", [])]
+    return pick_gemini(names)
+
+
+def pick_gemini(names):
+    """'gemini-3-flash' 처럼 이름에 flash가 든 일반 모델 중 버전이 가장 높은 것 (lite·이미지·음성·미리보기 제외)"""
+    ok = [n for n in names if re.fullmatch(r"gemini-[\d.]+-flash(-\d+)?", n)]
+    if not ok:
+        raise RuntimeError("쓸 수 있는 제미나이 flash 모델이 없음")
+    return max(ok, key=lambda n: [float(x) for x in re.findall(r"[\d.]+", n)[:1]])
+
+
 def _ask_gemini(system, prompt, model_cls):
     """Google AI Studio 무료 등급 키(GEMINI_API_KEY). 사실 검증(verify)도 같은 경로라 fail-closed는 그대로."""
     import urllib.request
+    import urllib.error
     model = env("GEMINI_MODEL") or "gemini-2.5-flash"
     body = {"contents": [{"role": "user", "parts": [{"text": _full(system, prompt, model_cls)}]}],
             "generationConfig": {"responseMimeType": "application/json"}}
-    req = urllib.request.Request(
-        f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-        data=json.dumps(body).encode(), method="POST",
-        headers={"Content-Type": "application/json", "x-goog-api-key": env("GEMINI_API_KEY")})
+    head = {"Content-Type": "application/json", "x-goog-api-key": env("GEMINI_API_KEY")}
+    base = "https://generativelanguage.googleapis.com/v1beta/models"
+    send = lambda m: urllib.request.urlopen(urllib.request.Request(f"{base}/{m}:generateContent", data=json.dumps(body).encode(),
+                                                                   method="POST", headers=head), timeout=300)
     try:
-        with urllib.request.urlopen(req, timeout=300) as r:
+        try:
+            r = send(model)
+        except urllib.error.HTTPError as e:   # 모델이 내려가면 404 (12/21) → 지금 쓸 수 있는 최신 flash로 한 번 더
+            if e.code != 404:
+                raise
+            model = _gemini_fallback(base, head)
+            log.warning("제미나이 모델 없음 → %s 사용", model)
+            r = send(model)
+        with r:
             out = json.load(r)
         text = "".join(p.get("text", "") for p in out["candidates"][0]["content"]["parts"])
     except Exception as e:   # 키 오류·무료 한도 초과·차단 응답 → 게시 안 함

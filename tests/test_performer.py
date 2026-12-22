@@ -38,3 +38,8 @@ def test_backdrop_never_empty(tmp_path):
     files = {x["file"] for x in __import__("json").loads(render.POOL.read_text("utf8"))}
     with patch.object(render, "_recent_photos", lambda n=12: files):   # 전부 최근에 쓴 사진이어도 3장
         assert len(render._cc0(N(topic="money"), N(uid="u", adapter="money", title="t"), 3)) == 3
+
+
+def test_pick_gemini():
+    from yongin1min.copywriter import pick_gemini
+    assert pick_gemini(["gemini-2.5-flash-lite", "gemini-3-flash", "gemini-3-flash-preview-tts", "gemini-2.5-flash", "gemini-3-pro"]) == "gemini-3-flash"
