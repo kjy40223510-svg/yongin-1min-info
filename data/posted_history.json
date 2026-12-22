@@ -2012,5 +2012,63 @@
   ],
   "media_id": "18043930802846230",
   "post_url": "https://www.instagram.com/reel/DhNbLAtzgfX/"
+ },
+ {
+  "uid": "cheoin:85398",
+  "title": "2026년 12월 정기분 자동차세 납부안내",
+  "url": "https://www.cheoingu.go.kr/home/boardView.do?menu_no=969&brd_mgrno=256&brd_no=85398",
+  "status": "skipped",
+  "at": "2026-12-22T12:28:40"
+ },
+ {
+  "uid": "yongin:20261217163702588",
+  "title": "[상하수도] 전자고지 신청 수용가 상하수도 요금 할인 안내",
+  "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1015&q_clCode=1&q_bbscttSn=20261217163702588",
+  "status": "skipped",
+  "at": "2026-12-22T12:28:59"
+ },
+ {
+  "uid": "money:pension-age-by-birth",
+  "title": "[돈 정보] 국민연금 수령 나이 출생연도별",
+  "url": "https://www.index.go.kr/unify/idx-info.do?idxCd=2709",
+  "status": "skipped",
+  "at": "2026-12-22T12:29:23"
+ },
+ {
+  "uid": "gov24:405000000645",
+  "title": "[용인 혜택] 산모·신생아 건강관리 지원",
+  "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1004059&bnefType=all&svcId=405000000645",
+  "status": "uploading",
+  "at": "2026-12-22T12:32:12",
+  "output": "20261222_123111_gov24-405000000645",
+  "theme": "benefit",
+  "forced": false
+ },
+ {
+  "uid": "gov24:405000000645",
+  "title": "[용인 혜택] 산모·신생아 건강관리 지원",
+  "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1004059&bnefType=all&svcId=405000000645",
+  "status": "posted",
+  "at": "2026-12-22T12:33:03",
+  "phrases": [
+   "",
+   "대상과 신청 방법",
+   "우리 집도 해당될까",
+   "출산을 준비하는 이웃이 떠오른다면 이 글을 보내 주세요 💌🍼 (출처: 정부24 보조금24)",
+   "용인 출산 가정이라면",
+   "집으로 관리사 방문"
+  ],
+  "layout": "edition",
+  "hook_angle": "지역호명",
+  "critic": 67,
+  "rounds": 3,
+  "visual": "photo-v3+table",
+  "photos": [
+   "assets/photos/money_39.jpg",
+   "assets/photos/money_38.jpg",
+   "assets/photos/money_36.jpg"
+  ],
+  "media_id": "18107015153424316",
+  "post_url": "https://www.instagram.com/reel/DhPGEcnz8UG/"
  }
 ]
