@@ -2070,5 +2070,49 @@
   ],
   "media_id": "18107015153424316",
   "post_url": "https://www.instagram.com/reel/DhPGEcnz8UG/"
+ },
+ {
+  "uid": "yongin:20261222080305202",
+  "title": "용인특례시, 돼지 구제역 발생… 가축 이동제한 등 긴급 대응",
+  "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261222080305202",
+  "status": "skipped",
+  "at": "2026-12-22T21:21:14"
+ },
+ {
+  "uid": "yongin:20261222080141730",
+  "title": "용인특례시, 내달 2일 ‘2027년 독서마라톤 대회’ 시작",
+  "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261222080141730",
+  "status": "uploading",
+  "at": "2026-12-22T21:26:09",
+  "output": "20261222_212312_yongin-20261222080141730",
+  "theme": "magazine",
+  "forced": false
+ },
+ {
+  "uid": "yongin:20261222080141730",
+  "title": "용인특례시, 내달 2일 ‘2027년 독서마라톤 대회’ 시작",
+  "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261222080141730",
+  "status": "posted",
+  "at": "2026-12-22T21:26:58",
+  "phrases": [
+   "",
+   "참가 안내",
+   "책 펴기 전에",
+   "짧은 거리와 긴 거리 중 어느 쪽에 도전할지 댓글로 남기고, 신청 전에 저장과 팔로우 해 두세요 👟 (출처: 용인특례시청)",
+   "용인서 책 읽고",
+   "완주하면 기념품"
+  ],
+  "layout": "edition",
+  "hook_angle": "지역호명",
+  "critic": 69,
+  "rounds": 3,
+  "visual": "photo-v3+table",
+  "photos": [
+   "assets/photos/notice_02.jpg",
+   "assets/photos/notice_11.jpg",
+   "assets/photos/notice_05.jpg"
+  ],
+  "media_id": "18122134133039235",
+  "post_url": "https://www.instagram.com/reel/DhQDLORhH7f/"
  }
 ]
