@@ -2186,5 +2186,42 @@
   ],
   "media_id": "18097120265202535",
   "post_url": "https://www.instagram.com/reel/DhRpr56vtfO/"
+ },
+ {
+  "uid": "gov24:641000000144",
+  "title": "[용인 혜택] 누리과정 차액보육료 지원",
+  "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1002226&bnefType=all&svcId=641000000144",
+  "status": "uploading",
+  "at": "2026-12-23T22:41:56",
+  "output": "20261223_224001_gov24-641000000144",
+  "theme": "benefit",
+  "forced": false
+ },
+ {
+  "uid": "gov24:641000000144",
+  "title": "[용인 혜택] 누리과정 차액보육료 지원",
+  "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1002226&bnefType=all&svcId=641000000144",
+  "status": "posted",
+  "at": "2026-12-23T22:43:35",
+  "phrases": [
+   "",
+   "아이 나이별 금액",
+   "방문 전에 체크",
+   "아이가 다니는 곳은 민간인가요, 가정인가요? 댓글로 알려 주세요.\n방문하기 전에 금액 다시 보게 저장해 두고, 어린이집 보내는 집에도 공유해 주세요 🔖\n용인 육아 지원 소식은 팔로우하고 받아 보세요. (출처: 정부24 보조금24)",
+   "용인 가정어린이집 3~5세",
+   "보육료 131,000원 지원"
+  ],
+  "layout": "edition",
+  "hook_angle": "지역호명",
+  "critic": 74,
+  "rounds": 2,
+  "visual": "photo-v3+voice+table",
+  "photos": [
+   "assets/photos/money_24.jpg",
+   "assets/photos/money_39.jpg",
+   "assets/photos/money_17.jpg"
+  ],
+  "media_id": "18115630970098528",
+  "post_url": "https://www.instagram.com/reel/DhSwu13iQxu/"
  }
 ]
