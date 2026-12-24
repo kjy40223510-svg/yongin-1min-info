@@ -2223,5 +2223,42 @@
   ],
   "media_id": "18115630970098528",
   "post_url": "https://www.instagram.com/reel/DhSwu13iQxu/"
+ },
+ {
+  "uid": "money:min-wage-2027",
+  "title": "[돈 정보] 2027 최저임금",
+  "url": "https://www.wikitree.co.kr/articles/1175291",
+  "status": "uploading",
+  "at": "2026-12-24T14:59:55",
+  "output": "20261224_145902_money-min-wage-2027",
+  "theme": "benefit",
+  "forced": false
+ },
+ {
+  "uid": "money:min-wage-2027",
+  "title": "[돈 정보] 2027 최저임금",
+  "url": "https://www.wikitree.co.kr/articles/1175291",
+  "status": "posted",
+  "at": "2026-12-24T15:00:44",
+  "phrases": [
+   "",
+   "시급, 월급, 기간",
+   "월급 볼 때 체크",
+   "알바하는 친구나 수습 중인 동료가 떠오르면 이 기준을 보내 주세요 👀 (출처: 위키트리·futurechosun.com)",
+   "1월부터 내 시급",
+   "1만 700원 밑인가요?"
+  ],
+  "layout": "edition",
+  "hook_angle": "질문",
+  "critic": 73,
+  "rounds": 3,
+  "visual": "photo-v3+voice+table",
+  "photos": [
+   "assets/photos/money_38.jpg",
+   "assets/photos/money_36.jpg",
+   "assets/photos/money_02.jpg"
+  ],
+  "media_id": "18042779003895690",
+  "post_url": "https://www.instagram.com/reel/DhUgj4cBrpT/"
  }
 ]
