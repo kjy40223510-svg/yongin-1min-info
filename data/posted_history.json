@@ -2260,5 +2260,42 @@
   ],
   "media_id": "18042779003895690",
   "post_url": "https://www.instagram.com/reel/DhUgj4cBrpT/"
+ },
+ {
+  "uid": "culture:16995",
+  "title": "[공연·전시] 이은미 콘서트 with 오케스트라 : 추억이 핀다 - 용인",
+  "url": "https://www.yongin.go.kr/partInfo/cultureArt/BD_selectCultureArt.do?q_showIdx=16995&q_year=2026&q_month=12",
+  "status": "uploading",
+  "at": "2026-12-24T22:47:09",
+  "output": "20261224_224621_culture-16995",
+  "theme": "benefit",
+  "forced": false
+ },
+ {
+  "uid": "culture:16995",
+  "title": "[공연·전시] 이은미 콘서트 with 오케스트라 : 추억이 핀다 - 용인",
+  "url": "https://www.yongin.go.kr/partInfo/cultureArt/BD_selectCultureArt.do?q_showIdx=16995&q_year=2026&q_month=12",
+  "status": "posted",
+  "at": "2026-12-24T22:48:00",
+  "phrases": [
+   "",
+   "공연 정보",
+   "관람 전 확인",
+   "크리스마스에 같이 갈 사람, 댓글에 태그해 주세요 🎻\n용인 공연 소식은 팔로우 (출처: 용인특례시청)",
+   "크리스마스에 뭐 해요?",
+   "가수 이은미 콘서트"
+  ],
+  "layout": "lineup",
+  "hook_angle": "질문",
+  "critic": 72,
+  "rounds": 2,
+  "visual": "photo-v3+table",
+  "photos": [
+   "commons:Lee_Eun-Mi.jpg",
+   "assets/photos/play_21.jpg",
+   "assets/photos/play_22.jpg"
+  ],
+  "media_id": "17890891668502775",
+  "post_url": "https://www.instagram.com/reel/DhVWCLEzMEI/"
  }
 ]
