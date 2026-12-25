@@ -262,6 +262,12 @@ def run(a):
         hist.add(n, "posted", phrases=[p.get(k, "") for k in ("lead", "fact_heading", "point_heading", "closing")] + p.get("headline", []),
                  **cr, **res)
         log.info("업로드 완료 %s %s", res["media_id"], res["post_url"])
+        if not os.environ.get("GITHUB_ACTIONS"):   # 12/25 PC 게시 기록을 안 올려서 클라우드가 같은 글을 또 올림 → PC 게시는 바로 push
+            import subprocess
+            for c in (["git", "pull", "-q", "--rebase", "--autostash"], ["git", "commit", "-qm", "history (PC)", "--", "data/posted_history.json"], ["git", "push", "-q"]):
+                if subprocess.run(c).returncode:
+                    log.error("PC 게시 기록 push 실패: %s → 직접 data/posted_history.json을 push하세요", " ".join(c))
+                    break
         cross_post(hist, n, out)
     if not done and not failed and skipped and not a.dry_run and not a.uid:
         pass_slot(hist, f"후보 {skipped}개 모두 약해서")
