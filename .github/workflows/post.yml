@@ -9,6 +9,7 @@ on:
       dry_run: {description: "업로드 없이 시험", type: boolean, default: true}
       uid: {description: "소식 ID (선택)", type: string, default: ""}
       force: {description: "간격 제한 1회 무시", type: boolean, default: false}
+      gated: {description: "밀린 몫이 있을 때만 (PC 정시 깨우기용)", type: boolean, default: false}
 permissions: {contents: write}
 concurrency: {group: post, cancel-in-progress: false}
 jobs:
@@ -34,24 +35,24 @@ jobs:
       - id: gate
         run: python3 gate.py
       - uses: actions/setup-python@v5
-        if: github.event_name == 'workflow_dispatch' || steps.gate.outputs.due == 'true'
+        if: (github.event_name == 'workflow_dispatch' && !inputs.gated) || steps.gate.outputs.due == 'true'
         with: {python-version: "3.11", cache: pip}
-      - if: github.event_name == 'workflow_dispatch' || steps.gate.outputs.due == 'true'
+      - if: (github.event_name == 'workflow_dispatch' && !inputs.gated) || steps.gate.outputs.due == 'true'
         run: pip install -r requirements.txt && playwright install --with-deps --only-shell chromium && (sudo apt-get install -y -qq fonts-noto-color-emoji || true)   # 릴스 이모지 스티커
-      - if: github.event_name == 'workflow_dispatch' || steps.gate.outputs.due == 'true'
+      - if: (github.event_name == 'workflow_dispatch' && !inputs.gated) || steps.gate.outputs.due == 'true'
         run: npm install -g @anthropic-ai/claude-code
       - name: threads token refresh   # 7일마다 자동 연장, 암호화해서 data/에 저장
-        if: github.event_name == 'workflow_dispatch' || steps.gate.outputs.due == 'true'
+        if: (github.event_name == 'workflow_dispatch' && !inputs.gated) || steps.gate.outputs.due == 'true'
         continue-on-error: true
         env:
           THREADS_KEY: ${{ secrets.THREADS_KEY }}
         run: python -X utf8 main.py threads refresh --auto
       - name: threads stats   # 최근 Threads 반응 수집 → 잘 되는 첫 줄을 더 자주 사용
-        if: github.event_name == 'workflow_dispatch' || steps.gate.outputs.due == 'true'
+        if: (github.event_name == 'workflow_dispatch' && !inputs.gated) || steps.gate.outputs.due == 'true'
         continue-on-error: true
         run: python -X utf8 main.py threads stats
       - name: run
-        if: github.event_name == 'workflow_dispatch' || steps.gate.outputs.due == 'true'
+        if: (github.event_name == 'workflow_dispatch' && !inputs.gated) || steps.gate.outputs.due == 'true'
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}   # 구독 사용 (API 과금 없음)
           UID_ARG: ${{ inputs.uid }}
@@ -67,5 +68,5 @@ jobs:
         if: always()
         with: {name: output, path: "output/", retention-days: 7, if-no-files-found: ignore}
       - name: daily check
-        if: always() && github.event_name == 'schedule'
+        if: always() && (github.event_name == 'schedule' || inputs.gated)
         run: python3 gate.py final
