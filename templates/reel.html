@@ -27,6 +27,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0B0C0E}
 .r-hook span{display:block}
 .r-hook .setup{font-size:100px;font-weight:900;line-height:1.12;letter-spacing:-.06em;white-space:nowrap}
 .r-hook .punch{font-size:330px;font-weight:900;line-height:1;letter-spacing:-.075em;color:var(--pop);white-space:nowrap;margin:6px 0 14px}
+.bait{position:absolute;left:56px;right:56px;top:300px;z-index:4;background:#FFE14D;color:#0B0C0E;font-size:76px;font-weight:900;letter-spacing:-.05em;line-height:1.15;padding:22px 30px;border-radius:18px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.45);transform:rotate(-1.5deg)}
 .tagchip{align-self:flex-start;margin-top:34px;font-size:44px;font-weight:800;padding:16px 30px;border-radius:99px;background:var(--pop);color:#0B0C0E;letter-spacing:-.02em}
 /* 상황 한 줄: 반투명 판 위에 */
 .panel{background:rgba(8,9,11,.58);border-left:12px solid var(--pop);border-radius:6px 28px 28px 6px;padding:52px 56px}
@@ -66,6 +67,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0B0C0E}
   <div class="veil"></div><div class="dim" id="dim"></div><div class="grain"></div>
 
   {# 0~t3(1.8초 이상, 목소리 길이에 맞춤): 썸네일형 후킹. 사진 위 하단 1/3에 굵은 흰 글씨 + 핵심어 하나를 화면 폭만큼 #}
+  {% if post.bait %}<div class="bait" data-a="0,{{ t3 }},up">{{ post.bait }}</div>{% endif %}
   <div class="st hook low" data-a="0,{{ t3 }},up">
     {% if post.cover_emoji and not performer %}<div class="sticker" data-a="0,0,stick">{{ post.cover_emoji }}</div>{% endif %}
     <div data-a="0,0,pop">{{ k.kicker(label) }}</div>

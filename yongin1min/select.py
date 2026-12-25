@@ -21,6 +21,9 @@ YOUNG = [(r"청약|분양|행복주택|입주자|임대주택|GTX|플랫폼시�
 # 12/22 사용자: "책 읽고 완주하면 기념품 이런 거 올리지 마, 돈 되고 어그로 끌릴 걸로". 참여형 행사는 돈 얘기가 없으면 크게 감점
 EVENT = re.compile(r"독서|마라톤|대회|백일장|공모전|강연|강좌|특강|교육생|체험|캠페인|기념품|완주|발대식|봉사|동아리|서포터즈|챌린지|전시회")
 MONEY = re.compile(r"\d[\d,]*\s*(만\s*)?원|요금|인상|인하|환급|세금|세액|과태료|보험료|지원금|수당|바우처|할인|감면|무료|분양가|전세|매매|집값|실거래|연금|월급|최저임금")
+# 12/25 사용자: "주제도 좀 좋은 걸로". 용인 사람이 단톡방에 퍼 나르는 건 집값·교통 호재 → 큰 가산점, 행정 공고 말투는 감점
+BIG = re.compile(r"고속도로|고속화도로|민투심|착공|개통|반도체|클러스터|국가산단|GTX|지하철|신설역|역 신설|플랫폼시티|분양가|집값|재건축|재개발")
+DULL = re.compile(r"지적재조사|마을기업|세입|세출|추가경정|경력자 취업|개발부담금|위반건축물|에너지위원회|자전거·보행자|명세서|공시송달|산업동향|카드뉴스|북서울")
 MIN_SCORE = 5   # 제목에서 실익 신호가 약한 소식은 제외
 OUTSIDE = re.compile(r"성남|시흥|수원|고덕|평택|화성|안양")
 
@@ -59,6 +62,10 @@ def rank(notices, history, theme=None, max_age=12):
         n.score = sum(w for p, w in WEIGHTS if re.search(p, n.title)) * 2 + max(0, 6 - age)
         n.score += sum(w for p, w in YOUNG if re.search(p, n.title))
         n.score -= 14 if SENIOR.search(n.title) else 0
+        if DULL.search(n.title):
+            continue
+        n.score += 14 if BIG.search(n.title) else 0
+        n.score -= 8 if n.adapter == "gosi" and not (BIG.search(n.title) or MONEY.search(n.title)) else 0   # 고시 제목은 행정 말투라 조회수가 안 나옴
         money = bool(MONEY.search(n.title))
         n.score += 6 if money else 0
         if EVENT.search(n.title) and not money:

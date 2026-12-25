@@ -93,6 +93,8 @@ def check(p, source_text, source_label):
         err.append("헤드라인은 2줄, 줄당 15자 이내")
     if p.hook_options and (len(p.hook_options) != 3 or not 0 <= p.hook_pick < len(p.hook_options) or p.hook_options[p.hook_pick].lines != p.headline):
         err.append("hook_options는 3개, headline은 hook_pick 번 후보와 똑같아야 함")
+    if p.bait and (len(p.bait) > 18 or re.search(r"\d", p.bait)):
+        err.append("bait는 18자 이내, 숫자 없이")
     if not p.highlight or not any(p.highlight in h for h in p.headline):
         err.append("highlight가 헤드라인 안에 없음")
     if not 2 <= len(p.facts) <= 6 or not 1 <= len(p.points) <= 3:

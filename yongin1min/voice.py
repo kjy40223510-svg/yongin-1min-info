@@ -37,6 +37,7 @@ def lines(post) -> list[str]:
     # 이름표는 짧을 때만 같이 읽음 (길면 화면 칩으로 충분, 12/13 연금저축 릴스 22초 → 목표 12~18초)
     say = lambda f: f"{f.label}, {first(f.value)}" if f.label and f.label not in f.value and len(f.label + first(f.value)) <= 20 else first(f.value)
     facts = [say(f) for f in post.facts]
+    head = f"{post.bait.strip()} {head}" if post.bait.strip() else head   # 띠 질문을 먼저 읽어 첫 소리부터 멈추게
     return [speakable(x) for x in [head, *facts]]
 
 
