@@ -20,17 +20,22 @@ jobs:
       - run: pip install -r requirements.txt pytest
       - name: collect
         run: python -X utf8 scripts/ig_metrics.py
+      - name: gemini opinion   # 다른 AI 의견 → 마지막에 Claude가 점수 매겨 1등만 적용
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python -X utf8 scripts/ai_review.py gemini
+      - name: chatgpt opinion   # OPENAI_API_KEY secret이 없으면 건너뜀
+        continue-on-error: true
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python -X utf8 scripts/ai_review.py chatgpt
       - run: npm install -g @anthropic-ai/claude-code
       - name: analyze
         continue-on-error: true   # 분석이 실패해도 지표 기록은 저장
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
         run: claude -p "$(cat monitor_cloud.md)" --allowedTools "Read,Edit,Write,Glob,Grep,Bash(python -X utf8 -m pytest:*),Bash(git checkout -- :*),Bash(git diff:*)"
-      - name: gemini second opinion   # 같은 숫자를 다른 AI가 따로 보고 views.md에 의견 (Claude가 실패한 날에도 남음)
-        continue-on-error: true
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python -X utf8 scripts/gemini_review.py
       - name: save
         if: always()
         run: |

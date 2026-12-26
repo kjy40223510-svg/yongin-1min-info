@@ -23,7 +23,7 @@
 
 - 12/26 자동 감시: PC 작업 YonginMonitor(매일 23:40, 깨우기) → monitor.ps1이 `claude -p --chrome`으로 monitor_prompt.md 실행: 게시 수 확인(부족하면 gated 재실행), 릴스 조회수·인사이트 읽기, views.md 기록, select/copywriter/editor 안전 개선 1개(테스트 통과 시만 커밋), HANDOFF 한 줄. 로그 logs/monitor_YYYYMMDD.log.
 
-- 12/26 클라우드 감시(PC 꺼져도): metrics.yml 매일 23:52 KST → scripts/ig_metrics.py(공식 API: 팔로워·좋아요·댓글, 인사이트는 권한 #10 없음 → 생기면 자동 기록) → Claude(monitor_cloud.md) 분석·개선 1개 → Gemini 두 번째 의견(scripts/gemini_review.py) → views.md·data/ig_metrics.json 커밋. PC 감시(YonginMonitor 23:40)는 켜져 있을 때 릴스 조회수까지.
+- 12/26 클라우드 감시(PC 꺼져도): metrics.yml 매일 23:52 KST → scripts/ig_metrics.py(공식 API: 팔로워·좋아요·댓글, 인사이트는 권한 #10 없음 → 생기면 자동 기록) → Claude(monitor_cloud.md) 분석·개선 1개 ; 순서 Gemini·ChatGPT 의견(scripts/ai_review.py, OPENAI_API_KEY 없으면 건너뜀) → Claude가 세 안 채점(근거·효과·안전·쉬움) 후 1등만 적용 → views.md·data/ig_metrics.json 커밋. PC 감시(YonginMonitor 23:40)는 켜져 있을 때 릴스 조회수까지.
 
 - 12/26 클라우드 감시 결과: 팔로워 4, 상위 이은미 124·고속도로 109, 코드 변경 없음. ⚠ ig_metrics.py의 인사이트 권한 오류(#10)가 data/PAUSED.txt를 만듦 → PC에서 실행했다면 이 파일 때문에 게시가 멈춤. 읽기 전용 호출로 고칠 것.
 

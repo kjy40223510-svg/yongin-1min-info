@@ -1,6 +1,9 @@
-"""제미나이 두 번째 의견: 같은 지표를 Claude와 따로 보고 views.md에 피드백을 덧붙인다 (metrics.yml, 매일 밤).
-Claude 분석이 한도·오류로 실패한 날에도 이 기록은 남는다. 코드는 바꾸지 않고 의견만 적는다."""
+"""다른 AI의 의견: 같은 지표를 따로 보고 views.md에 제안을 덧붙인다 (metrics.yml, 매일 밤).
+사용: python scripts/ai_review.py gemini|chatgpt. 마지막에 Claude가 모든 제안에 점수를 매겨 1등만 적용한다.
+코드는 바꾸지 않고 의견만 적는다. 키가 없으면 조용히 건너뜀."""
 import json
+import os
+import re
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -23,14 +26,39 @@ SYSTEM = ("너는 지역 정보 인스타그램(@yongin_1min_info, 용인 20~40�
           "주어진 숫자 밖의 사실은 지어내지 말고, 데이터가 없으면 없다고 말한다. 한국어 해요체로 짧게.")
 
 
+def _chatgpt(system, prompt):
+    """OpenAI 키(OPENAI_API_KEY)로 JSON 의견. 모델은 OPENAI_MODEL 또는 쓸 수 있는 gpt-*-mini 중 최신"""
+    import requests
+    h = {"Authorization": f"Bearer {os.environ['OPENAI_API_KEY']}"}
+    model = os.getenv("OPENAI_MODEL")
+    if not model:
+        ids = [m["id"] for m in requests.get("https://api.openai.com/v1/models", headers=h, timeout=30).json().get("data", [])]
+        ok = [i for i in ids if re.fullmatch(r"gpt-[\d.]+-mini", i)]
+        model = max(ok, key=lambda i: float(re.findall(r"[\d.]+", i)[0])) if ok else "gpt-4o-mini"
+    schema = json.dumps(Review.model_json_schema(), ensure_ascii=False)
+    r = requests.post("https://api.openai.com/v1/chat/completions", headers=h, timeout=120, json={
+        "model": model, "response_format": {"type": "json_object"},
+        "messages": [{"role": "system", "content": f"{system}\n이 JSON 스키마로만 답한다: {schema}"}, {"role": "user", "content": prompt}]})
+    r.raise_for_status()
+    return Review.model_validate_json(r.json()["choices"][0]["message"]["content"]), model
+
+
 def main():
+    who = (sys.argv[1:] or ["gemini"])[0]
+    if not os.getenv({"gemini": "GEMINI_API_KEY", "chatgpt": "OPENAI_API_KEY"}[who]):
+        print(f"{who} 키 없음 → 건너뜀")
+        return
     metrics = json.loads((ROOT / "data/ig_metrics.json").read_text("utf8"))[-3:]
     hist = [{k: r.get(k) for k in ("at", "uid", "status", "hook_angle", "visual", "post_url")}
             for r in json.loads((ROOT / "data/posted_history.json").read_text("utf8"))[-30:] if r.get("status") == "posted"]
     views = (ROOT / "benchmark/instagram/views.md").read_text("utf8")[-3000:]
     prompt = f"<metrics 최근 3일>\n{json.dumps(metrics, ensure_ascii=False)}\n</metrics>\n<게시 기록>\n{json.dumps(hist, ensure_ascii=False)}\n</게시 기록>\n<사람·Claude 메모(조회수 포함)>\n{views}\n</메모>"
-    r = _ask_gemini(SYSTEM, prompt, Review)
-    sec = (f"\n\n## {datetime.now():%m/%d} 밤 (제미나이 의견)\n" + "".join(f"- {x}\n" for x in r.findings)
+    if who == "gemini":
+        r, name = _ask_gemini(SYSTEM, prompt, Review), "제미나이"
+    else:
+        r, m = _chatgpt(SYSTEM, prompt)
+        name = f"ChatGPT {m}"
+    sec = (f"\n\n## {datetime.now():%m/%d} 밤 ({name} 의견)\n" + "".join(f"- {x}\n" for x in r.findings)
            + f"- 막힌 곳: {r.funnel}\n- 내일 할 것: {r.next_step}\n")
     with open(ROOT / "benchmark/instagram/views.md", "a", encoding="utf8") as f:
         f.write(sec)
