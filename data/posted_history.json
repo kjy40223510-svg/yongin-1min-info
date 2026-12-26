@@ -2459,5 +2459,42 @@
   ],
   "media_id": "18203633299402441",
   "post_url": "https://www.instagram.com/reel/DhZo1nwqJoC/"
+ },
+ {
+  "uid": "gov24:405000000686",
+  "title": "[용인 혜택] 용인시 난임부부 시술비 약제비 지원(수지구)",
+  "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2121208&bnefType=all&svcId=405000000686",
+  "status": "uploading",
+  "at": "2026-12-26T21:12:21",
+  "output": "20261226_211041_gov24-405000000686",
+  "theme": "benefit",
+  "forced": false
+ },
+ {
+  "uid": "gov24:405000000686",
+  "title": "[용인 혜택] 용인시 난임부부 시술비 약제비 지원(수지구)",
+  "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2121208&bnefType=all&svcId=405000000686",
+  "status": "posted",
+  "at": "2026-12-26T21:13:26",
+  "phrases": [
+   "",
+   "대상과 신청 방법",
+   "접수 전 체크",
+   "수지에서 난임시술 중인 친구가 있다면 조용히 보내 주세요 💬🤍 (출처: 정부24 보조금24)",
+   "수지 난임 지원금 남았다면",
+   "원외처방 약값 지원"
+  ],
+  "layout": "edition",
+  "hook_angle": "지역호명",
+  "critic": 72,
+  "rounds": 3,
+  "visual": "photo-v3+table",
+  "photos": [
+   "assets/photos/money_01.jpg",
+   "assets/photos/money_27.jpg",
+   "assets/photos/money_39.jpg"
+  ],
+  "media_id": "18137268529841999",
+  "post_url": "https://www.instagram.com/reel/DhaU0Qos5VV/"
  }
 ]
