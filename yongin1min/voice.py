@@ -36,8 +36,8 @@ def lines(post) -> list[str]:
     first = lambda v: re.split(r",\s|\(|\s-\s", re.sub(r"['\"‘’“”]", "", v))[0].strip()
     # 이름표는 짧을 때만 같이 읽음 (길면 화면 칩으로 충분, 12/13 연금저축 릴스 22초 → 목표 12~18초)
     say = lambda f: f"{f.label}, {first(f.value)}" if f.label and f.label not in f.value and len(f.label + first(f.value)) <= 20 else first(f.value)
-    facts = [say(f) for f in post.facts]
-    head = f"{post.bait.strip()} {head}" if post.bait.strip() else head   # 띠 질문을 먼저 읽어 첫 소리부터 멈추게
+    facts = [say(f) for f in post.facts[:3]]   # 4번째부터는 화면 표로만 (12/26 사실 4개 글이 24초 → 끝까지 보기 떨어짐)
+    head = post.bait.strip() or head   # 띠 질문만 읽음: 제목은 화면에 크게 있음 (띠+제목을 다 읽으면 표지가 5.5초 → 12/26 줄임)
     return [speakable(x) for x in [head, *facts]]
 
 
@@ -108,9 +108,11 @@ def narrate(post, out: Path, end=None):
                 for j, tx in enumerate(lines(post)[:i + 1]):
                     words[j] = _edge(tx, out / f"voice_{j}.mp3")
             segs.append(f)
-        durs = [_dur(f) for f in segs]
+        # edge 음성 뒤 빈 소리는 장면 길이에서 뺌(마지막 단어 끝 기준), 말 안 한 사실 칸은 0 → 최소 길이
+        durs = [words[i][-1][1] + 0.1 if words.get(i) else _dur(f) for i, f in enumerate(segs)]
+        durs += [0.0] * (len(post.facts) + 1 - len(durs))
         tl = timeline(len(post.facts), durs, end)
-        starts = [0.05] + [a + 0.15 for a in tl["fs"]]
+        starts = ([0.05] + [a + 0.15 for a in tl["fs"]])[:len(segs)]
         tl["words"] = [[round(s + a, 2), round(s + b, 2), w] for i, s in enumerate(starts) for a, b, w in words.get(i, [])]
         ff = [imageio_ffmpeg.get_ffmpeg_exe(), "-y", "-loglevel", "error"]
         for f in segs:
