@@ -23,6 +23,8 @@
 
 - 12/26 자동 감시: PC 작업 YonginMonitor(매일 23:40, 깨우기) → monitor.ps1이 `claude -p --chrome`으로 monitor_prompt.md 실행: 게시 수 확인(부족하면 gated 재실행), 릴스 조회수·인사이트 읽기, views.md 기록, select/copywriter/editor 안전 개선 1개(테스트 통과 시만 커밋), HANDOFF 한 줄. 로그 logs/monitor_YYYYMMDD.log.
 
+- 12/26 클라우드 감시(PC 꺼져도): metrics.yml 매일 23:52 KST → scripts/ig_metrics.py(공식 API: 팔로워·좋아요·댓글, 인사이트는 권한 #10 없음 → 생기면 자동 기록) → Claude(monitor_cloud.md) 분석·개선 1개 → Gemini 두 번째 의견(scripts/gemini_review.py) → views.md·data/ig_metrics.json 커밋. PC 감시(YonginMonitor 23:40)는 켜져 있을 때 릴스 조회수까지.
+
 ## (지난 기록) 12/18
 - 사용자 결정(12/18): 용인 계정을 서울 아파트 실거래 계정으로 바꿈. 기존 게시물은 삭제 말고 **보관**(사용자가 앱에서 직접). 아이디도 사용자가 바꿈.
 - 코드: ../seoul-apt-1min에서 만든 서울 전환을 이 저장소로 옮김. 소스=국토부 실거래 서울 25개 구만(구별 지난달 매매·전세 + 주간 84㎡ 단지별 + 단지 1년 상승). 게시 07:30·18:00.

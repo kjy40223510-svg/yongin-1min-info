@@ -1,0 +1,36 @@
+"""공식 API로 읽을 수 있는 지표를 매일 data/ig_metrics.json에 쌓는다 (PC가 꺼져 있어도 Actions에서).
+지금 토큰: 팔로워 수·글별 좋아요·댓글만. instagram_manage_insights 권한이 생기면 조회·도달·저장·공유도 자동으로 들어간다."""
+import json
+import sys
+from datetime import datetime
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from yongin1min.uploader import ApiError, _call, _token, env  # noqa: E402
+
+OUT = Path(__file__).resolve().parents[1] / "data/ig_metrics.json"
+METRICS = "views,reach,saved,shares,total_interactions"
+
+
+def main():
+    t, u = _token(), env("IG_USER_ID")
+    me = _call("GET", u, t, fields="followers_count,media_count")
+    posts = []
+    for m in _call("GET", f"{u}/media", t, fields="id,timestamp,permalink,like_count,comments_count,caption", limit=15)["data"]:
+        p = {k: m.get(k) for k in ("timestamp", "permalink", "like_count", "comments_count")}
+        p["hook"] = (m.get("caption") or "").split("\n")[0][:60]
+        try:
+            p.update({d["name"]: d["values"][0]["value"] for d in _call("GET", f"{m['id']}/insights", t, metric=METRICS)["data"]})
+        except ApiError:
+            pass   # 권한 없음(#10): 좋아요·댓글만 기록
+        posts.append(p)
+    rows = json.loads(OUT.read_text("utf8")) if OUT.exists() else []
+    rows = [r for r in rows if r["date"] != f"{datetime.now():%Y-%m-%d}"]   # 하루 한 줄 (재실행하면 덮어씀)
+    rows.append({"date": f"{datetime.now():%Y-%m-%d}", "at": f"{datetime.now():%H:%M}",
+                 "followers": me.get("followers_count"), "media": me.get("media_count"), "posts": posts})
+    OUT.write_text(json.dumps(rows[-90:], ensure_ascii=False, indent=1), "utf8")
+    print(f"팔로워 {me.get('followers_count')} · 글 {len(posts)}개 기록 (인사이트 {'있음' if 'views' in posts[0] else '권한 없음'})")
+
+
+if __name__ == "__main__":
+    main()
