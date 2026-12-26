@@ -25,7 +25,7 @@
 
 - 12/26 클라우드 감시 재실행(22:26): 팔로워 4, 상위 이은미 124(12/26 사람 확인), 바꾼 코드 없음(12/28 조회수 비교 대기). ig_metrics.py의 PAUSED.txt 문제는 아직 안 고침.
 
-- 12/26 클라우드 감시(PC 꺼져도): metrics.yml 매일 23:52 KST → scripts/ig_metrics.py(공식 API: 팔로워·좋아요·댓글, 인사이트는 권한 #10 없음 → 생기면 자동 기록) → Claude(monitor_cloud.md) 분석·개선 1개 ; 순서 Gemini·ChatGPT(크레딧 없음)·DeepSeek·Qwen(OpenRouter 무료, OPENROUTER_API_KEY) 의견(scripts/ai_review.py, 키 없으면 건너뜀) → Claude가 세 안 채점(근거·효과·안전·쉬움) 후 1등만 적용 → views.md·data/ig_metrics.json 커밋. PC 감시(YonginMonitor 23:40)는 켜져 있을 때 릴스 조회수까지.
+- 12/26 클라우드 감시(PC 꺼져도): metrics.yml 매일 23:52 KST → scripts/ig_metrics.py(공식 API: 팔로워·좋아요·댓글, 인사이트는 권한 #10 없음 → 생기면 자동 기록) → Claude(monitor_cloud.md) 분석·개선 1개 ; 순서 Gemini·ChatGPT(크레딧 없음)·DeepSeek·Qwen 자리(OpenRouter 무료, OPENROUTER_API_KEY; 무료 DeepSeek·Qwen이 없어 GLM·Nemotron·Gemma 등 무료 후보를 차례로 시도, 무료라 429로 빠지는 날 있음) 의견(scripts/ai_review.py, 키 없으면 건너뜀) → Claude가 세 안 채점(근거·효과·안전·쉬움) 후 1등만 적용 → views.md·data/ig_metrics.json 커밋. PC 감시(YonginMonitor 23:40)는 켜져 있을 때 릴스 조회수까지.
 
 - 12/26 클라우드 감시 결과: 팔로워 4, 상위 이은미 124·고속도로 109, 코드 변경 없음. ⚠ ig_metrics.py의 인사이트 권한 오류(#10)가 data/PAUSED.txt를 만듦 → PC에서 실행했다면 이 파일 때문에 게시가 멈춤. 읽기 전용 호출로 고칠 것.
 - 12/26 22:32 감시 재확인: 팔로워 4, 상위 이은미 124, 바꾼 것 없음(12/28 조회수 비교).
