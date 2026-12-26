@@ -30,6 +30,16 @@ jobs:
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: python -X utf8 scripts/ai_review.py chatgpt
+      - name: deepseek opinion   # OpenRouter 무료 모델 (OPENROUTER_API_KEY 없으면 건너뜀)
+        continue-on-error: true
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: python -X utf8 scripts/ai_review.py deepseek
+      - name: qwen opinion
+        continue-on-error: true
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: python -X utf8 scripts/ai_review.py qwen
       - run: npm install -g @anthropic-ai/claude-code
       - name: analyze
         continue-on-error: true   # 분석이 실패해도 지표 기록은 저장

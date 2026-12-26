@@ -1,5 +1,5 @@
 """다른 AI의 의견: 같은 지표를 따로 보고 views.md에 제안을 덧붙인다 (metrics.yml, 매일 밤).
-사용: python scripts/ai_review.py gemini|chatgpt. 마지막에 Claude가 모든 제안에 점수를 매겨 1등만 적용한다.
+사용: python scripts/ai_review.py gemini|chatgpt|deepseek|qwen. 마지막에 Claude가 모든 제안에 점수를 매겨 1등만 적용한다.
 코드는 바꾸지 않고 의견만 적는다. 키가 없으면 조용히 건너뜀."""
 import json
 import os
@@ -26,27 +26,40 @@ SYSTEM = ("너는 지역 정보 인스타그램(@yongin_1min_info, 용인 20~40�
           "주어진 숫자 밖의 사실은 지어내지 말고, 데이터가 없으면 없다고 말한다. 한국어 해요체로 짧게.")
 
 
-def _chatgpt(system, prompt):
-    """OpenAI 키(OPENAI_API_KEY)로 JSON 의견. 모델은 OPENAI_MODEL 또는 쓸 수 있는 gpt-*-mini 중 최신"""
+KEYS = {"gemini": "GEMINI_API_KEY", "chatgpt": "OPENAI_API_KEY", "deepseek": "OPENROUTER_API_KEY", "qwen": "OPENROUTER_API_KEY"}
+
+
+def _openai_like(system, prompt, who):
+    """OpenAI 호환 API로 JSON 의견. chatgpt=OpenAI(유료 크레딧), deepseek·qwen=OpenRouter 무료 모델(':free', 결제 수단 불필요)"""
     import requests
-    h = {"Authorization": f"Bearer {os.environ['OPENAI_API_KEY']}"}
-    model = os.getenv("OPENAI_MODEL")
+    base = "https://api.openai.com/v1" if who == "chatgpt" else "https://openrouter.ai/api/v1"
+    h = {"Authorization": f"Bearer {os.environ[KEYS[who]]}"}
+    model = os.getenv(f"{who.upper()}_MODEL")
     if not model:
-        ids = [m["id"] for m in requests.get("https://api.openai.com/v1/models", headers=h, timeout=30).json().get("data", [])]
-        ok = [i for i in ids if re.fullmatch(r"gpt-[\d.]+-mini", i)]
-        model = max(ok, key=lambda i: float(re.findall(r"[\d.]+", i)[0])) if ok else "gpt-4o-mini"
+        ids = [m["id"] for m in requests.get(f"{base}/models", headers=h, timeout=30).json().get("data", [])]
+        if who == "chatgpt":
+            ok = [i for i in ids if re.fullmatch(r"gpt-[\d.]+-mini", i)]
+            model = max(ok, key=lambda i: float(re.findall(r"[\d.]+", i)[0])) if ok else "gpt-4o-mini"
+        else:   # 무료 모델 이름은 자주 바뀜 → 그날 목록에서 고름 (shortcut: 이름순 최신 추정, 품질 나쁘면 {WHO}_MODEL로 고정)
+            ok = sorted(i for i in ids if i.endswith(":free") and who in i.lower())
+            if not ok:
+                raise SystemExit(f"OpenRouter에 무료 {who} 모델 없음")
+            model = ok[-1]
     schema = json.dumps(Review.model_json_schema(), ensure_ascii=False)
-    r = requests.post("https://api.openai.com/v1/chat/completions", headers=h, timeout=120, json={
-        "model": model, "response_format": {"type": "json_object"},
-        "messages": [{"role": "system", "content": f"{system}\n이 JSON 스키마로만 답한다: {schema}"}, {"role": "user", "content": prompt}]})
+    r = requests.post(f"{base}/chat/completions", headers=h, timeout=180, json={
+        "model": model, "messages": [{"role": "system", "content": f"{system}\n이 JSON 스키마의 JSON 하나로만 답한다: {schema}"},
+                                     {"role": "user", "content": prompt}]})
     if not r.ok:   # 429 insufficient_quota = 결제 크레딧 없음 (rate limit와 구분되게 본문 출력)
-        raise SystemExit(f"OpenAI {r.status_code}: {r.text[:300]}")
-    return Review.model_validate_json(r.json()["choices"][0]["message"]["content"]), model
+        raise SystemExit(f"{who} {r.status_code}: {r.text[:300]}")
+    m = re.search(r"\{.*\}", r.json()["choices"][0]["message"]["content"] or "", re.S)
+    if not m:
+        raise SystemExit(f"{who} 응답에 JSON 없음")
+    return Review.model_validate_json(m[0]), model
 
 
 def main():
     who = (sys.argv[1:] or ["gemini"])[0]
-    if not os.getenv({"gemini": "GEMINI_API_KEY", "chatgpt": "OPENAI_API_KEY"}[who]):
+    if not os.getenv(KEYS[who]):
         print(f"{who} 키 없음 → 건너뜀")
         return
     metrics = json.loads((ROOT / "data/ig_metrics.json").read_text("utf8"))[-3:]
@@ -57,8 +70,8 @@ def main():
     if who == "gemini":
         r, name = _ask_gemini(SYSTEM, prompt, Review), "제미나이"
     else:
-        r, m = _chatgpt(SYSTEM, prompt)
-        name = f"ChatGPT {m}"
+        r, m = _openai_like(SYSTEM, prompt, who)
+        name = f"{ {'chatgpt': 'ChatGPT', 'deepseek': 'DeepSeek', 'qwen': 'Qwen'}[who]} {m}"
     sec = (f"\n\n## {datetime.now():%m/%d} 밤 ({name} 의견)\n" + "".join(f"- {x}\n" for x in r.findings)
            + f"- 막힌 곳: {r.funnel}\n- 내일 할 것: {r.next_step}\n")
     with open(ROOT / "benchmark/instagram/views.md", "a", encoding="utf8") as f:
