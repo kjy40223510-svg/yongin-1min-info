@@ -39,7 +39,8 @@ def _chatgpt(system, prompt):
     r = requests.post("https://api.openai.com/v1/chat/completions", headers=h, timeout=120, json={
         "model": model, "response_format": {"type": "json_object"},
         "messages": [{"role": "system", "content": f"{system}\n이 JSON 스키마로만 답한다: {schema}"}, {"role": "user", "content": prompt}]})
-    r.raise_for_status()
+    if not r.ok:   # 429 insufficient_quota = 결제 크레딧 없음 (rate limit와 구분되게 본문 출력)
+        raise SystemExit(f"OpenAI {r.status_code}: {r.text[:300]}")
     return Review.model_validate_json(r.json()["choices"][0]["message"]["content"]), model
 
 
