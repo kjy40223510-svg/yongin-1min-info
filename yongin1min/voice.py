@@ -92,6 +92,8 @@ def timeline(n_facts: int, durs=None, end=None) -> dict:
 
 def narrate(post, out: Path, end=None):
     """(timeline, 내레이션 wav) 또는 (기본 timeline, None)"""
+    if not os.getenv("NARRATION"):   # 12/26 사용자: "음성 넣지 마, AI스러워" → 기본은 목소리 없이 음악만 (NARRATION=1이면 다시 켬)
+        return timeline(len(post.facts), end=end), None
     key, voice = os.getenv("TYPECAST_API_KEY"), os.getenv("TYPECAST_VOICE_ID")
     say = (lambda text, f: _tts(key, voice, text, f)) if key and voice else _edge
     try:
