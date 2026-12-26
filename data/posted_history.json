@@ -2408,5 +2408,56 @@
   ],
   "media_id": "18200773936406332",
   "post_url": "https://www.instagram.com/reel/DhXsIZNxXzN/"
+ },
+ {
+  "uid": "gov24:641000000671",
+  "title": "[용인 혜택] 분만취약지 임산부 교통비 지원",
+  "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2132623&bnefType=all&svcId=641000000671",
+  "status": "skipped",
+  "at": "2026-12-26T14:44:48"
+ },
+ {
+  "uid": "gov24:405000000685",
+  "title": "[용인 혜택] 용인시 난임부부 시술비 약제비 지원(처인구)",
+  "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2121109&bnefType=all&svcId=405000000685",
+  "status": "skipped",
+  "at": "2026-12-26T14:45:45"
+ },
+ {
+  "uid": "culture:17035",
+  "title": "[공연·전시] 가족뮤지컬 〈뽀로로와 타요 : 올스타 어드벤처〉 - 용인",
+  "url": "https://www.yongin.go.kr/partInfo/cultureArt/BD_selectCultureArt.do?q_showIdx=17035&q_year=2027&q_month=01",
+  "status": "uploading",
+  "at": "2026-12-26T14:48:16",
+  "output": "20261226_144652_culture-17035",
+  "theme": "benefit",
+  "forced": false
+ },
+ {
+  "uid": "culture:17035",
+  "title": "[공연·전시] 가족뮤지컬 〈뽀로로와 타요 : 올스타 어드벤처〉 - 용인",
+  "url": "https://www.yongin.go.kr/partInfo/cultureArt/BD_selectCultureArt.do?q_showIdx=17035&q_year=2027&q_month=01",
+  "status": "posted",
+  "at": "2026-12-26T14:49:20",
+  "phrases": [
+   "",
+   "날짜와 좌석 가격",
+   "예매 전에 볼 것",
+   "뽀로로와 타요를 좋아하는 아이네 집, 댓글에 태그해 주세요 🚌 (출처: 용인특례시청)",
+   "1월에 아이랑 뭐 해요?",
+   "용인에 뽀로로·타요"
+  ],
+  "layout": "lineup",
+  "hook_angle": "질문",
+  "critic": 74,
+  "rounds": 2,
+  "visual": "photo-v3+table",
+  "photos": [
+   "assets/photos/play_08.jpg",
+   "assets/photos/play_14.jpg",
+   "assets/photos/play_35.jpg"
+  ],
+  "media_id": "18203633299402441",
+  "post_url": "https://www.instagram.com/reel/DhZo1nwqJoC/"
  }
 ]
