@@ -24,7 +24,7 @@ def speakable(t: str) -> str:
     t = EMOJI.sub("", t)
     t = re.sub(r"['\"‘’“”*]", "", t)   # 화면 강조 표시('…')는 읽지 않음
     t = re.sub(r"(\d{1,2})/(\d{1,2})", r"\1월 \2일", t)
-    t = t.replace("㎡", "제곱미터").replace("%", "퍼센트").replace("~", " 에서 ").replace("→", " ")
+    t = t.replace("㎡", "제곱미터").replace("%", "퍼센트").replace("~", " 에서 ").replace("→", "에서 ").replace("㎞", "킬로미터").replace("km", "킬로미터")
     t = re.sub(r"[()\[\]「」『』]", " ", t).replace("·", ", ").replace("/", ", ")
     return re.sub(r"\s+", " ", t).strip(" ,")
 
@@ -58,6 +58,26 @@ def _tts(key, voice, text, out: Path):
     out.write_bytes(base64.b64decode(r.json()["audio"]))
 
 
+EDGE_VOICE = os.getenv("EDGE_VOICE", "ko-KR-InJoonNeural")
+
+
+def _edge(text, out: Path):
+    """Typecast가 막히면(12/22~ 403) Microsoft 무료 신경망 음성으로 대신 읽음. 단어별 (시작초, 끝초, 단어) 반환 → 말자막"""
+    import asyncio
+    import edge_tts
+
+    async def run():
+        words = []
+        with open(out, "wb") as f:
+            async for c in edge_tts.Communicate(text, EDGE_VOICE, rate=os.getenv("EDGE_RATE", "+70%"), boundary="WordBoundary").stream():
+                if c["type"] == "audio":
+                    f.write(c["data"])
+                elif c["type"] == "WordBoundary":
+                    words.append((c["offset"] / 1e7, (c["offset"] + c["duration"]) / 1e7, c["text"]))
+        return words
+    return asyncio.run(run())
+
+
 def timeline(n_facts: int, durs=None, end=None) -> dict:
     """장면 시작 시각. durs(목소리 길이)가 있으면 장면이 목소리보다 짧지 않게 늘림"""
     d = (durs or [0.0] * (n_facts + 1)) + [0.0]   # 마무리 장면은 목소리 없이 음악만
@@ -73,17 +93,25 @@ def timeline(n_facts: int, durs=None, end=None) -> dict:
 def narrate(post, out: Path, end=None):
     """(timeline, 내레이션 wav) 또는 (기본 timeline, None)"""
     key, voice = os.getenv("TYPECAST_API_KEY"), os.getenv("TYPECAST_VOICE_ID")
-    if not (key and voice):
-        return timeline(len(post.facts), end=end), None
+    say = (lambda text, f: _tts(key, voice, text, f)) if key and voice else _edge
     try:
-        segs = []
+        segs, words = [], {}
         for i, text in enumerate(lines(post)):
             f = out / f"voice_{i}.mp3"
-            _tts(key, voice, text, f)
+            try:
+                words[i] = say(text, f) or []
+            except Exception as e:   # 한 목소리로 통일: 첫 실패부터 끝까지 edge로, 이미 만든 줄도 다시
+                if say is _edge:
+                    raise
+                log.warning("Typecast 실패 → edge-tts로 전환: %s", e)
+                say = _edge
+                for j, tx in enumerate(lines(post)[:i + 1]):
+                    words[j] = _edge(tx, out / f"voice_{j}.mp3")
             segs.append(f)
         durs = [_dur(f) for f in segs]
         tl = timeline(len(post.facts), durs, end)
         starts = [0.05] + [a + 0.15 for a in tl["fs"]]
+        tl["words"] = [[round(s + a, 2), round(s + b, 2), w] for i, s in enumerate(starts) for a, b, w in words.get(i, [])]
         ff = [imageio_ffmpeg.get_ffmpeg_exe(), "-y", "-loglevel", "error"]
         for f in segs:
             ff += ["-i", str(f)]

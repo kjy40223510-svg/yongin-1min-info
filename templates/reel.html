@@ -28,6 +28,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0B0C0E}
 .r-hook .setup{font-size:100px;font-weight:900;line-height:1.12;letter-spacing:-.06em;white-space:nowrap}
 .r-hook .punch{font-size:330px;font-weight:900;line-height:1;letter-spacing:-.075em;color:var(--pop);white-space:nowrap;margin:6px 0 14px}
 .bait{position:absolute;left:56px;right:56px;top:300px;z-index:4;background:#FFE14D;color:#0B0C0E;font-size:76px;font-weight:900;letter-spacing:-.05em;line-height:1.15;padding:22px 30px;border-radius:18px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.45);transform:rotate(-1.5deg)}
+.subs{position:absolute;left:40px;right:40px;bottom:330px;z-index:6;text-align:center;font-size:64px;font-weight:900;letter-spacing:-.04em;color:#fff;opacity:0;-webkit-text-stroke:3px #000;paint-order:stroke fill;text-shadow:0 6px 18px rgba(0,0,0,.7)}
+.subs b.on{color:#FFE14D;display:inline-block;transform:scale(1.12)}
 .tagchip{align-self:flex-start;margin-top:34px;font-size:44px;font-weight:800;padding:16px 30px;border-radius:99px;background:var(--pop);color:#0B0C0E;letter-spacing:-.02em}
 /* 상황 한 줄: 반투명 판 위에 */
 .panel{background:rgba(8,9,11,.58);border-left:12px solid var(--pop);border-radius:6px 28px 28px 6px;padding:52px 56px}
@@ -97,10 +99,13 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0B0C0E}
     <div class="cta" data-a="{{ t4 + 0.6 }},0,pop"><div>{% if ask %}<p class="ask">💬 {{ ask }}</p>{% endif %}<b>용인 살면 <em>팔로우</em></b><span>지원금·요금·갈 곳, 매일 골라 올려요</span></div></div>
   </div>
 
+  <div class="subs" id="subs"></div>
   <div class="top" id="top">{{ k.mast('No.%03d · %s'|format(issue, day)) }}<div class="bar"><i id="bar"></i></div></div>
   <div class="r-src">출처 {{ source }}{% if credit %} · {{ credit }}{% endif %} · {{ handle }}</div>
 </div>
 <script>
+const WORDS = {{ (tl.words or [])|tojson }};   // 말자막: 지금 읽는 단어와 앞뒤 한 단어, 읽는 단어만 노랗게
+const sub = document.getElementById('subs');
 const DUR = {{ tl.dur }}, T3 = {{ t3 }}, T4 = {{ t4 }};
 const els = [...document.querySelectorAll('[data-a]')].map(e => { const [a, b, k] = e.dataset.a.split(','); return {e, a: +a, b: +b, k}; });
 const bgs = [...document.querySelectorAll('.bgp')].map(e => { const [a, b] = e.dataset.w.split(','); return {e, a: +a, b: +b, m: +e.dataset.m}; });
@@ -131,6 +136,11 @@ function setT(t) {
     const p = t < 0.02 || t >= 0.8 ? 1 : cl(t / 0.8), dec = (num[2].split('.')[1] || '').length;
     const v = parseFloat(num[2].replace(/,/g, '')) * out(p);
     cnt.textContent = num[1] + (num[2].includes(',') ? v.toLocaleString('en-US', {minimumFractionDigits: dec, maximumFractionDigits: dec}) : v.toFixed(dec)) + num[3];
+  }
+  if (WORDS.length) {
+    const i = WORDS.findIndex(w => t >= w[0] && t < w[1] + 0.25);
+    sub.style.opacity = i < 0 ? 0 : 1;
+    if (i >= 0) { const g = Math.floor(i / 3) * 3; sub.innerHTML = WORDS.slice(g, g + 3).map((w, j) => `<b class="${g + j === i ? 'on' : ''}">${w[2]}</b>`).join(' '); }
   }
   document.getElementById('bar').style.width = `${cl(t / DUR) * 100}%`;
 }

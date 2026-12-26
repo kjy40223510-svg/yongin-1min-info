@@ -10,3 +10,4 @@ pypdfium2
 imageio-ffmpeg
 numpy
 cryptography
+edge-tts
