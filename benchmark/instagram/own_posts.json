@@ -1,6 +1,76 @@
 {
- "updated": "2026-12-10T06:43:31",
+ "updated": "2026-12-11T20:06:50",
  "media": [
+  {
+   "id": "18079921979751191",
+   "comments_count": 0,
+   "like_count": 0,
+   "media_product_type": "REELS",
+   "permalink": "https://www.instagram.com/reel/Dgy56yghMJ7/",
+   "timestamp": "2026-12-11T04:47:57+0000",
+   "layout": "edition",
+   "hook_angle": "숫자",
+   "visual": "photo-v3",
+   "critic": 59,
+   "theme": null,
+   "title": "[실거래] 처인구 11월 아파트 매매 203건 · 최고 7억 700만원"
+  },
+  {
+   "id": "18149610973517060",
+   "comments_count": 0,
+   "like_count": 0,
+   "media_product_type": "REELS",
+   "permalink": "https://www.instagram.com/reel/DgyWUX9B_Xt/",
+   "timestamp": "2026-12-10T23:37:02+0000",
+   "layout": "edition",
+   "hook_angle": "숫자",
+   "visual": null,
+   "critic": 59,
+   "theme": null,
+   "title": "[돈 정보] 청약통장 소득공제"
+  },
+  {
+   "id": "18649362718018721",
+   "comments_count": 0,
+   "like_count": 0,
+   "media_product_type": "REELS",
+   "permalink": "https://www.instagram.com/reel/DgxGag2MRP5/",
+   "timestamp": "2026-12-10T11:58:40+0000",
+   "layout": "edition",
+   "hook_angle": "숫자",
+   "visual": null,
+   "critic": 61,
+   "theme": null,
+   "title": "용인특례시, 바쁜 일상 속 간편한 독서 ‘책(북) 도시락’ 운영"
+  },
+  {
+   "id": "18099371303668072",
+   "comments_count": 0,
+   "like_count": 0,
+   "media_product_type": "REELS",
+   "permalink": "https://www.instagram.com/reel/DgwO3fGNXYK/",
+   "timestamp": "2026-12-10T03:53:18+0000",
+   "layout": "lineup",
+   "hook_angle": "숫자",
+   "visual": null,
+   "critic": 60,
+   "theme": null,
+   "title": "[공연·전시] 우주매직쇼 - 상상편"
+  },
+  {
+   "id": "18106233590456957",
+   "comments_count": 0,
+   "like_count": 0,
+   "media_product_type": "REELS",
+   "permalink": "https://www.instagram.com/reel/DgvvyIeBenz/",
+   "timestamp": "2026-12-09T23:21:41+0000",
+   "layout": "edition",
+   "hook_angle": "숫자",
+   "visual": null,
+   "critic": 61,
+   "theme": null,
+   "title": "[돈 정보] 월세 세액공제 한도 1,400만 원"
+  },
   {
    "id": "18130274519004843",
    "comments_count": 0,
@@ -10,6 +80,7 @@
    "timestamp": "2026-12-09T14:53:54+0000",
    "layout": "lineup",
    "hook_angle": "숫자",
+   "visual": null,
    "critic": 52,
    "theme": null,
    "title": "[공연·전시] 뮤지컬 <산타클로스와 브레멘음악대>"
@@ -23,6 +94,7 @@
    "timestamp": "2026-12-09T11:52:27+0000",
    "layout": "edition",
    "hook_angle": "질문",
+   "visual": null,
    "critic": 67,
    "theme": null,
    "title": "전국철도노동조합 총파업에 따른 열차 감축 운행 안내"
@@ -36,6 +108,7 @@
    "timestamp": "2026-12-09T03:23:21+0000",
    "layout": "lineup",
    "hook_angle": "숫자",
+   "visual": null,
    "critic": 65,
    "theme": null,
    "title": "[공연·전시] 용인시민과 함께하는 2026 송년의 밤 <조아용 콘서트>"
@@ -49,6 +122,7 @@
    "timestamp": "2026-12-08T23:18:39+0000",
    "layout": "edition",
    "hook_angle": "숫자",
+   "visual": null,
    "critic": 59,
    "theme": null,
    "title": "[돈 정보] 청년미래적금 정부 기여금"
@@ -62,6 +136,7 @@
    "timestamp": "2026-12-08T12:15:12+0000",
    "layout": "edition",
    "hook_angle": "숫자",
+   "visual": null,
    "critic": 60,
    "theme": null,
    "title": "풍덕천1동 2026년 정신건강 심리상담 바우처(구 전국민 마음투자 지원사업) 신청 재개 안내"
@@ -75,6 +150,7 @@
    "timestamp": "2026-12-08T03:10:15+0000",
    "layout": "edition",
    "hook_angle": "숫자",
+   "visual": null,
    "critic": 60,
    "theme": null,
    "title": "[돈 정보] K-패스 교통비 환급"
@@ -88,6 +164,7 @@
    "timestamp": "2026-12-07T23:19:27+0000",
    "layout": "edition",
    "hook_angle": "지역호명",
+   "visual": null,
    "critic": 57,
    "theme": null,
    "title": "[돈 정보] 2026년 귀속 연말정산 달라진 점"
@@ -101,6 +178,7 @@
    "timestamp": "2026-12-07T14:29:02+0000",
    "layout": "guide",
    "hook_angle": "숫자",
+   "visual": null,
    "critic": 59,
    "theme": null,
    "title": "기흥구 맛집 4곳 - 만미정, 만우정 본점, 메이란, 콩게미"
@@ -114,6 +192,7 @@
    "timestamp": "2026-12-07T12:46:21+0000",
    "layout": null,
    "hook_angle": null,
+   "visual": null,
    "critic": null,
    "theme": null,
    "title": null
@@ -127,6 +206,7 @@
    "timestamp": "2026-12-07T12:42:06+0000",
    "layout": null,
    "hook_angle": null,
+   "visual": null,
    "critic": null,
    "theme": null,
    "title": "처인구 맛집 4곳 - 수제갈비진상, 유프로네, 뜰안애, 자연의 밥 로송"
@@ -140,6 +220,7 @@
    "timestamp": "2026-12-06T11:58:58+0000",
    "layout": null,
    "hook_angle": null,
+   "visual": null,
    "critic": null,
    "theme": null,
    "title": "기흥구 맛집 4곳 - 원평시골장터, 장수한우프라자 용인점, 자작나무갈비 용인동백점, 수담"
@@ -153,6 +234,7 @@
    "timestamp": "2026-12-06T03:41:59+0000",
    "layout": null,
    "hook_angle": null,
+   "visual": null,
    "critic": null,
    "theme": null,
    "title": "[공연·전시] 키즈클래식 연말 특별 공연"
@@ -166,6 +248,7 @@
    "timestamp": "2026-12-06T02:24:24+0000",
    "layout": null,
    "hook_angle": null,
+   "visual": null,
    "critic": null,
    "theme": null,
    "title": "[모아보기] 다음 주 용인 공연·전시 4개"
@@ -179,6 +262,7 @@
    "timestamp": "2026-12-05T23:49:34+0000",
    "layout": null,
    "hook_angle": null,
+   "visual": null,
    "critic": null,
    "theme": null,
    "title": "수지구 카페 3곳 - 르헤브드베베, 카페다작, 책가옥"
@@ -192,6 +276,7 @@
    "timestamp": "2026-12-05T10:57:10+0000",
    "layout": null,
    "hook_angle": null,
+   "visual": null,
    "critic": null,
    "theme": null,
    "title": "[농업기술] [반려식물 테라리움 만들기 체험] 교육생 모집"
@@ -205,6 +290,7 @@
    "timestamp": "2026-12-05T04:01:33+0000",
    "layout": null,
    "hook_angle": null,
+   "visual": null,
    "critic": null,
    "theme": null,
    "title": "[공연·전시] 크리스마스 특집 가족 뮤지컬 <루돌프의 크리스마스 선물> - 용인"
@@ -218,22 +304,10 @@
    "timestamp": "2026-12-05T00:00:31+0000",
    "layout": null,
    "hook_angle": null,
+   "visual": null,
    "critic": null,
    "theme": null,
    "title": "수지구 맛집 4곳 - 뜰사랑, 미젠한정식, 산사랑, 꽃담"
-  },
-  {
-   "id": "18127386575214402",
-   "comments_count": 0,
-   "like_count": 0,
-   "media_product_type": "FEED",
-   "permalink": "https://www.instagram.com/p/Dghi99hGukW/",
-   "timestamp": "2026-12-04T11:00:08+0000",
-   "layout": null,
-   "hook_angle": null,
-   "critic": null,
-   "theme": null,
-   "title": "제5차 국가철도망 구축계획 관련 용인특례시 철도망 알림"
   },
   {
    "id": "18140784859642704",
@@ -244,6 +318,7 @@
    "timestamp": "2026-12-04T04:53:04+0000",
    "layout": null,
    "hook_angle": null,
+   "visual": null,
    "critic": null,
    "theme": null,
    "title": "[공연·전시] 이은미 콘서트 with 오케스트라 : 추억이 핀다 - 용인"
@@ -257,6 +332,7 @@
    "timestamp": "2026-12-04T01:20:46+0000",
    "layout": null,
    "hook_angle": null,
+   "visual": null,
    "critic": null,
    "theme": null,
    "title": "용인반도체클러스터 라온프라이빗 파크원 청약 일정"
@@ -270,6 +346,7 @@
    "timestamp": "2026-12-03T11:24:17+0000",
    "layout": null,
    "hook_angle": null,
+   "visual": null,
    "critic": null,
    "theme": null,
    "title": "처인구 맛집 4곳 - 신짬뽕, 바위꽃, 원삼메밀집, 송전매운탕"
@@ -283,6 +360,7 @@
    "timestamp": "2026-12-03T05:11:01+0000",
    "layout": null,
    "hook_angle": null,
+   "visual": null,
    "critic": null,
    "theme": null,
    "title": "[농촌테마파크] -농촌테마파크 12월 1째주 주말상시체험진행 : 12/5(토)~12/6(일)"
@@ -296,6 +374,7 @@
    "timestamp": "2026-12-03T01:06:34+0000",
    "layout": null,
    "hook_angle": null,
+   "visual": null,
    "critic": null,
    "theme": null,
    "title": "용인 양지 서희스타힐스 하이뷰(조합원취소분)(2회차) 청약 일정"
@@ -309,6 +388,7 @@
    "timestamp": "2026-12-02T10:34:34+0000",
    "layout": null,
    "hook_angle": null,
+   "visual": null,
    "critic": null,
    "theme": null,
    "title": "죽전2동 [수지구보건소] 임산부·영유아 \"영양플러스 사업\" 대상자 모집"
@@ -322,6 +402,7 @@
    "timestamp": "2026-12-02T04:19:54+0000",
    "layout": null,
    "hook_angle": null,
+   "visual": null,
    "critic": null,
    "theme": null,
    "title": "[공연·전시] 바다탐험대 옥토넛 시즌4 : 숨겨진 보물을 찾아라!"
@@ -335,6 +416,7 @@
    "timestamp": "2026-12-02T00:47:03+0000",
    "layout": null,
    "hook_angle": null,
+   "visual": null,
    "critic": null,
    "theme": null,
    "title": "기흥구 맛집 4곳 - 화덕위에 고등어, 하이드파크, 바소, 살살녹소"
@@ -348,6 +430,7 @@
    "timestamp": "2026-12-01T12:14:18+0000",
    "layout": null,
    "hook_angle": null,
+   "visual": null,
    "critic": null,
    "theme": null,
    "title": "용인특례시, QR코드로 간편하게! 반려동물등록 AI 플랫폼 서비스 안내"
@@ -361,6 +444,7 @@
    "timestamp": "2026-12-01T04:02:17+0000",
    "layout": null,
    "hook_angle": null,
+   "visual": null,
    "critic": null,
    "theme": null,
    "title": "수지1구역 수지삼성4차 재건축사업  정비계획 변경(안) 및 정비구역 지정..."
@@ -374,6 +458,7 @@
    "timestamp": "2026-12-01T00:01:47+0000",
    "layout": null,
    "hook_angle": null,
+   "visual": null,
    "critic": null,
    "theme": null,
    "title": "기흥구 카페 4곳 - 카페서천, 어반리프, 구성커피로스터스, 문스"
@@ -387,6 +472,7 @@
    "timestamp": "2026-11-30T10:26:11+0000",
    "layout": null,
    "hook_angle": null,
+   "visual": null,
    "critic": null,
    "theme": null,
    "title": "[공연·전시] 용인시민 만원 조아용 ! 연극 <부서진 풍경>"
@@ -400,6 +486,7 @@
    "timestamp": "2026-11-30T04:14:42+0000",
    "layout": null,
    "hook_angle": null,
+   "visual": null,
    "critic": null,
    "theme": null,
    "title": "용인특례시, 세리박위드용인 광장서 크리스마스 트리 점등식"
@@ -413,6 +500,7 @@
    "timestamp": "2026-11-29T23:54:37+0000",
    "layout": null,
    "hook_angle": null,
+   "visual": null,
    "critic": null,
    "theme": null,
    "title": "용인반도체클러스터 동일하이빌 파크밸리 2단지(D1-2블록) 청약 일정"
@@ -426,6 +514,7 @@
    "timestamp": "2026-11-29T15:22:23+0000",
    "layout": null,
    "hook_angle": null,
+   "visual": null,
    "critic": null,
    "theme": null,
    "title": "신봉동 2026년 기초연금 신청 안내"
@@ -439,6 +528,7 @@
    "timestamp": "2026-11-29T15:04:16+0000",
    "layout": null,
    "hook_angle": null,
+   "visual": null,
    "critic": null,
    "theme": null,
    "title": "필름식 번호판 발급 중단 안내"
@@ -452,6 +542,7 @@
    "timestamp": "2026-11-29T10:43:26+0000",
    "layout": null,
    "hook_angle": null,
+   "visual": null,
    "critic": null,
    "theme": null,
    "title": null
