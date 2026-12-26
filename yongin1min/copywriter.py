@@ -10,7 +10,7 @@ from pathlib import Path
 
 from pydantic import ValidationError
 
-from . import critic, quality
+from . import critic, evolve, quality
 from .config import MODEL, env
 from .models import Post, Verdict
 
@@ -208,7 +208,7 @@ def write(n, tries=4, avoid=(), layout="edition"):
     last_log.clear()
     feedback, best, crit_rounds = "", None, 0
     recent = ("\n\n최근 글에 쓴 표현(다시 쓰지 말 것): " + " / ".join(avoid)) if avoid else ""
-    recent += bench_hooks() + own_trend()
+    recent += bench_hooks() + own_trend() + evolve.bait_hint()
     for rnd in range(1, tries + 1):
         fb = f"\n\n이전 초안의 문제를 고쳐 주세요: {feedback}" if feedback else ""
         post = _ask(SYSTEM, f"오늘: {date.today()}\n레이아웃: {layout}\n테마: {n.theme}\n출처명: {n.source}\n제목: {n.title}\n게시일: {n.posted}\n"

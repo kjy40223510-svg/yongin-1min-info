@@ -2,6 +2,7 @@
 잘 나온 종은 가산점(선택), 꼴찌 종은 감점(도태), 표본이 적은 종은 시험 기회(돌연변이·탐색).
 조회수는 data/species.json 에 {"title", "views"}로 쌓는다(PC 감시가 릴스 탭을 보고 추가)."""
 import json
+import random
 import re
 from pathlib import Path
 
@@ -23,15 +24,30 @@ def species(text: str) -> str:
     return next((name for name, p in SPECIES if re.search(p, text or "")), "생활")
 
 
-def fitness(rows=None) -> dict:
+# 표지 노란 띠(bait) 유형도 종처럼 경쟁 (12/26)
+BAITS = [
+    ("대상호명", r"사는|분들|키우면|사장님|\d0대|보세요|엄마|아빠|직장인", "처인구 사는데 이거 몰라요?"),
+    ("손해", r"놓치|손해|모르면|안 했|아직|늦기", "아직 신청 안 했어요?"),
+    ("반전", r"다들|아무도|몰랐|모르는|진짜|사실", "다들 모르는 용인 혜택"),
+    ("질문", r"\?", "난임 지원금 남았나요?"),
+]
+
+
+def bait_type(text: str) -> str:
+    return next((name for name, p, _ in BAITS if re.search(p, text or "")), "기타")
+
+
+def fitness(rows=None, kind=None) -> dict:
     """종별 적합도 = 최근 8개 조회수 평균을 전체 평균 쪽으로 당긴 값 (표본 적으면 평균 근처)"""
     rows = json.loads(FILE.read_text("utf8")) if rows is None and FILE.exists() else rows or []
+    if kind:   # bait 유형별: bait를 기록한 글만
+        rows = [r for r in rows if r.get("bait")]
     if not rows:
         return {}
     mean = sum(r["views"] for r in rows) / len(rows)
     by = {}
     for r in rows:
-        by.setdefault(species(r["title"]), []).append(r["views"])
+        by.setdefault(bait_type(r["bait"]) if kind else species(r["title"]), []).append(r["views"])
     return {s: (sum(v[-8:]) + mean * PRIOR_N) / (len(v[-8:]) + PRIOR_N) for s, v in by.items()} | {"_mean": mean}
 
 
@@ -47,7 +63,24 @@ def species_bonus(s: str, fit: dict) -> float:
     return max(-MAX_BONUS, min(MAX_BONUS, (fit[s] - mean) / mean * MAX_BONUS))
 
 
+def bait_hint(rng=random) -> str:
+    """copywriter 프롬프트에 붙일 한 줄: 1/3은 덜 써 본 유형(탐색), 나머지는 적합도 1등 유형(선택)"""
+    fit = fitness(kind="bait")
+    tried = {k: v for k, v in fit.items() if k != "_mean"}
+    names = [b[0] for b in BAITS]
+    untried = [b for b in names if b not in tried]
+    pick = (rng.choice(untried or names) if rng.random() < 1 / 3 or not tried
+            else max(tried, key=tried.get))
+    if pick not in names:   # '기타'가 1등이면 탐색으로
+        pick = rng.choice(names)
+    ex = next(e for n, _, e in BAITS if n == pick)
+    return f"\n\n이번 노란 띠(bait)는 '{pick}'형으로 쓰세요(조회수 실험). 예: \"{ex}\" — 원문에 맞게 새로 쓰고 사실만."
+
+
 if __name__ == "__main__":   # 종별 순위 보기: python -m yongin1min.evolve
     f = fitness()
     for s, v in sorted(((k, v) for k, v in f.items() if k != "_mean"), key=lambda x: -x[1]):
         print(f"{s:6} 적합도 {v:6.1f}  가산점 {species_bonus(s, f):+.1f}")
+    f = fitness(kind="bait")
+    for s, v in sorted(((k, v) for k, v in f.items() if k != "_mean"), key=lambda x: -x[1]):
+        print(f"띠 {s:6} 적합도 {v:6.1f}")

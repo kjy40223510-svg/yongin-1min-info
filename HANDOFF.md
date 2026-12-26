@@ -59,3 +59,4 @@
 - 후보 확인: `python -X utf8 -c "from dotenv import load_dotenv;load_dotenv('.env');from yongin1min.sources.public_api import Apt;print(len(Apt().list()))"`
 - 운영법: .claude/skills/instagram-agent/SKILL.md (용인 기준이라 일부 낡음).
 - 12/26 주제 진화(유전 알고리즘식): yongin1min/evolve.py — 주제=종 6+생활, data/species.json(표지 문구·조회수) 평균 대비 ±12점을 select.rank에 더함(잘된 종 선택, 꼴찌 도태, 기록 없는 종 0점=탐색). PC 감시가 릴스 탭 조회수를 species.json에 추가. 순위: python -X utf8 -m yongin1min.evolve
+- 12/26 노란 띠도 진화: evolve.BAITS(대상호명·손해·반전·질문) → copywriter 프롬프트에 evolve.bait_hint() 한 줄(1/3 탐색, 2/3 적합도 1등). species.json 행에 bait 기록.

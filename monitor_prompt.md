@@ -15,7 +15,7 @@
    - 상위 3 / 하위 3, 게시 시간대·주제(돈/교통/공연/지원금)·표지(노란 띠 문구) 차이, 팔로워 증감.
    - 원인 가설 1~2개. 글이 5개 미만이면 "표본 작음"이라고 적는다.
 4. 기록
-   - 주제 진화 데이터: data/species.json(배열)에 릴스 탭에서 읽은 글마다 {"title": 표지 문구, "views": 조회수}를 넣는다. 같은 글이 이미 있으면 views만 최신 값으로 고친다. 올린 지 24시간 안 된 글은 넣지 않는다. 그다음 `.venv/Scripts/python -X utf8 -m yongin1min.evolve`로 종별 순위를 보고 views.md에 한 줄로 적는다.
+   - 주제 진화 데이터: data/species.json(배열)에 릴스 탭에서 읽은 글마다 {"title": 표지 문구, "bait": 노란 띠 문구(없으면 생략), "views": 조회수}를 넣는다. 같은 글이 이미 있으면 views만 최신 값으로 고친다. 올린 지 24시간 안 된 글은 넣지 않는다. 그다음 `.venv/Scripts/python -X utf8 -m yongin1min.evolve`로 종별 순위를 보고 views.md에 한 줄로 적는다.
    - views.md 끝에 `## MM/DD 밤 (자동 감시)` 섹션을 추가한다: 팔로워 수, 상위·하위(조회수, 게시 시각), 읽기(가설), 다음 조치 1개.
 5. 개선 1개 (안전한 것만)
    - 바꿔도 되는 곳: yongin1min/select.py의 점수 가중치·DULL/BIG 정규식, yongin1min/copywriter.py 프롬프트 문장, yongin1min/editor.py 프롬프트 문장.

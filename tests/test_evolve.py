@@ -9,3 +9,14 @@ def test_selection_and_extinction():
     assert evolve.bonus("동네 도서관 안내", fit) == 0   # 기록 없는 종 = 탐색 기회
     assert abs(evolve.bonus("고속도로", {"_mean": 1, "교통개발": 99})) <= evolve.MAX_BONUS
     assert evolve.fitness([]) == {}
+
+
+def test_bait_hint(monkeypatch):
+    import random
+    rows = [{"title": "a", "bait": "처인구 사는데 이거 몰라요?", "views": 109}, {"title": "b", "bait": "난임 지원금 남았나요?", "views": 11}]
+    real = evolve.fitness
+    monkeypatch.setattr(evolve, "fitness", lambda rows_=None, kind=None: real(rows, kind))
+    assert evolve.fitness(kind="bait")["대상호명"] > evolve.fitness(kind="bait")["질문"]
+    assert evolve.bait_type("아직 신청 안 했어요?") == "손해"
+    h = evolve.bait_hint(random.Random(0))
+    assert "형으로" in h and any(n in h for n, _, _ in evolve.BAITS)
