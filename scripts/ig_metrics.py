@@ -6,7 +6,7 @@ from datetime import datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from yongin1min.uploader import ApiError, _call, _token, env  # noqa: E402
+from yongin1min.uploader import PAUSE_FILE, ApiError, _call, _token, env  # noqa: E402
 
 OUT = Path(__file__).resolve().parents[1] / "data/ig_metrics.json"
 METRICS = "views,reach,saved,shares,total_interactions"
@@ -14,6 +14,7 @@ METRICS = "views,reach,saved,shares,total_interactions"
 
 def main():
     t, u = _token(), env("IG_USER_ID")
+    paused_before = PAUSE_FILE.exists()
     me = _call("GET", u, t, fields="followers_count,media_count")
     posts = []
     for m in _call("GET", f"{u}/media", t, fields="id,timestamp,permalink,like_count,comments_count,caption", limit=15)["data"]:
@@ -22,7 +23,9 @@ def main():
         try:
             p.update({d["name"]: d["values"][0]["value"] for d in _call("GET", f"{m['id']}/insights", t, metric=METRICS)["data"]})
         except ApiError:
-            pass   # 권한 없음(#10): 좋아요·댓글만 기록
+            # 권한 없음(#10): 좋아요·댓글만 기록. _call이 만든 게시 정지 파일은 지움(읽기 전용 조회라 게시를 멈출 이유 없음)
+            if not paused_before:
+                PAUSE_FILE.unlink(missing_ok=True)
         posts.append(p)
     rows = json.loads(OUT.read_text("utf8")) if OUT.exists() else []
     rows = [r for r in rows if r["date"] != f"{datetime.now():%Y-%m-%d}"]   # 하루 한 줄 (재실행하면 덮어씀)
