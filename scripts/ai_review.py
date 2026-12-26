@@ -41,9 +41,12 @@ def _openai_like(system, prompt, who):
             ok = [i for i in ids if re.fullmatch(r"gpt-[\d.]+-mini", i)]
             model = max(ok, key=lambda i: float(re.findall(r"[\d.]+", i)[0])) if ok else "gpt-4o-mini"
         else:   # 무료 모델 이름은 자주 바뀜 → 그날 목록에서 고름 (shortcut: 이름순 최신 추정, 품질 나쁘면 {WHO}_MODEL로 고정)
-            ok = sorted(i for i in ids if i.endswith(":free") and who in i.lower())
+            # 12/26: 무료 DeepSeek·Qwen이 없어서 같은 급 무료 모델로 대체 (앞쪽이 우선)
+            prefer = {"deepseek": ["deepseek", "glm"], "qwen": ["qwen", "nemotron-3-ultra", "gemma"]}[who]
+            free = [i for i in ids if i.endswith(":free") and not i.startswith("~")]
+            ok = next((sorted(i for i in free if k in i.lower()) for k in prefer if any(k in i.lower() for i in free)), [])
             if not ok:
-                raise SystemExit(f"OpenRouter에 무료 {who} 모델 없음")
+                raise SystemExit(f"OpenRouter에 쓸 무료 모델 없음 ({prefer})")
             model = ok[-1]
     schema = json.dumps(Review.model_json_schema(), ensure_ascii=False)
     r = requests.post(f"{base}/chat/completions", headers=h, timeout=180, json={
@@ -71,7 +74,7 @@ def main():
         r, name = _ask_gemini(SYSTEM, prompt, Review), "제미나이"
     else:
         r, m = _openai_like(SYSTEM, prompt, who)
-        name = f"{ {'chatgpt': 'ChatGPT', 'deepseek': 'DeepSeek', 'qwen': 'Qwen'}[who]} {m}"
+        name = "ChatGPT " + m if who == "chatgpt" else m   # 실제 쓴 모델 이름 (대체됐을 수 있음)
     sec = (f"\n\n## {datetime.now():%m/%d} 밤 ({name} 의견)\n" + "".join(f"- {x}\n" for x in r.findings)
            + f"- 막힌 곳: {r.funnel}\n- 내일 할 것: {r.next_step}\n")
     with open(ROOT / "benchmark/instagram/views.md", "a", encoding="utf8") as f:
