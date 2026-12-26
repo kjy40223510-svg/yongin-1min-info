@@ -2,7 +2,7 @@
 import re
 from datetime import date, datetime, timedelta
 
-from . import performer
+from . import evolve, performer
 from .history import similar
 
 DROP = re.compile(r"공시송달|입찰|용역|식단표|당첨자|표창|감사패|회의록|임원|사칭|반송|과태료|낙찰|수의계약|간담회|유공자|"
@@ -51,6 +51,7 @@ def rank(notices, history, theme=None, max_age=12):
     since = (datetime.now() - timedelta(hours=20)).isoformat()
     recent_all = [r["uid"] for r in history.rows if r["status"] == "posted" and r["at"] >= since]
     recent = recent_all[-2:]
+    fit = evolve.fitness()   # 주제 진화: 조회수 잘 나온 종 가산, 꼴찌 종 감점 (data/species.json)
     last = next((r.get("theme") for r in reversed(history.rows) if r["status"] == "uploading"), None)
     for n in notices:
         age = (date.today() - n.posted).days
@@ -96,6 +97,7 @@ def rank(notices, history, theme=None, max_age=12):
             if any(u.startswith("gov24:") for u in recent_all):
                 continue
             n.score += 7 + (5 if re.search(r"청년|신혼|출산|임신|난임|육아|아동|안전보험|교통|주거|월세|전세", n.title) else 0)
+        n.score += evolve.bonus(n.title, fit)
         if last and n.theme == last:   # 같은 분야가 연달아 나오지 않게
             n.score -= 5
         # 맛집·나들이·공연은 늘 쓸 만한 글감이라 점수는 순서에만 반영하고 후보에서 빼지 않음

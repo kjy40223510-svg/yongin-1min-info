@@ -50,5 +50,5 @@ jobs:
         if: always()
         run: |
           git config user.name bot && git config user.email bot@users.noreply.github.com
-          git add data/ig_metrics.json benchmark/instagram/views.md HANDOFF.md yongin1min/select.py yongin1min/copywriter.py yongin1min/editor.py
+          git add data/ig_metrics.json data/species.json benchmark/instagram/views.md HANDOFF.md yongin1min/select.py yongin1min/copywriter.py yongin1min/editor.py
           git diff --cached --quiet || (git commit -m "monitor: $(date +%m/%d) 지표" && (git push || (git pull --rebase && git push)))
