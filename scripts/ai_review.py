@@ -34,26 +34,30 @@ def _openai_like(system, prompt, who):
     import requests
     base = "https://api.openai.com/v1" if who == "chatgpt" else "https://openrouter.ai/api/v1"
     h = {"Authorization": f"Bearer {os.environ[KEYS[who]]}"}
-    model = os.getenv(f"{who.upper()}_MODEL")
-    if not model:
+    models = [os.getenv(f"{who.upper()}_MODEL")] if os.getenv(f"{who.upper()}_MODEL") else []
+    if not models:
         ids = [m["id"] for m in requests.get(f"{base}/models", headers=h, timeout=30).json().get("data", [])]
         if who == "chatgpt":
             ok = [i for i in ids if re.fullmatch(r"gpt-[\d.]+-mini", i)]
-            model = max(ok, key=lambda i: float(re.findall(r"[\d.]+", i)[0])) if ok else "gpt-4o-mini"
-        else:   # 무료 모델 이름은 자주 바뀜 → 그날 목록에서 고름 (shortcut: 이름순 최신 추정, 품질 나쁘면 {WHO}_MODEL로 고정)
+            models = [max(ok, key=lambda i: float(re.findall(r"[\d.]+", i)[0])) if ok else "gpt-4o-mini"]
+        else:   # 무료 모델은 자주 바뀌고 자주 막힘(429·404) → 후보를 차례로 시도
             # 12/26: 무료 DeepSeek·Qwen이 없어서 같은 급 무료 모델로 대체 (앞쪽이 우선)
-            prefer = {"deepseek": ["deepseek", "glm"], "qwen": ["qwen", "nemotron-3-ultra", "gemma"]}[who]
+            prefer = {"deepseek": ["deepseek", "glm", "nemotron-3.5-super"], "qwen": ["qwen", "gemma-4-31b", "nemotron-3-ultra", "intellect"]}[who]
             free = [i for i in ids if i.endswith(":free") and not i.startswith("~")]
-            ok = next((sorted(i for i in free if k in i.lower()) for k in prefer if any(k in i.lower() for i in free)), [])
-            if not ok:
+            models = [i for k in prefer for i in sorted(free, reverse=True) if k in i.lower()]
+            if not models:
                 raise SystemExit(f"OpenRouter에 쓸 무료 모델 없음 ({prefer})")
-            model = ok[-1]
     schema = json.dumps(Review.model_json_schema(), ensure_ascii=False)
-    r = requests.post(f"{base}/chat/completions", headers=h, timeout=180, json={
-        "model": model, "messages": [{"role": "system", "content": f"{system}\n이 JSON 스키마의 JSON 하나로만 답한다: {schema}"},
-                                     {"role": "user", "content": prompt}]})
-    if not r.ok:   # 429 insufficient_quota = 결제 크레딧 없음 (rate limit와 구분되게 본문 출력)
-        raise SystemExit(f"{who} {r.status_code}: {r.text[:300]}")
+    errs = []
+    for model in models[:4]:
+        r = requests.post(f"{base}/chat/completions", headers=h, timeout=180, json={
+            "model": model, "messages": [{"role": "system", "content": f"{system}\n이 JSON 스키마의 JSON 하나로만 답한다: {schema}"},
+                                         {"role": "user", "content": prompt}]})
+        if r.ok and r.json().get("choices"):
+            break
+        errs.append(f"{model} {r.status_code}: {r.text[:150]}")   # 429 insufficient_quota = 결제 크레딧 없음
+    else:
+        raise SystemExit(f"{who} 실패\n" + "\n".join(errs))
     m = re.search(r"\{.*\}", r.json()["choices"][0]["message"]["content"] or "", re.S)
     if not m:
         raise SystemExit(f"{who} 응답에 JSON 없음")
