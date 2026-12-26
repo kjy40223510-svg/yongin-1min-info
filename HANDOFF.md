@@ -21,6 +21,8 @@
 
 - 12/26 밤 피드백: 게시 시간 19:00·22:00(gate.SLOTS, cron '2 10,13', PC 트리거 19/20/22/23:02). 목소리는 끔(사용자: "AI스러워", NARRATION 환경변수 없으면 음악만). edge-tts·말자막 코드는 NARRATION=1일 때만. 스킬 추가: hyperframes·hyperframes-cli·media-use·remotion-create/render·gemini-api-dev·video-editing·short-form-video-script. 인스타 스크래핑·자동 좋아요/팔로우는 계속 금지.
 
+- 12/26 자동 감시: PC 작업 YonginMonitor(매일 23:40, 깨우기) → monitor.ps1이 `claude -p --chrome`으로 monitor_prompt.md 실행: 게시 수 확인(부족하면 gated 재실행), 릴스 조회수·인사이트 읽기, views.md 기록, select/copywriter/editor 안전 개선 1개(테스트 통과 시만 커밋), HANDOFF 한 줄. 로그 logs/monitor_YYYYMMDD.log.
+
 ## (지난 기록) 12/18
 - 사용자 결정(12/18): 용인 계정을 서울 아파트 실거래 계정으로 바꿈. 기존 게시물은 삭제 말고 **보관**(사용자가 앱에서 직접). 아이디도 사용자가 바꿈.
 - 코드: ../seoul-apt-1min에서 만든 서울 전환을 이 저장소로 옮김. 소스=국토부 실거래 서울 25개 구만(구별 지난달 매매·전세 + 주간 84㎡ 단지별 + 단지 1년 상승). 게시 07:30·18:00.
