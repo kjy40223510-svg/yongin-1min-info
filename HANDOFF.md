@@ -19,7 +19,7 @@
 
 - 12/25 밤: PC 게시 기록 미push로 클라우드가 고속도로 글 중복 게시(DhXsIZNxXzN, 20:39) → main.py가 PC 게시 후 바로 push(1327415). 소개 글 교체('용인 살면 놓치면 손해인 것만 올려요…'). 고정은 웹에 메뉴 없음 → 사용자가 앱에서. shorts2040 교차 게시: crosspost.py + data/crosspost/<이름>.mp4/.jpg/.txt(git 제외), 12/26 21:09 게시(DhaUTyhhVFp)됐으나 사용자가 "유튜브 옛날 글"이라 싫어해 직접 삭제 → 교차 게시 중단, 작업 삭제함. 다시 하지 말 것.
 
-- 12/26 밤 피드백: 게시 시간 19:00·22:00(gate.SLOTS, cron '2 10,13', PC 트리거 19/20/22/23:02). Typecast 막히면 edge-tts(ko-KR-InJoonNeural, +70%)로 자동 대체 + 단어 맞춤 말자막(.subs, tl.words). 스킬 추가: hyperframes·hyperframes-cli·media-use·remotion-create/render·gemini-api-dev·video-editing·short-form-video-script. 인스타 스크래핑·자동 좋아요/팔로우는 계속 금지.
+- 12/26 밤 피드백: 게시 시간 19:00·22:00(gate.SLOTS, cron '2 10,13', PC 트리거 19/20/22/23:02). 목소리는 끔(사용자: "AI스러워", NARRATION 환경변수 없으면 음악만). edge-tts·말자막 코드는 NARRATION=1일 때만. 스킬 추가: hyperframes·hyperframes-cli·media-use·remotion-create/render·gemini-api-dev·video-editing·short-form-video-script. 인스타 스크래핑·자동 좋아요/팔로우는 계속 금지.
 
 ## (지난 기록) 12/18
 - 사용자 결정(12/18): 용인 계정을 서울 아파트 실거래 계정으로 바꿈. 기존 게시물은 삭제 말고 **보관**(사용자가 앱에서 직접). 아이디도 사용자가 바꿈.
