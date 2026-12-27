@@ -97,7 +97,7 @@ def rank(notices, history, theme=None, max_age=12):
             if any(u.startswith("gov24:") for u in recent_all):
                 continue
             n.score += 7 + (5 if re.search(r"청년|신혼|출산|임신|난임|육아|아동|안전보험|교통|주거|월세|전세", n.title) else 0)
-        n.score += evolve.bonus(n.title, fit)
+        n.score += round(evolve.bonus(n.title, fit))   # 점수는 정수 (main --list 출력 형식)
         if last and n.theme == last:   # 같은 분야가 연달아 나오지 않게
             n.score -= 5
         # 맛집·나들이·공연은 늘 쓸 만한 글감이라 점수는 순서에만 반영하고 후보에서 빼지 않음
