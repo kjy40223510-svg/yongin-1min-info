@@ -2551,5 +2551,63 @@
   ],
   "media_id": "18115084924927576",
   "post_url": "https://www.instagram.com/reel/Dhb1YZpBwRw/"
+ },
+ {
+  "uid": "gov24:405000000628",
+  "title": "[용인 혜택] 취약계층 입학준비금 지원",
+  "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1000002&bnefType=all&svcId=405000000628",
+  "status": "skipped",
+  "at": "2026-12-27T22:04:54"
+ },
+ {
+  "uid": "gov24:641000000184",
+  "title": "[용인 혜택] 영세 소상공인 노란우산 가입지원",
+  "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=808910&bnefType=all&svcId=641000000184",
+  "status": "skipped",
+  "at": "2026-12-27T22:05:20"
+ },
+ {
+  "uid": "gov24:405000000669",
+  "title": "[용인 혜택] 유축기 대여 서비스(수지구)",
+  "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2108501&bnefType=all&svcId=405000000669",
+  "status": "skipped",
+  "at": "2026-12-27T22:05:44"
+ },
+ {
+  "uid": "gov24:641000000127",
+  "title": "[용인 혜택] 학교 밖 청소년 자립지원수당 지원",
+  "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1002031&bnefType=all&svcId=641000000127",
+  "status": "uploading",
+  "at": "2026-12-27T22:09:12",
+  "output": "20261227_220734_gov24-641000000127",
+  "theme": "benefit",
+  "forced": false
+ },
+ {
+  "uid": "gov24:641000000127",
+  "title": "[용인 혜택] 학교 밖 청소년 자립지원수당 지원",
+  "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1002031&bnefType=all&svcId=641000000127",
+  "status": "posted",
+  "at": "2026-12-27T22:09:58",
+  "phrases": [
+   "",
+   "훈련 시간별 수당",
+   "받으려면 이 조건",
+   "센터에 다니는 동생이나 친구가 있다면 태그로 알려 주세요 🙌 (출처: 정부24 보조금24)",
+   "용인 학교 밖 청소년",
+   "15만~25만원 수당"
+  ],
+  "layout": "edition",
+  "hook_angle": "지역호명",
+  "critic": 72,
+  "rounds": 2,
+  "visual": "photo-v3+table",
+  "photos": [
+   "assets/photos/money_24.jpg",
+   "assets/photos/money_02.jpg",
+   "assets/photos/money_17.jpg"
+  ],
+  "media_id": "18355386427255479",
+  "post_url": "https://www.instagram.com/reel/DhdAEm8u4gn/"
  }
 ]
