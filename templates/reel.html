@@ -30,6 +30,9 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0B0C0E}
 .bait{position:absolute;left:56px;right:56px;top:300px;z-index:4;background:#FFE14D;color:#0B0C0E;font-size:76px;font-weight:900;letter-spacing:-.05em;line-height:1.15;padding:22px 30px;border-radius:18px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.45);transform:rotate(-1.5deg)}
 .subs{position:absolute;left:40px;right:40px;bottom:330px;z-index:6;text-align:center;font-size:64px;font-weight:900;letter-spacing:-.04em;color:#fff;opacity:0;-webkit-text-stroke:3px #000;paint-order:stroke fill;text-shadow:0 6px 18px rgba(0,0,0,.7)}
 .subs b.on{color:#FFE14D;display:inline-block;transform:scale(1.12)}
+/* 12/28 벤치마킹(yongin_holic 2만~29만): 제목 위 '⭐ 용인 ○○ ⭐' 빨간 장소 태그 + 굵은 글씨 검은 테두리 */
+.star{align-self:flex-start;margin-bottom:18px;background:#E5262E;color:#FFE14D;font-size:58px;font-weight:900;letter-spacing:-.04em;padding:10px 30px;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.r-hook .setup,.r-hook .punch{-webkit-text-stroke:6px #000;paint-order:stroke fill}
 .tagchip{align-self:flex-start;margin-top:34px;font-size:44px;font-weight:800;padding:16px 30px;border-radius:99px;background:var(--pop);color:#0B0C0E;letter-spacing:-.02em}
 /* 상황 한 줄: 반투명 판 위에 */
 .panel{background:rgba(8,9,11,.58);border-left:12px solid var(--pop);border-radius:6px 28px 28px 6px;padding:52px 56px}
@@ -72,9 +75,9 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0B0C0E}
   {% if post.bait %}<div class="bait" data-a="0,{{ t3 }},up">{{ post.bait }}</div>{% endif %}
   <div class="st hook low" data-a="0,{{ t3 }},up">
     {% if post.cover_emoji and not performer %}<div class="sticker" data-a="0,0,stick">{{ post.cover_emoji }}</div>{% endif %}
-    <div data-a="0,0,pop">{{ k.kicker(label) }}</div>
+    {% set tg = (post.hashtags[0]|replace('#','')) if post.hashtags else '' %}
+    {% if tg %}<div class="star" data-a="0,0,pop">⭐ {{ tg|replace('용인', '용인 ', 1) if tg.startswith('용인') and not tg.startswith('용인 ') else tg }} ⭐</div>{% else %}<div data-a="0,0,pop">{{ k.kicker(label) }}</div>{% endif %}
     <div class="r-hook">{% set hi = post.highlight %}{% for l in post.headline %}{% if hi and hi in l %}{% set pp = l.split(hi, 1) %}{% if pp[0].strip() %}<span class="setup">{{ pp[0].strip() }}</span>{% endif %}<span class="punch" data-count="{{ hi }}">{{ hi }}</span>{% if pp[1].strip() %}<span class="setup">{{ pp[1].strip() }}</span>{% endif %}{% else %}<span class="setup">{{ l }}</span>{% endif %}{% endfor %}</div>
-    {% if post.hashtags %}<div class="tagchip" data-a="0,0,pop">{{ post.hashtags[0] if post.hashtags[0].startswith('#') else '#' ~ post.hashtags[0] }}</div>{% endif %}
   </div>
 
   {# t3~t4: 항목 3개 이상은 한 화면에 쌓이는 표(유튜브 1위 형식 '내 칸 찾기'), 아니면 한 장면에 하나 #}

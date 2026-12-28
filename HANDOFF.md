@@ -61,3 +61,4 @@
 - 12/28 토큰 소동: 새 토큰(287자, 페이지 0개)은 IG 계정 접근 불가(100/33). Secret을 .env 토큰(264자)으로 되돌림 → 클라우드 수집 OK. 인사이트 권한은 앱 이용 사례에 추가됨(instagram_manage_insights·pages_show_list·pages_read_engagement) → 나중에 탐색기에서 '설정 편집'으로 용인1분정보 페이지 체크해 재발급, .env에서 먼저 시험 후 'gh secret set' 한 줄로 반영.
 - 12/28 밤 인사이트 토큰 시도 중단: 탐색기 토큰은 페이지 0개(me/accounts 빈 배열)라 IG 계정 접근 불가. 다음에 할 때는 앱 > 이용 사례 > Instagram API > API setup with Unified login > '2. 액세스 토큰 생성' > yongin_1min_info '토큰 생성'(예전 토큰 만든 곳). 지금 토큰(264자) 만료일 모름 → metrics.yml collect 실패하면 만료 의심.
 - 12/28 벤치마킹: refs.jsonl 6건(yongin_holic 2만~29만). 친구 소환 closing·'저장명령' 띠 추가. 다음: 동네 비교 글, 표지 '상단 장소 태그+하단 2줄 컬러 자막' 시험.
+- 12/28 표지 v4: 분류 라벨·해시태그 칩 대신 '⭐ 용인 ○○ ⭐' 빨간 태그(해시태그 1번 기준) + 제목 검은 테두리 (templates/reel.html).
