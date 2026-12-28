@@ -4,6 +4,7 @@ on:
     - cron: "12 22,23 * * *"
     - cron: "12 0-14 * * *"
     - cron: "2 10,13 * * *"
+    - cron: "32,47 10-13 * * *"   # 12/28: GitHub 예약 실행이 자주 빠져서(오늘 19시 실행 없음) 19~22시대에 기회를 더 줌. 게시 여부는 gate.py가 판단
   workflow_dispatch:
     inputs:
       dry_run: {description: "업로드 없이 시험", type: boolean, default: true}
