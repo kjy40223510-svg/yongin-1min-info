@@ -59,3 +59,4 @@
 - 12/26 노란 띠도 진화: evolve.BAITS(대상호명·손해·반전·질문) → copywriter 프롬프트에 evolve.bait_hint() 한 줄(1/3 탐색, 2/3 적합도 1등). species.json 행에 bait 기록.
 - 12/28 인사이트: 최근 조회 5~27은 '대상 좁은 글' 탓으로 판단 → select.py NARROW -12 / WIDE +8. 12/31에 이후 글이 50+ 나오는지 확인, 안 되면 돈 정보(전국) 비중 확대 검토.
 - 12/28 토큰 소동: 새 토큰(287자, 페이지 0개)은 IG 계정 접근 불가(100/33). Secret을 .env 토큰(264자)으로 되돌림 → 클라우드 수집 OK. 인사이트 권한은 앱 이용 사례에 추가됨(instagram_manage_insights·pages_show_list·pages_read_engagement) → 나중에 탐색기에서 '설정 편집'으로 용인1분정보 페이지 체크해 재발급, .env에서 먼저 시험 후 'gh secret set' 한 줄로 반영.
+- 12/28 밤 인사이트 토큰 시도 중단: 탐색기 토큰은 페이지 0개(me/accounts 빈 배열)라 IG 계정 접근 불가. 다음에 할 때는 앱 > 이용 사례 > Instagram API > API setup with Unified login > '2. 액세스 토큰 생성' > yongin_1min_info '토큰 생성'(예전 토큰 만든 곳). 지금 토큰(264자) 만료일 모름 → metrics.yml collect 실패하면 만료 의심.
