@@ -15,7 +15,14 @@ METRICS = "views,reach,saved,shares,total_interactions"
 def main():
     t, u = _token(), env("IG_USER_ID")
     paused_before = PAUSE_FILE.exists()
-    me = _call("GET", u, t, fields="followers_count,media_count")
+    try:
+        me = _call("GET", u, t, fields="followers_count,media_count")
+    except ApiError:   # 토큰 문제 진단: 값은 안 찍고 길이·앞 3글자·부여된 권한 이름만
+        import requests
+        from yongin1min.uploader import API
+        perms = requests.get(f"{API}/me/permissions", params={"access_token": t}, timeout=30).json()
+        print(f"토큰 길이 {len(t)}, 시작 {t[:3]}, 권한 {[x['permission'] for x in perms.get('data', []) if x['status'] == 'granted'] or perms.get('error', {}).get('message', '')[:120]}")
+        raise
     posts = []
     for m in _call("GET", f"{u}/media", t, fields="id,timestamp,permalink,like_count,comments_count,caption", limit=15)["data"]:
         p = {k: m.get(k) for k in ("timestamp", "permalink", "like_count", "comments_count")}
