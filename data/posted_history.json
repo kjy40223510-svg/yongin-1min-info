@@ -2609,5 +2609,42 @@
   ],
   "media_id": "18355386427255479",
   "post_url": "https://www.instagram.com/reel/DhdAEm8u4gn/"
+ },
+ {
+  "uid": "yongin:20261228075237755",
+  "title": "용인특례시, 수지~판교 잇는 경기 편하G버스 P6900번 운행",
+  "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261228075237755",
+  "status": "uploading",
+  "at": "2026-12-28T21:32:55",
+  "output": "20261228_213109_yongin-20261228075237755",
+  "theme": "magazine",
+  "forced": false
+ },
+ {
+  "uid": "yongin:20261228075237755",
+  "title": "용인특례시, 수지~판교 잇는 경기 편하G버스 P6900번 운행",
+  "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261228075237755",
+  "status": "posted",
+  "at": "2026-12-28T21:34:44",
+  "phrases": [
+   "",
+   "편하G버스 타는 법",
+   "타기 전에 체크",
+   "지금 판교까지 뭐 타고 가세요? (출처: 용인특례시청)",
+   "성복역에서 판교까지",
+   "환승 없이 가요"
+  ],
+  "layout": "edition",
+  "hook_angle": "지역호명",
+  "critic": 76,
+  "rounds": 2,
+  "visual": "photo-v3+table",
+  "photos": [
+   "https://www.yongin.go.kr/component/file/ND_fileDownload.do?q_fileSn=531544&q_fileId=85c4238e-e9eb-4d96-80c4-cad5d3f634f9",
+   "assets/photos/move_27.jpg",
+   "assets/photos/move_28.jpg"
+  ],
+  "media_id": "18143407033732665",
+  "post_url": "https://www.instagram.com/reel/Dhfg1QmowLf/"
  }
 ]
