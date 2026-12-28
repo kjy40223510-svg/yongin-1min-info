@@ -24,6 +24,10 @@ MONEY = re.compile(r"\d[\d,]*\s*(만\s*)?원|요금|인상|인하|환급|세금|
 # 12/25 사용자: "주제도 좀 좋은 걸로". 용인 사람이 단톡방에 퍼 나르는 건 집값·교통 호재 → 큰 가산점, 행정 공고 말투는 감점
 BIG = re.compile(r"고속도로|고속화도로|민투심|착공|개통|반도체|클러스터|국가산단|GTX|지하철|신설역|역 신설|플랫폼시티|분양가|집값|재건축|재개발")
 DULL = re.compile(r"지적재조사|마을기업|세입|세출|추가경정|경력자 취업|개발부담금|위반건축물|에너지위원회|자전거·보행자|명세서|공시송달|산업동향|카드뉴스|북서울")
+# 12/28 인사이트: 100회 넘은 글은 용인 사람 대부분이 해당(마을버스 요금 116·심리상담 바우처 152·임신지원금 확대 112·연금저축 114),
+# 5~27회 글은 대상이 좁음(1인 소상공인 5·난임부부 27·학교 밖 청소년 11·가족뮤지컬 8). 대상 폭이 조회수를 가름
+NARROW = re.compile(r"난임|학교 ?밖|1인 소상공인|소상공인|장애|한부모|다문화|보훈|농업인|어업인|북한이탈|저소득|기초생활|차상위|수급자|예술인|청소년 자립")
+WIDE = re.compile(r"요금|인상|인하|모든|전 ?시민|누구나|전국민|세액공제|연말정산|환급|교통비|K-패스|집값|아파트|고속도로|지하철|개통")
 MIN_SCORE = 5   # 제목에서 실익 신호가 약한 소식은 제외
 OUTSIDE = re.compile(r"성남|시흥|수원|고덕|평택|화성|안양")
 
@@ -66,6 +70,7 @@ def rank(notices, history, theme=None, max_age=12):
         if DULL.search(n.title):
             continue
         n.score += 14 if BIG.search(n.title) else 0
+        n.score += (8 if WIDE.search(n.title) else 0) - (12 if NARROW.search(n.title) else 0)
         n.score -= 8 if n.adapter == "gosi" and not (BIG.search(n.title) or MONEY.search(n.title)) else 0   # 고시 제목은 행정 말투라 조회수가 안 나옴
         money = bool(MONEY.search(n.title))
         n.score += 6 if money else 0
@@ -96,7 +101,7 @@ def rank(notices, history, theme=None, max_age=12):
         if n.adapter == "gov24":   # 용인·경기 혜택은 하루 1개
             if any(u.startswith("gov24:") for u in recent_all):
                 continue
-            n.score += 7 + (5 if re.search(r"청년|신혼|출산|임신|난임|육아|아동|안전보험|교통|주거|월세|전세", n.title) else 0)
+            n.score += 7 + (5 if re.search(r"청년|신혼|출산|임신|육아|아동|안전보험|교통|주거|월세|전세", n.title) else 0)
         n.score += round(evolve.bonus(n.title, fit))   # 점수는 정수 (main --list 출력 형식)
         if last and n.theme == last:   # 같은 분야가 연달아 나오지 않게
             n.score -= 5

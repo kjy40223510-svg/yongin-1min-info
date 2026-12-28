@@ -20,3 +20,9 @@ def test_bait_hint(monkeypatch):
     assert evolve.bait_type("아직 신청 안 했어요?") == "손해"
     h = evolve.bait_hint(random.Random(0))
     assert "형으로" in h and any(n in h for n, _, _ in evolve.BAITS)
+
+
+def test_narrow_audience_penalty():
+    from yongin1min.select import NARROW, WIDE
+    assert NARROW.search("[용인 혜택] 학교 밖 청소년 자립지원수당") and NARROW.search("1인 소상공인 고용보험료 지원")
+    assert WIDE.search("용인시 마을버스 요금 조정 안내") and not NARROW.search("용인시 임신지원금 지급")
