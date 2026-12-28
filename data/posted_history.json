@@ -2646,5 +2646,42 @@
   ],
   "media_id": "18143407033732665",
   "post_url": "https://www.instagram.com/reel/Dhfg1QmowLf/"
+ },
+ {
+  "uid": "apt:compare:202611",
+  "title": "[실거래 비교] 수지·기흥·처인 11월 84㎡ 중간값 · 수지구 10억 7,000만원",
+  "url": "https://rt.molit.go.kr/",
+  "status": "uploading",
+  "at": "2026-12-28T22:47:12",
+  "output": "20261228_224628_apt-compare-202611",
+  "theme": "estate",
+  "forced": true
+ },
+ {
+  "uid": "apt:compare:202611",
+  "title": "[실거래 비교] 수지·기흥·처인 11월 84㎡ 중간값 · 수지구 10억 7,000만원",
+  "url": "https://rt.molit.go.kr/",
+  "status": "posted",
+  "at": "2026-12-28T22:48:04",
+  "phrases": [
+   "",
+   "우리 구는 얼마",
+   "숫자 보기 전에",
+   "우리 단지 지난달 거래는 구 중간값 위였나요, 아래였나요? 단지명과 함께 남겨 주세요 💬 (출처: 국토교통부 실거래가)",
+   "같은 용인 84㎡인데",
+   "6억대 차이 난다고?"
+  ],
+  "layout": "edition",
+  "hook_angle": "반전",
+  "critic": 77,
+  "rounds": 4,
+  "visual": "photo-v3+table",
+  "photos": [
+   "assets/photos/home_05.jpg",
+   "assets/photos/home_25.jpg",
+   "assets/photos/home_26.jpg"
+  ],
+  "media_id": "18094124621288396",
+  "post_url": "https://www.instagram.com/reel/DhfpN99PBqW/"
  }
 ]
