@@ -57,3 +57,4 @@
 - 12/26 주제 진화(유전 알고리즘식): yongin1min/evolve.py — 주제=종 6+생활, data/species.json(표지 문구·조회수) 평균 대비 ±12점을 select.rank에 더함(잘된 종 선택, 꼴찌 도태, 기록 없는 종 0점=탐색). PC 감시가 릴스 탭 조회수를 species.json에 추가. 순위: python -X utf8 -m yongin1min.evolve
 - 12/26 노란 띠도 진화: evolve.BAITS(대상호명·손해·반전·질문) → copywriter 프롬프트에 evolve.bait_hint() 한 줄(1/3 탐색, 2/3 적합도 1등). species.json 행에 bait 기록.
 - 12/28 인사이트: 최근 조회 5~27은 '대상 좁은 글' 탓으로 판단 → select.py NARROW -12 / WIDE +8. 12/31에 이후 글이 50+ 나오는지 확인, 안 되면 돈 정보(전국) 비중 확대 검토.
+- 12/28 토큰 소동: 새 토큰(287자, 페이지 0개)은 IG 계정 접근 불가(100/33). Secret을 .env 토큰(264자)으로 되돌림 → 클라우드 수집 OK. 인사이트 권한은 앱 이용 사례에 추가됨(instagram_manage_insights·pages_show_list·pages_read_engagement) → 나중에 탐색기에서 '설정 편집'으로 용인1분정보 페이지 체크해 재발급, .env에서 먼저 시험 후 'gh secret set' 한 줄로 반영.
