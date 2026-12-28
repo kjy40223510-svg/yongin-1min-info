@@ -22,6 +22,8 @@ def main():
         from yongin1min.uploader import API
         perms = requests.get(f"{API}/me/permissions", params={"access_token": t}, timeout=30).json()
         print(f"토큰 길이 {len(t)}, 시작 {t[:3]}, 권한 {[x['permission'] for x in perms.get('data', []) if x['status'] == 'granted'] or perms.get('error', {}).get('message', '')[:120]}")
+        pages = requests.get(f"{API}/me/accounts", params={"access_token": t, "fields": "name,instagram_business_account{username}"}, timeout=30).json()
+        print("보이는 페이지:", [(x.get("name"), x.get("instagram_business_account", {}).get("username")) for x in pages.get("data", [])] or pages)
         raise
     posts = []
     for m in _call("GET", f"{u}/media", t, fields="id,timestamp,permalink,like_count,comments_count,caption", limit=15)["data"]:
