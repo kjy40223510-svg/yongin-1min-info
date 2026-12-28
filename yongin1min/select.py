@@ -97,7 +97,7 @@ def rank(notices, history, theme=None, max_age=12):
             since40 = (datetime.now() - timedelta(hours=40)).isoformat()
             if any(r["uid"].startswith("apt:") for r in history.rows if r["status"] == "posted" and r["at"] >= since40):
                 continue
-            n.score += 10 - (12 if n.uid.startswith(("apt:week:", "apt:jump:")) else 0)   # 12/21 조회수: 단지별 19·19 vs 구 전체 63·108 → 가산점을 감점으로
+            n.score += 10 - (12 if n.uid.startswith(("apt:week:", "apt:jump:")) else 0) + (6 if n.uid.startswith("apt:compare:") else 0)   # 12/28 구 비교 가산. 12/21 조회수: 단지별 19·19 vs 구 전체 63·108 → 가산점을 감점으로
         if n.adapter == "gov24":   # 용인·경기 혜택은 하루 1개
             if any(u.startswith("gov24:") for u in recent_all):
                 continue

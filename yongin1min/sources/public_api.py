@@ -44,14 +44,19 @@ class Apt(Source):
         today = date.today()
         first = today.replace(day=1) - timedelta(days=1)   # 지난달 (신고가 거의 다 들어온 달)
         ym, m = f"{first:%Y%m}", first.month
-        out = []
+        out, med = [], {}
         for gu, gname in GU.items():
             tr = [x for x in self._items("RTMSDataSvcAptTrade/getRTMSDataSvcAptTrade", gu, ym) if not x.get("cdealType")]
             if len(tr) >= 10:
                 out.append(self._trade(gu, gname, ym, m, tr, today))
+            s = sorted(int(x["dealAmount"].replace(",", "")) for x in tr if 84 <= float(x["excluUseAr"]) < 86)
+            if len(s) >= 5:
+                med[gname] = (int(statistics.median(s)), len(s))
             rent = [x for x in self._items("RTMSDataSvcAptRent/getRTMSDataSvcAptRent", gu, ym) if x.get("monthlyRent", "0") in ("0", "")]
             if len(rent) >= 10:
                 out.append(self._rent(gu, gname, ym, m, rent, today))
+        if len(med) == 3:   # 12/28 벤치마킹: 동네 비교·정체성 글이 댓글 논쟁을 만듦 → 사실(실거래 중간값)로 3개 구 비교
+            out.append(self._compare(ym, m, med, today))
         for f in (self._week, self._jump):
             try:
                 n = f(today)
@@ -160,6 +165,14 @@ class Apt(Source):
                           self._std(rent, amt).replace("건:", "건 전세보증금:"), "",
                           "[전세 계약이 많았던 단지]", *[f"{i}. {n} {c}건" for i, (n, c) in enumerate(busy, 1)], "", NOTE])
         return Notice(f"apt:rent:{ym}:{gu}", f"[실거래] {gname} {m}월 아파트 전세 {len(rent)}건",
+                      "https://rt.molit.go.kr/", today, self.label, self.name, body=body, theme="estate")
+
+    def _compare(self, ym, m, med, today):
+        rank = sorted(med.items(), key=lambda kv: -kv[1][0])
+        body = "\n".join([f"용인 3개 구 아파트 전용 84㎡대 매매 실거래 중간값 비교: {m}월 계약분 ({today.month}월 {today.day}일까지 신고된 것 기준)", "",
+                          *[f"{i}. {g}: 중간값 {won(v)} ({c}건)" for i, (g, (v, c)) in enumerate(rank, 1)], "",
+                          f"1위와 3위 차이: {won(rank[0][1][0] - rank[-1][1][0])}", "", NOTE])
+        return Notice(f"apt:compare:{ym}", f"[실거래 비교] 수지·기흥·처인 {m}월 84㎡ 중간값 · {rank[0][0]} {won(rank[0][1][0])}",
                       "https://rt.molit.go.kr/", today, self.label, self.name, body=body, theme="estate")
 
     def detail(self, n):

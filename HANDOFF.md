@@ -62,3 +62,4 @@
 - 12/28 밤 인사이트 토큰 시도 중단: 탐색기 토큰은 페이지 0개(me/accounts 빈 배열)라 IG 계정 접근 불가. 다음에 할 때는 앱 > 이용 사례 > Instagram API > API setup with Unified login > '2. 액세스 토큰 생성' > yongin_1min_info '토큰 생성'(예전 토큰 만든 곳). 지금 토큰(264자) 만료일 모름 → metrics.yml collect 실패하면 만료 의심.
 - 12/28 벤치마킹: refs.jsonl 6건(yongin_holic 2만~29만). 친구 소환 closing·'저장명령' 띠 추가. 다음: 동네 비교 글, 표지 '상단 장소 태그+하단 2줄 컬러 자막' 시험.
 - 12/28 표지 v4: 분류 라벨·해시태그 칩 대신 '⭐ 용인 ○○ ⭐' 빨간 태그(해시태그 1번 기준) + 제목 검은 테두리 (templates/reel.html).
+- 12/28 동네 비교 글: public_api 실거래에 apt:compare:{ym}(수지·기흥·처인 84㎡ 중간값 비교, 11월 수지 10.7억·기흥 6.45억·처인 4.09억) + select 가산 +6. PC .env의 ANTHROPIC_API_KEY가 401(무효) → 로컬 수동 생성 실패, 클라우드는 무관.
