@@ -17,8 +17,6 @@
 
 - 12/26 자동 감시: PC 작업 YonginMonitor(매일 23:40, 깨우기) → monitor.ps1이 `claude -p --chrome`으로 monitor_prompt.md 실행: 게시 수 확인(부족하면 gated 재실행), 릴스 조회수·인사이트 읽기, views.md 기록, select/copywriter/editor 안전 개선 1개(테스트 통과 시만 커밋), HANDOFF 한 줄. 로그 logs/monitor_YYYYMMDD.log.
 
-- 12/26 클라우드 감시 재실행(22:26): 팔로워 4, 상위 이은미 124(12/26 사람 확인), 바꾼 코드 없음(12/28 조회수 비교 대기). ig_metrics.py의 PAUSED.txt 문제는 아직 안 고침.
-
 - 12/26 클라우드 감시(PC 꺼져도): metrics.yml 매일 23:52 KST → scripts/ig_metrics.py(공식 API: 팔로워·좋아요·댓글, 인사이트는 권한 #10 없음 → 생기면 자동 기록) → Claude(monitor_cloud.md) 분석·개선 1개 ; 순서 Gemini·ChatGPT(크레딧 없음)·DeepSeek·Qwen 자리(OpenRouter 무료, OPENROUTER_API_KEY; 무료 DeepSeek·Qwen이 없어 GLM·Nemotron·Gemma 등 무료 후보를 차례로 시도, 무료라 429로 빠지는 날 있음) 의견(scripts/ai_review.py, 키 없으면 건너뜀) → Claude가 세 안 채점(근거·효과·안전·쉬움) 후 1등만 적용 → views.md·data/ig_metrics.json 커밋. PC 감시(YonginMonitor 23:40)는 켜져 있을 때 릴스 조회수까지.
 
 - 12/26 클라우드 감시 결과: 팔로워 4, 상위 이은미 124·고속도로 109, 코드 변경 없음. ⚠ ig_metrics.py의 인사이트 권한 오류(#10)가 data/PAUSED.txt를 만듦 → PC에서 실행했다면 이 파일 때문에 게시가 멈춤. 읽기 전용 호출로 고칠 것.
@@ -32,6 +30,7 @@
 - 12/28 21:3x PC 감시: 팔로워 6, 상위 이은미 125·고속도로 109, 바꾼 것 없음. 12/28 정규 게시 0건(19시 예약 안 돎, 21:28 수동 실행 진행 중).
 - 12/28 22:10 클라우드 감시: 팔로워 6(12/27 대비 +2), 상위 이은미 125(PC 확인분), 바꾼 것 없음. 12/28 정규 게시 1건(21:34 P6900), 22시 몫은 확인 시점 미게시.
 - 12/29 08:59 클라우드 감시: 팔로워 6(12/28 대비 0), 상위 이은미 125(12/28 확인분), 바꾼 것 없음. 12/28 정규 1건 + 22:48 비교 글(forced) 1건.
+- 12/30 06:40 클라우드 감시: 팔로워 6(12/29 대비 0), 상위 이은미 125(12/28 확인분), 바꾼 것 없음. ⚠ 12/29 정규 게시 0건 → post.yml 실행 기록 확인 필요.
 
 ## 다음 할 일
 1. 12/20 22:27 복귀 첫 글 게시 OK: https://www.instagram.com/reel/DhLAepPsXqu/ (출산 지역화폐). 단, 이 실행에서 suji·giheung·yuc·yongin.go.kr·apis.data.go.kr 전부 Actions에서 접속 시간 초과 → 남은 소스는 돈 정보뿐. 원인: 시청·구청·data.go.kr가 일부 해외(GitHub) IP를 연결 단계에서 막음(PC에선 정상). 대책: main.should_defer — 용인 소스 절반 넘게 막히면 시간대 시작 45분 안에는 미루고 다음 정시 실행(새 IP)에서 재시도. 로그 `용인 소스 접속 막힘` 이 자주 보이면 다음 단계: 마지막 성공 수집 캐시 또는 PC 수집.
