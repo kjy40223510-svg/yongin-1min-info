@@ -8,6 +8,8 @@ from datetime import datetime
 from pathlib import Path
 
 SLOTS = ((19, 0), (22, 0))   # 12/26 인사이트: 19~23시 글 58·109·124회 vs 12~15시 글 3·5·5·12회 → 저녁·밤 두 번
+# 12/30: GitHub 예약 실행이 저녁엔 거의 안 돌고(12/29·30 저녁 0번) PC도 잘 안 켜짐 → 15시 이후 첫 실행에서 1개는 미리 확보
+EARLY = (15, 0)
 DAY_START = 6      # 새벽 수동 게시는 하루 몫에서 제외
 MAX_TRIES = 5      # 결과가 불확실한 업로드가 반복될 때의 상한
 HISTORY = Path(__file__).parent / "data/posted_history.json"
@@ -25,7 +27,7 @@ def today(rows, now):
 
 def due(rows, now):
     posted, tries = today(rows, now)
-    slots = sum((now.hour, now.minute) >= s for s in SLOTS)
+    slots = max(sum((now.hour, now.minute) >= s for s in SLOTS), int((now.hour, now.minute) >= EARLY))
     return posted < slots and tries < MAX_TRIES
 
 

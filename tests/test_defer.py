@@ -31,3 +31,12 @@ def test_failed_source_not_restamped(monkeypatch):
     assert len(main.collect()[0]) == 1
     rows, _, failed = main.collect(fallback=False)
     assert rows == [] and failed == {"gosi"}
+
+
+def test_gate_early_insurance():
+    from datetime import datetime
+    import gate
+    assert not gate.due([], datetime(2026, 12, 30, 14, 50))
+    assert gate.due([], datetime(2026, 12, 30, 15, 7))   # 저녁 실행이 빠져도 하루 1개는 확보
+    one = [{"at": "2026-12-30T15:10:00", "status": "posted", "uid": "a"}]
+    assert not gate.due(one, datetime(2026, 12, 30, 19, 30)) and gate.due(one, datetime(2026, 12, 30, 22, 5))
