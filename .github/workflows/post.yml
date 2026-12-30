@@ -34,6 +34,7 @@ jobs:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}        # Claude 한도 초과 시 대체(무료 키, 없으면 대체 안 함)
     steps:
       - uses: actions/checkout@v4
+        with: {ref: main}   # 12/30 중복 게시: 줄 서 있던 실행이 요청 시점 기록을 받아 방금 올린 글을 못 봄 → 항상 최신 기록
       - id: gate
         run: python3 gate.py
       - uses: actions/setup-python@v5
