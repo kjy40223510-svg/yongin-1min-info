@@ -59,4 +59,4 @@
 - 12/28 동네 비교 글: public_api 실거래에 apt:compare:{ym}(수지·기흥·처인 84㎡ 중간값 비교, 11월 수지 10.7억·기흥 6.45억·처인 4.09억) + select 가산 +6. PC .env의 ANTHROPIC_API_KEY가 401(무효) → 로컬 수동 생성 실패, 클라우드는 무관.
 - 12/28 오류 점검: ① GitHub 예약 실행이 하루 2번만 돌아 19시 글 누락 → post.yml cron '32,47 10-13' 추가 ② 21:34 따라잡기 글 때문에 22시 글이 3시간 간격에 막힘 → MIN_GAP_HOURS 3→2 ③ metrics 실패 8건은 토큰 교체 중이던 것(복구됨) ④ PC ANTHROPIC_API_KEY 401.
 - 12/30 이틀 게시 0: GitHub 예약 실행이 저녁엔 거의 안 돌고 PC도 꺼짐(사용자: PC 잘 안 켬). gate.EARLY=15시: 15시 이후 첫 실행에서 1개 미리 확보, 22시 몫은 저녁 실행이 돌면. cron '17,42 6-9' 추가.
-- 12/30 중복 게시(전세임대 Dhkj7EJB64r): 줄 선 실행이 요청 시점 SHA를 체크아웃 → post.yml checkout ref: main. 기록 저장 실패분 수동 보충(dup:20261230-jeonse). 삭제는 사용자 확인 대기.
+- 12/30 중복 게시(전세임대 Dhkj7EJB64r): 줄 선 실행이 요청 시점 SHA를 체크아웃 → post.yml checkout ref: main. 기록 저장 실패분 수동 보충(dup:20261230-jeonse). 사용자가 삭제 OK → API 삭제는 권한 없음(#10), 앱에서 직접 삭제 요청함.
