@@ -2779,5 +2779,33 @@
   ],
   "media_id": "18027041381731404",
   "post_url": "https://www.instagram.com/reel/DhmjYSpqz8a/"
+ },
+ {
+  "uid": "yuc:12114",
+  "title": "경기용인 플랫폼시티 도시개발사업 생활대책 시행 공고",
+  "url": "https://www.yuc.co.kr/www/brd/m_432/view.do?seq=12114",
+  "status": "skipped",
+  "at": "2026-12-31T23:24:09"
+ },
+ {
+  "uid": "yongin:20261230110425360",
+  "title": "반도체 소부장 실증화 장비 사용료 지원사업",
+  "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261230110425360",
+  "status": "skipped",
+  "at": "2026-12-31T23:24:55"
+ },
+ {
+  "uid": "yongin:20261231075614907",
+  "title": "용인특례시, 공원 사용 신청 방문에서 온라인으로 변경",
+  "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261231075614907",
+  "status": "skipped",
+  "at": "2026-12-31T23:25:21"
+ },
+ {
+  "uid": "pass:2026123123",
+  "title": "(이번 시간 게시 안 함: 후보 3개 모두 약해서)",
+  "url": "",
+  "status": "passed",
+  "at": "2026-12-31T23:25:21"
  }
 ]
