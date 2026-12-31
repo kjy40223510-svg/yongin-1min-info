@@ -2742,5 +2742,42 @@
   "status": "posted",
   "at": "2026-12-30T20:37:56",
   "note": "줄 선 실행이 옛 기록으로 중복 게시, 기록 저장 실패분 수동 보충"
+ },
+ {
+  "uid": "gov24:405000000670",
+  "title": "[용인 혜택] 유축기 대여 서비스(기흥구)",
+  "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2108702&bnefType=all&svcId=405000000670",
+  "status": "uploading",
+  "at": "2026-12-31T15:10:47",
+  "output": "20261231_150914_gov24-405000000670",
+  "theme": "benefit",
+  "forced": false
+ },
+ {
+  "uid": "gov24:405000000670",
+  "title": "[용인 혜택] 유축기 대여 서비스(기흥구)",
+  "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2108702&bnefType=all&svcId=405000000670",
+  "status": "posted",
+  "at": "2026-12-31T15:11:38",
+  "phrases": [
+   "",
+   "누가, 어떻게 빌리나",
+   "신청 전에 체크",
+   "주변에 출산 앞둔 분 있나요? 댓글로 태그해 두세요 🤱 용인 생활정보는 팔로우하고 받아보세요 (출처: 정부24 보조금24)",
+   "기흥구 산모라면",
+   "유축기 1개월 대여"
+  ],
+  "layout": "edition",
+  "hook_angle": "지역호명",
+  "critic": 73,
+  "rounds": 2,
+  "visual": "photo-v3+table",
+  "photos": [
+   "assets/photos/money_36.jpg",
+   "assets/photos/money_14.jpg",
+   "assets/photos/money_19.jpg"
+  ],
+  "media_id": "18027041381731404",
+  "post_url": "https://www.instagram.com/reel/DhmjYSpqz8a/"
  }
 ]
