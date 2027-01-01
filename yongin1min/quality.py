@@ -69,7 +69,14 @@ def grounding(p, source_text):
 
 def caption(p):
     tags = " ".join(t if t.startswith("#") else "#" + t for t in p.hashtags)
-    return f"{p.hook}\n" + (f"{p.lead}\n" if p.lead.strip() else "") + "\n" + "\n".join(p.caption_body) + f"\n\n{p.closing}\n\n{tags}"
+    # 01/02 벤치마킹(zer0_act 98댓글): 첫 줄 [저장] 말머리 + 끝에 팔로우 이유(문구는 글마다 바꿔 비교)
+    follow = FOLLOW[sum(map(ord, p.hook)) % len(FOLLOW)]
+    return (f"[저장] {p.hook}\n" + (f"{p.lead}\n" if p.lead.strip() else "") + "\n" + "\n".join(p.caption_body)
+            + f"\n\n{p.closing}\n\n{follow}\n\n{tags}")
+
+
+FOLLOW = ("피드에서 다시 찾기 어려우니 팔로우해 두세요", "용인 사람만 챙길 소식, 팔로우하면 매일 받아요",
+          "이런 거 또 놓치기 싫으면 팔로우", "다음 용인 소식도 팔로우로 먼저 받아 보세요")
 
 
 def check(p, source_text, source_label):
@@ -93,8 +100,8 @@ def check(p, source_text, source_label):
         err.append("헤드라인은 2줄, 줄당 15자 이내")
     if p.hook_options and (len(p.hook_options) != 3 or not 0 <= p.hook_pick < len(p.hook_options) or p.hook_options[p.hook_pick].lines != p.headline):
         err.append("hook_options는 3개, headline은 hook_pick 번 후보와 똑같아야 함")
-    if p.bait and (len(p.bait) > 18 or re.search(r"\d", p.bait)):
-        err.append("bait는 18자 이내, 숫자 없이")
+    if p.bait and (len(p.bait) > 18 or nums(p.bait) - nums(source_text)):   # 01/02 숫자형 띠 허용: 원문 숫자만
+        err.append("bait는 18자 이내, 숫자는 원문에 있는 것만")
     if not p.highlight or not any(p.highlight in h for h in p.headline):
         err.append("highlight가 헤드라인 안에 없음")
     if not 2 <= len(p.facts) <= 6 or not 1 <= len(p.points) <= 3:
