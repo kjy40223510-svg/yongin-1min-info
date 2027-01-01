@@ -50,7 +50,7 @@ def collect(only=None, fallback=True):
 
 CACHE = Path(__file__).parent / "data/source_cache.json"
 CACHED = {"news", "press", "health", "semicon", "gosi", "cheoin", "giheung", "suji", "yuc", "culture", "tour", "apt"}
-CACHE_HOURS = 36
+CACHE_HOURS = 24 * 7   # 01/01: 사용자가 PC를 며칠씩 안 켬 → 36시간이면 클라우드 후보가 바닥(해외 IP 차단). 오래된 글은 select의 max_age·history가 거름
 
 
 def load_cache(names):
