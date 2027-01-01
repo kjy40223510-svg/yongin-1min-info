@@ -109,7 +109,7 @@ def should_defer(failed, now):
     return bool(started) and min(started) < DEFER_MIN
 
 
-def prepare(n, src, content, avoid=()):
+def prepare(n, src, content, avoid=(), strict=True):
     """본문 수집 → 카피 → 검수 → 렌더링. 본문이 부족하면 None"""
     n.body = n.body or src[n.adapter].detail(n)   # 캐시분은 본문이 이미 있음
     if len(n.body) < (60 if n.adapter == "culture" else 120):
@@ -125,7 +125,7 @@ def prepare(n, src, content, avoid=()):
         if err:
             raise RuntimeError("; ".join(err))
     else:
-        post = copywriter.write(n, avoid=avoid, layout=layout_of(n))
+        post = copywriter.write(n, avoid=avoid, layout=layout_of(n), strict=strict)
     out = OUTPUT / f"{datetime.now():%Y%m%d_%H%M%S}_{n.uid.replace(':', '-')[:40]}"
     pngs = render(post, n, out)
     if FORMAT == "reels":
@@ -211,6 +211,11 @@ def run(a):
                 return 1
     else:
         ranked = rank(notices, hist, a.theme)
+        if len(ranked) < 3:   # 01/02: 점수 하한 때문에 후보가 바닥나 시간대를 비우는 일 방지 → 하한 없이 다시
+            import yongin1min.select as sel
+            low, sel.MIN_SCORE = sel.MIN_SCORE, -999
+            ranked = rank(notices, hist, a.theme)
+            sel.MIN_SCORE = low
     if a.list:
         for n in ranked[:25]:
             print(f"{n.score:3d} {n.theme:8s} {n.posted} {n.uid:28s} {n.title[:60]}")
@@ -227,15 +232,25 @@ def run(a):
     if not a.uid:
         ranked = editor.choose(ranked, hist)
     done = failed = skipped = 0
-    for n in ranked:
-        if done >= a.limit or failed >= 3 or skipped >= 7:
+    weak = []   # 점수 때문에 건너뛴 후보 (01/02 사용자: "점수 매긴다고 안 올리지 말고 알아서 올려")
+
+    def order():   # 다 건너뛰면 마지막에 1등 후보를 점수 하한 없이 한 번 더 (사실 검수는 그대로)
+        yield from ((n, True) for n in ranked)
+        if weak and not a.uid:
+            log.info("후보가 모두 점수 미달 → 1등 후보를 그대로 게시 시도: %s", weak[0].title)
+            yield weak[0], False
+    for n, strict in order():
+        if done >= a.limit or failed >= 3:
             break
+        if strict and skipped >= 7:
+            continue
         try:
             avoid = [x for r in hist.rows[-12:] for x in r.get("phrases", []) if x]
-            made = prepare(n, src, a.content, avoid)
+            made = prepare(n, src, a.content, avoid, strict)
         except copywriter.Skip as e:
             log.info("건너뜀 %s: %s", n.title, e)
             skipped += 1
+            weak.append(n)
             if not a.dry_run:   # 같은 글을 다시 판단하느라 사용량을 쓰지 않도록 기록
                 hist.add(n, "skipped")
             continue

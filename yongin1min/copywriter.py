@@ -202,7 +202,7 @@ def own_trend() -> str:
             + top[-1] + ("\n" + low[-1] if low else ""))
 
 
-def write(n, tries=4, avoid=(), layout="edition"):
+def write(n, tries=4, avoid=(), layout="edition", strict=True):
     """초안 → 사실 검수(실패 시 재작성) → 크리에이티브 심사(88점 미만 재작성).
     사실 검수는 끝까지 엄격(fail closed), 심사는 미달이어도 가장 높은 초안을 사용해 게시가 끊기지 않게 함"""
     last_log.clear()
@@ -213,9 +213,9 @@ def write(n, tries=4, avoid=(), layout="edition"):
         fb = f"\n\n이전 초안의 문제를 고쳐 주세요: {feedback}" if feedback else ""
         post = _ask(SYSTEM, f"오늘: {date.today()}\n레이아웃: {layout}\n테마: {n.theme}\n출처명: {n.source}\n제목: {n.title}\n게시일: {n.posted}\n"
                             f"<notice>\n{source_text(n)}\n</notice>{recent}{fb}", Post)
-        if post.skip_reason:
+        if strict and post.skip_reason:
             raise Skip(post.skip_reason)
-        if post.usefulness < MIN_USEFULNESS:
+        if strict and post.usefulness < MIN_USEFULNESS:
             raise Skip(f"실익 점수 {post.usefulness}")
         err = ([] if len(post.hook_options) == 3 else ["hook_options 후보를 정확히 3개 쓰세요"]) + verify(post, n)
         if n.performer and n.performer not in " ".join(post.headline):
@@ -246,7 +246,7 @@ def write(n, tries=4, avoid=(), layout="edition"):
         crit_rounds += 1
         feedback = critic.feedback(c)
     if best:
-        if best[0] < FLOOR:   # 하루 2개로 줄였으니 약한 초안은 올리지 않고 다음 소식으로
+        if strict and best[0] < FLOOR:   # 하루 2개로 줄였으니 약한 초안은 올리지 않고 다음 소식으로
             raise Skip(f"심사 {best[0]}점, 게시 하한 {FLOOR}점 미달")
         if best[0] < critic.PASS:
             log.info("심사 %d점으로 %d점 미달이지만 재작성 한도에 도달해 최고점 초안 사용", best[0], critic.PASS)

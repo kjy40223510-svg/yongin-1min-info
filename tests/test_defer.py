@@ -40,3 +40,24 @@ def test_gate_early_insurance():
     assert gate.due([], datetime(2026, 12, 30, 15, 7))   # 저녁 실행이 빠져도 하루 1개는 확보
     one = [{"at": "2026-12-30T15:10:00", "status": "posted", "uid": "a"}]
     assert not gate.due(one, datetime(2026, 12, 30, 19, 30)) and gate.due(one, datetime(2026, 12, 30, 22, 5))
+
+
+def test_weak_candidates_still_post(monkeypatch):
+    """01/02 사용자: 점수 미달로 시간대를 비우지 말 것 → 1등 후보를 하한 없이 다시 시도"""
+    import main
+    from types import SimpleNamespace as N
+    from yongin1min import copywriter
+    n = N(uid="x:1", title="t", theme="life", score=0)
+    calls = []
+
+    def prep(n, src, content, avoid=(), strict=True):
+        calls.append(strict)
+        if strict:
+            raise copywriter.Skip("weak")
+        return ("out", [], "cap")
+    monkeypatch.setattr(main, "collect", lambda s: ([n], {}, set()))
+    monkeypatch.setattr(main, "rank", lambda *a: [n])
+    monkeypatch.setattr(main.editor, "choose", lambda r, h: r)
+    monkeypatch.setattr(main, "prepare", prep)
+    a = N(source=None, dry_run=True, uid=None, force=False, theme=None, list=False, content=None, limit=1)
+    assert main.run(a) == 0 and calls == [True, False]
