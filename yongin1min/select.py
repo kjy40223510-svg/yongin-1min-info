@@ -94,11 +94,8 @@ def rank(notices, history, theme=None, max_age=12):
             if sum(u.startswith("money:") for u in recent_all) >= 2:   # 12/22 사용자: 돈 되는 글 위주 → 하루 2개까지
                 continue
             n.score += 12   # 12/14 조회수 상위(연금저축 114, 연말정산 91)라 8 → 12
-        if n.adapter == "apt":   # 실거래 글은 40시간에 1개 (구·매매/전세를 돌아가며)
-            since40 = (datetime.now() - timedelta(hours=40)).isoformat()
-            if any(r["uid"].startswith("apt:") for r in history.rows if r["status"] == "posted" and r["at"] >= since40):
-                continue
-            n.score += 10 - (12 if n.uid.startswith(("apt:week:", "apt:jump:")) else 0) + (9 if n.uid.startswith("apt:compare:") else 0)   # 12/28 구 비교 가산. 12/21 조회수: 단지별 19·19 vs 구 전체 63·108 → 가산점을 감점으로
+        if n.adapter == "apt":   # 01/01 사용자: "실거래 좀 그만 올려" → 후보에서 뺌
+            continue
         if n.adapter == "gov24":   # 용인·경기 혜택은 하루 1개
             if any(u.startswith("gov24:") for u in recent_all):
                 continue

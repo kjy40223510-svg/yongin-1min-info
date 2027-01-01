@@ -31,7 +31,7 @@ def test_single_complex_below_district():
     from datetime import date
     mk = lambda uid, t: __import__("yongin1min.models", fromlist=["Notice"]).Notice(uid, t, "", date.today(), "s", "apt", theme="estate")
     out = rank([mk("apt:jump:1", "[실거래 단지] 가나아파트 84㎡"), mk("apt:trade:1", "[실거래] 처인구 11월 전세 177건")], N(rows=[], seen=lambda n: False))
-    assert [n.uid for n in out] == ["apt:trade:1", "apt:jump:1"]
+    assert out == []   # 01/01 사용자 요청으로 실거래 글 중단
 
 
 def test_backdrop_never_empty(tmp_path):
