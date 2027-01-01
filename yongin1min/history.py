@@ -24,7 +24,9 @@ class History:
     def seen(self, n) -> bool:
         today = datetime.now().date().isoformat()
         return any((r["uid"] == n.uid and (r["status"] != "failed" or r["at"].startswith(today)))
-                   or (r["status"] not in ("skipped", "failed", "passed") and similar(r["title"], n.title)) for r in self.rows[-300:])
+                   # 실거래는 월·구별 uid가 고유하고 제목이 달마다 거의 같음 → 유사 제목으로 막으면 12월 비교 글이 안 나감(01/01)
+                   or (not n.uid.startswith("apt:") and r["status"] not in ("skipped", "failed", "passed") and similar(r["title"], n.title))
+                   for r in self.rows[-300:])
 
     def add(self, n, status: str, **extra):
         self.rows.append({"uid": n.uid, "title": n.title, "url": n.url, "status": status,
