@@ -28,8 +28,12 @@ def species(text: str) -> str:
 BAITS = [
     ("대상호명", r"사는|분들|키우면|사장님|\d0대|보세요|엄마|아빠|직장인", "처인구 사는데 이거 몰라요?"),
     ("손해", r"놓치|손해|모르면|안 했|아직|늦기", "아직 신청 안 했어요?"),
+    # 01/02 사용자가 준 '조회수 제목 무기 5개'(toonttogi): 비밀·권위·숫자 추가. 반전은 '모르는'을 먹으므로 그 앞에 둠
+    ("비밀", r"비밀|만 모르는|안 알려|나만 빼고", "용인 사람만 모르는 0원 혜택"),
+    ("권위", r"용인시가|시청이|공식|직접 밝힌|발표", "용인시가 직접 밝힌 1월 변경 3가지"),
     ("반전", r"다들|아무도|몰랐|모르는|진짜|사실", "다들 모르는 용인 혜택"),
     ("저장명령", r"무조건 저장|저장 필수|저장하세요|라면 저장", "용인 운전자라면 무조건 저장"),   # 12/28 벤치마킹(yongin_holic)
+    ("숫자", r"\d+ ?(원|만|억|%|분|배|가지|곳)", "0원으로 한 달 빌리는 용인 ○○"),
     ("질문", r"\?", "난임 지원금 남았나요?"),
 ]
 
@@ -70,12 +74,22 @@ def bait_hint(rng=random) -> str:
     tried = {k: v for k, v in fit.items() if k != "_mean"}
     names = [b[0] for b in BAITS]
     untried = [b for b in names if b not in tried]
-    pick = (rng.choice(untried or names) if rng.random() < 1 / 3 or not tried
+    pick = (rng.choice(untried or names) if rng.random() < (1 / 2 if untried else 1 / 3) or not tried   # 새 무기는 절반 확률로 먼저 시험
             else max(tried, key=tried.get))
     if pick not in names:   # '기타'가 1등이면 탐색으로
         pick = rng.choice(names)
     ex = next(e for n, _, e in BAITS if n == pick)
-    return f"\n\n이번 노란 띠(bait)는 '{pick}'형으로 쓰세요(조회수 실험). 예: \"{ex}\" — 원문에 맞게 새로 쓰고 사실만."
+    return (f"\n\n이번 노란 띠(bait)는 '{pick}'형으로 쓰세요(조회수 실험). 예: \"{ex}\" — 원문에 맞게 새로 쓰고 사실만."
+            f" 주의: {RULES.get(pick, RULES['공통'])}")
+
+
+# 같은 출처의 주의 문구: 무기는 표현에만, 사실은 그대로
+RULES = {"숫자": "숫자는 원문에 있는 것만, 작은 숫자(0원·3가지)로 시작해 큰 결과를 보여 주기",
+         "반전": "뒤집는 건 표현만, 사실은 그대로",
+         "손해": "겁만 주지 말고 해결책(신청 방법·마감일)을 같이",
+         "비밀": "띠에서 감춘 답은 본문에서 반드시 밝히기",
+         "권위": "근거는 공식 출처(용인시·정부 발표)로만, 가짜 경험담 금지",
+         "공통": "과장·없는 숫자 금지"}
 
 
 if __name__ == "__main__":   # 종별 순위 보기: python -m yongin1min.evolve
