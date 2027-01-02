@@ -2872,5 +2872,49 @@
   ],
   "media_id": "18113887946250241",
   "post_url": "https://www.instagram.com/reel/Dhp9TwAhIlC/"
+ },
+ {
+  "uid": "suji:NDI3Mjgg",
+  "title": "풍덕천1동 2027년 지역사회서비스 투자사업 이용자 모집 안내",
+  "url": "https://www.sujigu.go.kr/lmth/03com02.asp?no=NDI3Mjgg",
+  "status": "skipped",
+  "at": "2027-01-02T21:38:20"
+ },
+ {
+  "uid": "suji:NDI3Mjgg",
+  "title": "풍덕천1동 2027년 지역사회서비스 투자사업 이용자 모집 안내",
+  "url": "https://www.sujigu.go.kr/lmth/03com02.asp?no=NDI3Mjgg",
+  "status": "uploading",
+  "at": "2027-01-02T21:40:44",
+  "output": "20270102_213945_suji-NDI3Mjgg",
+  "theme": "benefit",
+  "forced": false
+ },
+ {
+  "uid": "suji:NDI3Mjgg",
+  "title": "풍덕천1동 2027년 지역사회서비스 투자사업 이용자 모집 안내",
+  "url": "https://www.sujigu.go.kr/lmth/03com02.asp?no=NDI3Mjgg",
+  "status": "posted",
+  "at": "2027-01-02T21:41:34",
+  "phrases": [
+   "",
+   "신청은 이렇게",
+   "가기 전에 확인",
+   "우리 집은 기준에 맞을까, 헷갈리는 항목 있어요? 댓글로 남겨 주세요. 용인 신청 마감일은 팔로우해 두고 챙기세요 (출처: 용인시 수지구청)",
+   "풍덕천1동 서비스 2개까지",
+   "1월 13일 신청 마감"
+  ],
+  "layout": "edition",
+  "hook_angle": "지역호명",
+  "critic": 68,
+  "rounds": 2,
+  "visual": "photo-v3+table",
+  "photos": [
+   "assets/photos/money_38.jpg",
+   "assets/photos/money_16.jpg",
+   "assets/photos/money_01.jpg"
+  ],
+  "media_id": "18450961735194218",
+  "post_url": "https://www.instagram.com/reel/DhsZluYSkpd/"
  }
 ]
