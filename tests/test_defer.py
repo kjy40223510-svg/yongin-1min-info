@@ -27,10 +27,20 @@ def test_failed_source_not_restamped(monkeypatch):
     def boom():
         raise OSError("blocked")
     monkeypatch.setattr(main, "all_sources", lambda: [SimpleNamespace(name="gosi", list=boom)])
-    monkeypatch.setattr(main, "load_cache", lambda names: [SimpleNamespace(uid="old", adapter="gosi")])
+    monkeypatch.setattr(main, "load_cache", lambda names: [SimpleNamespace(uid="old", adapter="gosi", body="b")])
     assert len(main.collect()[0]) == 1
     rows, _, failed = main.collect(fallback=False)
     assert rows == [] and failed == {"gosi"}
+
+
+def test_live_list_gets_cached_body(monkeypatch):
+    """목록은 열리고 본문이 막힐 때 PC 캐시 본문을 채움 (01/03)"""
+    import main
+    from types import SimpleNamespace
+    live = SimpleNamespace(uid="u1", adapter="giheung", body="")
+    monkeypatch.setattr(main, "all_sources", lambda: [SimpleNamespace(name="giheung", list=lambda: [live])])
+    monkeypatch.setattr(main, "load_cache", lambda names: [SimpleNamespace(uid="u1", adapter="giheung", body="본문")] if "giheung" in names else [])
+    assert main.collect()[0][0].body == "본문"
 
 
 def test_gate_evening_slots():

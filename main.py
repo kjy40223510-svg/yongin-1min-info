@@ -45,6 +45,10 @@ def collect(only=None, fallback=True):
     for name in {n.adapter for n in cached}:
         log.info("캐시 사용 %-10s %d건 (PC 수집분)", name, sum(n.adapter == name for n in cached))
     failed -= {n.adapter for n in cached}
+    if fallback:   # 01/03: 목록은 열려도 본문 페이지가 해외 IP에 막힘 → PC가 받아 둔 본문을 씀
+        bodies = {n.uid: n.body for n in load_cache(CACHED)}
+        for n in out:
+            n.body = n.body or bodies.get(n.uid, "")
     return list({n.uid: n for n in out + cached}.values()), by_name, failed
 
 
@@ -255,7 +259,9 @@ def run(a):
                 hist.add(n, "skipped")
             continue
         except Exception as e:
-            failed += 1
+            import requests
+            if not isinstance(e, requests.RequestException):   # 사이트 접속 실패는 다음 후보로 (3번 막혀서 그날 0개 되던 문제, 01/03)
+                failed += 1
             log.error("생성 실패 %s: %s", n.title, e)
             if not a.dry_run and "검수 통과 실패" in str(e):   # 오늘은 같은 글을 다시 시도하지 않음
                 hist.add(n, "failed")
