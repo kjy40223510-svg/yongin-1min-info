@@ -1,0 +1,30 @@
+name: relay
+# 01/02 사용자: "컴퓨터 꺼져 있어도 올려". GitHub 예약은 낮(11:40·15:00 KST)만 꾸준히 돌고 저녁엔 거의 안 돎
+# → 낮에 시작해 클라우드 안에서 19:06·22:06까지 기다렸다가 post.yml(gated)을 거는 릴레이. 작업 한도 6시간이라 5.5시간마다 자신을 다시 실행
+on:
+  schedule:
+    - cron: "40 2 * * *"
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+permissions: {actions: write, contents: read}
+concurrency: {group: relay, cancel-in-progress: true}   # 새로 시작한 릴레이가 기다리던 것을 대신함 (하나만 유지)
+jobs:
+  wait:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env: {TZ: Asia/Seoul, GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}"}
+    steps:
+      - run: |
+          read action secs < <(python3 -c '
+          from datetime import datetime
+          now = datetime.now()
+          nxt = next((s for s in (now.replace(hour=h, minute=6, second=0, microsecond=0) for h in (19, 22)) if s > now), None)
+          if nxt is None: print("done 0")
+          else:
+              w = int((nxt - now).total_seconds()); cap = 5 * 3600 + 30 * 60
+              print("post" if w <= cap else "hop", min(w, cap))')
+          echo "$(date '+%H:%M') → $action, ${secs}초 대기"
+          [ "$action" = done ] && exit 0
+          sleep "$secs"
+          if [ "$action" = post ]; then gh workflow run post.yml -f dry_run=false -f gated=true; sleep 30; fi
+          gh workflow run relay.yml

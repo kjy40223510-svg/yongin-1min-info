@@ -33,13 +33,13 @@ def test_failed_source_not_restamped(monkeypatch):
     assert rows == [] and failed == {"gosi"}
 
 
-def test_gate_early_insurance():
+def test_gate_evening_slots():
     from datetime import datetime
     import gate
-    assert not gate.due([], datetime(2026, 12, 30, 10, 50))
-    assert gate.due([], datetime(2026, 12, 30, 15, 7))   # 저녁 실행이 빠져도 하루 1개는 확보
-    one = [{"at": "2026-12-30T15:10:00", "status": "posted", "uid": "a"}]
-    assert not gate.due(one, datetime(2026, 12, 30, 19, 30)) and gate.due(one, datetime(2026, 12, 30, 22, 5))
+    assert not gate.due([], datetime(2026, 12, 30, 15, 7))   # 낮엔 안 올림 (저녁은 relay.yml)
+    assert gate.due([], datetime(2026, 12, 30, 19, 6))
+    one = [{"at": "2026-12-30T19:07:00", "status": "posted", "uid": "a"}]
+    assert not gate.due(one, datetime(2026, 12, 30, 21, 30)) and gate.due(one, datetime(2026, 12, 30, 22, 6))
 
 
 def test_weak_candidates_still_post(monkeypatch):
