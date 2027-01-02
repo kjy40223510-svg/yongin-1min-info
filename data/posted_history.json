@@ -2958,5 +2958,19 @@
   "url": "https://eminwon.yongin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=Y&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=151234",
   "status": "skipped",
   "at": "2027-01-02T22:45:23"
+ },
+ {
+  "uid": "gosi:151237",
+  "title": "원삼 일반산업단지계획 변경(26차) 승인 고시",
+  "url": "https://eminwon.yongin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=Y&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=151237",
+  "status": "skipped",
+  "at": "2027-01-02T23:05:37"
+ },
+ {
+  "uid": "gosi:151231",
+  "title": "제2용인테크노밸리 일반산업단지계획 변경(8차) 고시",
+  "url": "https://eminwon.yongin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=Y&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=151231",
+  "status": "skipped",
+  "at": "2027-01-02T23:05:53"
  }
 ]
