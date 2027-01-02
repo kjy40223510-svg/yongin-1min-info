@@ -12,7 +12,7 @@ from .config import DATA, IG_USERNAME, env
 
 API = "https://graph.facebook.com/v27.0"   # Instagram API with Unified Login
 PAUSE_FILE = DATA / "PAUSED.txt"
-MAX_PER_DAY, MIN_GAP_HOURS = 3, 2   # 12/28: 19시 글이 늦게 나가면 3시간 간격에 22시 글이 막혀서 2시간으로
+MAX_PER_DAY, MIN_GAP_HOURS = 3, 1   # 12/28: 19시 글이 늦게 나가면 3시간 간격에 22시 글이 막혀서 2시간으로
 
 
 class NotReady(RuntimeError):
