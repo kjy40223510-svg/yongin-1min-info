@@ -7,7 +7,7 @@ on:
     - cron: "0 6 * * *"
   workflow_dispatch:
 permissions: {actions: write, contents: read}
-concurrency: {group: relay, cancel-in-progress: true}   # 새로 시작한 릴레이가 기다리던 것을 대신함 (하나만 유지)
+concurrency: {group: relay, cancel-in-progress: false}   # true면 스스로 다시 건 실행이 자신을 취소(실패 알림)함 → 줄 세움
 jobs:
   wait:
     runs-on: ubuntu-latest
